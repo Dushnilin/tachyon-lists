@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T05:51:53Z",
+  "generated_at": "2026-11-29T07:17:57Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 155,
   "lists": [
@@ -3891,7 +3891,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 21381,
+        "ipv4_cidr": 21736,
         "ipv6_cidr": 0
       },
       "files": {
@@ -3901,8 +3901,8 @@
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "764472a6e4e0a3b06f37f98d30fb69e6085b59becde043d504bed82c6a652f0f",
-      "sha256_srs": "b6f458eff3ed176a9b202e97368a3a3df0e8c42efe1bcd4f875613099be3c5d8"
+      "sha256_trs": "aa38a32e11cc9d829474b4f305d573d1a3c1b9f95c82ddd77369e60d6413423a",
+      "sha256_srs": "7217891bf07531a7e82a02059248e1ca566ab314a30bb39e6b5247644e81a324"
     },
     {
       "id": "google_meet",
