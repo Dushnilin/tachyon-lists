@@ -1,6 +1,8 @@
 # Агрегатор сервисов и API искусственного интеллекта
 agentclientprotocol.com
 agnai.chat
+ai.google.dev
+aida.googleapis.com
 aider.chat
 aidungeon.com
 aisandbox-pa.googleapis.com
@@ -12,8 +14,10 @@ all-hands.dev
 allenai.org
 ampcode.com
 anthropic.com
+antigravity-pa.googleapis.com
 antigravity-unleash.goog
 antigravity.google
+antigravity.googleapis.com
 anyscale.com
 anysphere.inc
 anythingllm.com
@@ -23,6 +27,7 @@ arthub.ai
 artificialanalysis.ai
 augmentcode.com
 banana.dev
+bard.google.com
 baseten.co
 beam.cloud
 beatoven.ai
@@ -53,6 +58,7 @@ claude.com
 claudemcpclient.com
 claudeusercontent.com
 cleanup.pictures
+clients6.google.com
 cline.bot
 clipdrop.co
 cloudcode-pa.googleapis.com
@@ -111,11 +117,15 @@ fal.ai
 fal.media
 fal.run
 featherless.ai
+firebaseinstallations.googleapis.com
 fireworks.ai
 flair.ai
 fliki.ai
 flowiseai.com
+geller-pa.googleapis.com
+gemini.google
 gemini.google.com
+generativeai.google
 generativelanguage.googleapis.com
 genmo.ai
 genspark.ai
@@ -191,6 +201,7 @@ ltx.studio
 lumalabs.ai
 magnific.ai
 magnific.com
+makersuite.google.com
 manus.im
 manuscdn.com
 marscode.com
@@ -287,6 +298,7 @@ sora.com
 soundraw.io
 sourcegraph.com
 speechify.com
+speechs3proto2-pa.googleapis.com
 spicychat.ai
 splitter.ai
 sst.dev
