@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-28T19:58:47Z",
+  "generated_at": "2026-11-29T05:46:34Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 155,
   "lists": [
@@ -456,7 +456,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-category-ai-!cn.srs",
       "counts": {
         "domain": 14,
-        "domain_suffix": 433,
+        "domain_suffix": 435,
         "domain_keyword": 0,
         "domain_regex": 1,
         "ipv4_cidr": 0,
@@ -469,8 +469,8 @@
         "domains": "release/domains/ai_all.lst",
         "subnets": null
       },
-      "sha256_trs": "3dc4e18bb18e0fe8d6158cc2732c97b1b05fe03b4082aaf618acdcc72ff89f7d",
-      "sha256_srs": "48bd9819d1bc7ea2d7258066ab608b6ffd47e749c41bc0dcc1dbc1f95ec3bb5c"
+      "sha256_trs": "62d905570470129fd9af30b6bdcdade6d271b0821aca4a439c184ebb26218215",
+      "sha256_srs": "2611f7a4aaadaa012c959bfb20638734d47741241192fdb6ccf1c11a2922c24f"
     },
     {
       "id": "openai",
@@ -534,7 +534,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-gemini.srs",
       "counts": {
         "domain": 3,
-        "domain_suffix": 54,
+        "domain_suffix": 56,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -547,8 +547,8 @@
         "domains": "release/domains/google_ai.lst",
         "subnets": null
       },
-      "sha256_trs": "eedc5a5d9554242dfc58f999990186a00e41331cf25537d2a30118719c9dc82f",
-      "sha256_srs": "a265ed5b7d900445fa5d26225e37ef20135f40d5e1b6c066bb11620269c17efa"
+      "sha256_trs": "9ec146e97dd94130505bd3a5b235b6f4999a6c0fcbdf0d120f222e1201a3572f",
+      "sha256_srs": "4d0703663660c97f75acc2e85b56607930cd2ab96e4570bee87b2126ae2e4619"
     },
     {
       "id": "xai",
