@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T05:46:34Z",
+  "generated_at": "2026-11-29T05:48:12Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 155,
   "lists": [
@@ -898,7 +898,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/youtube.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 181,
+        "domain_suffix": 182,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -911,8 +911,8 @@
         "domains": "release/domains/youtube.lst",
         "subnets": null
       },
-      "sha256_trs": "5dd01d81078fa673c8dcb96b8714b7d244c3d378a5f1bb4ee9acd9e648362921",
-      "sha256_srs": "2993f963252942ee7390e7216c668dcfcf1aa5b08d3495400a53bd37cd51fbe1"
+      "sha256_trs": "0559117e3c2a7fcea384d342b9642e0ba068e72d4cfc48c888311ee3a56776f1",
+      "sha256_srs": "e3c26f4b2eb7c7decfd5a0ae51b480031549ba9e5133e57698f992090e1f00f6"
     },
     {
       "id": "twitch",
@@ -1236,7 +1236,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/youtube_images.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 11,
+        "domain_suffix": 12,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -1249,8 +1249,8 @@
         "domains": "release/domains/youtube_images.lst",
         "subnets": null
       },
-      "sha256_trs": "e4e86383fbbf48c94a48a04332b6e5e50ffbf4b08cefa5b04f8ded960d51c75a",
-      "sha256_srs": "4f77092541c1dd02dbeba280d143480d0298cbbcd48bbc597773cec96a057156"
+      "sha256_trs": "e9e25f4011e59a8658ae6accb920c6b746b85ba873c563c635fdb1b0d1cf5614",
+      "sha256_srs": "acf263d1d261b285ab0774e88631c0f0ba68bc1a7db531116b37f74f1cdb510c"
     },
     {
       "id": "tmdb_metadata",
