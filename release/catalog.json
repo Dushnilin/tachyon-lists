@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-29T20:28:32Z",
+  "generated_at": "2026-11-30T08:06:39Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 155,
   "lists": [
@@ -2458,7 +2458,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-flight-simulator.srs",
       "counts": {
         "domain": 2,
-        "domain_suffix": 108,
+        "domain_suffix": 110,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -2471,8 +2471,8 @@
         "domains": "release/domains/strategy_sim.lst",
         "subnets": null
       },
-      "sha256_trs": "0cec6a048bea5f7d797cf7b4fef9078b83725e962c2b663f8738c4ed68bfa2d8",
-      "sha256_srs": "2797716a5d3838520e358c450e108b3cd990da95804e1547a0cd2e6f41f52c6b"
+      "sha256_trs": "7555154b25dd2420c77321074ec8aad83f7206054972ec09e1ce11ad368e020e",
+      "sha256_srs": "458b9cdd884243108549ebfb5e9251f6b32a4f4b97157641ca499b72414167ef"
     },
     {
       "id": "meta_quest",
@@ -3316,7 +3316,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-doh.srs",
       "counts": {
         "domain": 9,
-        "domain_suffix": 3546,
+        "domain_suffix": 3540,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 28,
@@ -3329,8 +3329,8 @@
         "domains": "release/domains/doh_dot_dns.lst",
         "subnets": "release/subnets/doh_dot_dns.lst"
       },
-      "sha256_trs": "6cc887f768ddb917a67e38689fc3a9ab76e2fe8e3152a9f585761f5f41ab0c3f",
-      "sha256_srs": "6a2449eaef1df9c898a800c46bf03d0d713b14f2cc575770cc1b9530079126e4"
+      "sha256_trs": "cbabe65d6b076aeffade7c49eb5817392df9623f7f4630e2c26d97bbbc85c128",
+      "sha256_srs": "77fccbc75b8b0ce8297ac7bb03ad4907a31eb865f7fcb95dc57249fcb5760fec"
     },
     {
       "id": "vps_clouds",
@@ -3346,7 +3346,7 @@
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 2621,
-        "ipv6_cidr": 886
+        "ipv6_cidr": 877
       },
       "files": {
         "trs": "release/tachyon/vps_clouds.trs",
@@ -3355,8 +3355,8 @@
         "domains": null,
         "subnets": "release/subnets/vps_clouds.lst"
       },
-      "sha256_trs": "85cb1e16a959dd93f30a0718c2738b9ecb4ef0cc0e89fc363c542fb256b15e0c",
-      "sha256_srs": "88c87851d75b7e2ed59f31a4ae5d8b2f82ca2348058b1f4e0ccd1212f8c4e6ef"
+      "sha256_trs": "6dbe9aa2ffbb3cf2e7c51531bb9e131d6a844afff60c026f17e2b02dfd5786c1",
+      "sha256_srs": "9fefc5ddf13f0745dfab7ffb9403a9c342eca441a51a2dd660f79c62869e0d44"
     },
     {
       "id": "crypto",
@@ -3771,8 +3771,8 @@
         "domains": "release/domains/gambling_block.lst",
         "subnets": null
       },
-      "sha256_trs": "e2c1571dd95634071df6d5e076cb718083bb7703c6bfe9072f9d01bd64cf2897",
-      "sha256_srs": "106eead7581379e7c940db28132ffa640e2e75db02331a9e876b477d3ed13945"
+      "sha256_trs": "bbc7684ed6c50c4b9d44eb87c1d71df12e405e07c7cb54140216c9f664269a26",
+      "sha256_srs": "71312d2e999c9031db5de61c4eacf4d5c8b17514f7e98e0ef0697e3538c542d8"
     },
     {
       "id": "phishing_malware_block",
@@ -3784,7 +3784,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/phishing_malware_block.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 172039,
+        "domain_suffix": 171918,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -3797,8 +3797,8 @@
         "domains": "release/domains/phishing_malware_block.lst",
         "subnets": null
       },
-      "sha256_trs": "c3d0b6d0f5f1153140d9e85c3b1a8ffb87a85fb6f4528cf3b59b104cb5cfa420",
-      "sha256_srs": "87da3ded01703f8ff0d0d5aefe92ccc54d9efc6fbe86109e41ab80188a1564c9"
+      "sha256_trs": "abe111e1263b0b3f0ed4ec28c0aacb6b08586367426463eaa587b6452e619ad4",
+      "sha256_srs": "82d95e1889b0fd6d7711c406ee74b4d2e81b8d6aac8efbc65218f19dbbf554b3"
     },
     {
       "id": "telemetry_mobile_block",
@@ -3891,7 +3891,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 22945,
+        "ipv4_cidr": 21488,
         "ipv6_cidr": 0
       },
       "files": {
@@ -3901,8 +3901,8 @@
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "e3f76e791bf1d20d61966e89741d1f544f7d9c769f3d0bc09087a7a3e6f57dc9",
-      "sha256_srs": "7dc5761b2372c07a0f0609a895f968f75cc210f13e0985e1a621c997c83fbf55"
+      "sha256_trs": "b71c9c863a221e44a1d63425564e490b8c8193c6e8e47c5a780e640bd686e156",
+      "sha256_srs": "17483cf4b68628bd23688f13a617fd046ccf31caad4fe028465b61a3d23ec77e"
     },
     {
       "id": "google_meet",
