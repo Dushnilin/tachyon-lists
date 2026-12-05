@@ -2,6 +2,10 @@
   "version": 3,
   "rules": [
     {
+      "domain": [
+        "twitch.tv",
+        "www.twitch.tv"
+      ],
       "domain_suffix": [
         "ads.twitch.tv",
         "gql.twitch.tv",

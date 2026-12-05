@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T07:37:38Z",
+  "generated_at": "2026-12-05T17:48:47Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 155,
   "lists": [
@@ -949,7 +949,7 @@
       "description": "[Маршрут: Только в Прокси / VPN] Узкий список серверов выбора качества потока и рекламных вставок Twitch (usher.ttvnw.net, gql.twitch.tv, edge.ads.twitch.tv). Направьте его в Прокси (оставив остальной Twitch напрямую): видеопоток пойдёт напрямую без нагрузки на VPN, но пропадёт реклама и вернётся качество 1080p60 / 1440p.",
       "fallback_srs": "https://raw.githubusercontent.com/hydraponique/roscomvpn-geosite/master/release/sing-box/twitch-ads.srs",
       "counts": {
-        "domain": 0,
+        "domain": 2,
         "domain_suffix": 5,
         "domain_keyword": 0,
         "domain_regex": 0,
@@ -963,8 +963,8 @@
         "domains": "release/domains/twitch_ads.lst",
         "subnets": null
       },
-      "sha256_trs": "908a1ac231b69d3ecd710977af090cfbf47c07b0c53fd18023fe027581c1637c",
-      "sha256_srs": "158a9f8f3b99154704e58de64d8897fab6bc97bd83ccf6e7c73ee41a0671e3b7"
+      "sha256_trs": "4d8146a6cafaf8a35373bd1f8fdaecc1df39d2aa95176825472d747e801be99a",
+      "sha256_srs": "692d8fdf25e4510bea1a12ff8e352f17ab66d5138a109713e6fd5fbfc5b9b156"
     },
     {
       "id": "kick",
