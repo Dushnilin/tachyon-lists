@@ -37,7 +37,6 @@ arthub.ai
 artificialanalysis.ai
 assistant-s3-pa.googleapis.com
 augmentcode.com
-banana.dev
 bard.google.com
 baseten.co
 beam.cloud
@@ -92,6 +91,7 @@ cline.bot
 clipdrop.co
 cloudaicompanion.googleapis.com
 cloudcode-pa.googleapis.com
+codeassist.google.com
 codeium.com
 codeiumdata.com
 coderabbit.ai
@@ -129,6 +129,7 @@ cursorapi.com
 cursorvm.com
 d-id.com
 daily-cloudcode-pa.googleapis.com
+dashscope.aliyuncs.com
 deemos.com
 deepinfra.com
 deepmind.com
@@ -146,6 +147,7 @@ diabrowser.engineering
 dify.ai
 dola.com
 dreamgen.com
+dreamina.capcut.com
 dreamstudio.ai
 duck.ai
 edgeservices.bing.com
@@ -158,6 +160,7 @@ envato-static.com
 envato.com
 envatousercontent.com
 exafunction.com
+factory.ai
 fal.ai
 fal.media
 fal.run
@@ -260,6 +263,7 @@ lovart.ai
 lpsnmedia.net
 ltx.studio
 lumalabs.ai
+m365.cloud.microsoft
 magnific.ai
 magnific.com
 makersuite.google.com
@@ -279,6 +283,7 @@ mj.run
 modal.com
 modal.run
 models.dev
+modelscope.cn
 moises.ai
 moonshot.ai
 moonshot.cn
@@ -289,6 +294,7 @@ murf.ai
 muse.ai
 n8n.io
 naturalreaders.com
+nebius.com
 nightcafe.studio
 nijijourney.com
 notebook.google
@@ -351,6 +357,7 @@ proactivebackend-pa.googleapis.com
 production-copilot-host-westus.webpubsub.azure.com
 production-openaicom-storage.azureedge.net
 prompthero.com
+qianwen.com
 qoder.com
 qodo.ai
 qwen.ai
@@ -358,11 +365,11 @@ qwenlm.ai
 rask.ai
 recraft.ai
 remove.bg
-repl.co
 replicate.com
 replicate.delivery
 replit.com
 replit.dev
+reve.art
 riffusion.com
 robinfrontend-pa.googleapis.com
 roboflow.com
@@ -421,7 +428,6 @@ tripo3d.ai
 turn.livekit.cloud
 typesafe.ai
 udio.com
-udiousercontent.com
 ultralytics.com
 v0.app
 v0.dev

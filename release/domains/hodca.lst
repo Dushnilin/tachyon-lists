@@ -3,7 +3,6 @@ affirmtrust.com
 alphassl.com
 amazontrust.com
 aoc.cat
-atos.net
 awstrust.com
 catcert.cat
 cdn.globalsigncdn.com.cdn.cloudflare.net
@@ -16,7 +15,6 @@ comodoca3.com
 comodoca4.com
 crl.verisign.com
 csc3-2004-aia.verisign.com
-csc3-2004-crl.verisign.com
 csc3-2009-2-aia.verisign.com
 csc3-2009-2-crl.verisign.com
 csc3-2009-aia.verisign.com
@@ -78,7 +76,6 @@ instantssl.com
 lencr.org
 letsencrypt.com
 letsencrypt.org
-myatos.net
 netsolssl.com
 ocsp.verisign.com
 oemssl.cn
@@ -88,6 +85,7 @@ onsitecrl.verisign.com
 optimumssl.com
 orgc3-crl.verisign.com
 pki-ocsp.verisign.com
+pki.goog
 pki.symantec.com
 positivessl.com
 public-trust.com
@@ -123,12 +121,9 @@ svrsecure-t1-crl.verisign.com
 svrtrial-g2-aia.verisign.com
 svrtrial-g2-crl.verisign.com
 symauth.com
-symcb.com
-symcd.com
 thawte.com
 thawte.de
 thawte.fr
-trendmicro.com
 trust-provider.cn
 trust-provider.com
 usertrust.com

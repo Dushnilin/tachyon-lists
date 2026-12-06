@@ -1,10 +1,7 @@
 # Исключение некорректных TLD, коллизий с direct и публичных DNS из russia_inside
-full:ua
-full:psk
 showip.net
 yandexwebcache.net
 rnd.ru
-windsurf.com
 joyreactor.cc
 2gis.com.cy
 yandex.com.ua
@@ -22,3 +19,6 @@ iplocate.io
 8.8.4.4/32
 8.8.8.0/24
 8.8.4.0/24
+keyword:intel.
+keyword:dyson.
+keyword:deepl.

@@ -1,4 +1,4 @@
-# Исключение доменов, не относящихся к зарубежным сервисам с геоблокировкой по IP
+# Исключение доменов, не относящихся к зарубежным сервисам с геофильтрацией по IP
 4pda.to
 4pda.ru
 youtube.com
@@ -7,3 +7,6 @@ instagram.com
 facebook.com
 rutracker.org
 rutracker.ru
+keyword:intel.
+keyword:dyson.
+keyword:deepl.

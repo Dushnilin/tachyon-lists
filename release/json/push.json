@@ -12,6 +12,8 @@
         "alt7-mtalk.google.com",
         "alt8-mtalk.google.com",
         "android.clients.google.com",
+        "api.xmpush.global.xiaomi.com",
+        "api.xmpush.xiaomi.com",
         "connectivitycheck.android.com",
         "connectivitycheck.gstatic.com",
         "device-provisioning.googleapis.com",
@@ -19,7 +21,17 @@
         "firebaseinstallations.googleapis.com",
         "mtalk.google.com",
         "mtalk4.google.com",
-        "time.android.com"
+        "notify.windows.com",
+        "push-api.cloud.huawei.com",
+        "push.apple.com",
+        "push.samsungosp.com",
+        "pushmessage.samsung.com",
+        "register.xmpush.xiaomi.com",
+        "resolver.msg.global.xiaomi.net",
+        "resolver.msg.xiaomi.net",
+        "sgp-api.xmpush.global.xiaomi.com",
+        "time.android.com",
+        "wns.windows.com"
       ]
     }
   ]

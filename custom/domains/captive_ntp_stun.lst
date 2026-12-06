@@ -21,11 +21,9 @@ ping.archlinux.org
 pool.ntp.org
 stun.cloudflare.com
 stun.ekiga.net
-stun.ideasip.com
 stun.l.google.com
 stun.nextcloud.com
 stun.schlund.de
-stun.stunprotocol.org
 stun.voiparound.com
 stun.voipbuster.com
 stun.voipstunt.com
@@ -44,4 +42,3 @@ time2.google.com
 time3.google.com
 time4.google.com
 turn.matrix.org
-www.apple.cell.com

@@ -3,6 +3,9 @@
   "rules": [
     {
       "domain_suffix": [
+        "dashscope.aliyuncs.com",
+        "modelscope.cn",
+        "qianwen.com",
         "qwen.ai",
         "qwenlm.ai",
         "tongyi.aliyun.com",

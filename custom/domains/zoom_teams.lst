@@ -11,8 +11,6 @@ meet.turns.goog
 workspace.turns.goog
 teams.microsoft.com
 teams.live.com
-skypeassets.com
-lync.com
 webex.com
 ciscospark.com
 slack.com
@@ -23,7 +21,6 @@ slack-files.com
 slack-core.com
 slackb.com
 gather.town
-around.co
 whereby.com
 jitsi.org
 meet.jit.si
@@ -32,3 +29,5 @@ livekit.cloud
 daily.co
 loom.com
 loomcdn.com
+teams.cloud.microsoft
+statics.teams.cdn.office.net

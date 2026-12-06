@@ -1,0 +1,460 @@
+name: Audit Upstream & DNS Health
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: audit-health
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run upstream HTTP and custom DNS audit
+        id: audit
+        run: |
+          python3 - <<'PY'
+          from __future__ import annotations
+
+          import concurrent.futures
+          import email.utils
+          import ipaddress
+          import json
+          import os
+          import random
+          import re
+          import socket
+          import struct
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from typing import Any
+
+          ROOT = Path(".")
+          SOURCES_FILE = ROOT / "sources.json"
+          CUSTOM_DOMAINS_DIR = ROOT / "custom" / "domains"
+          USER_AGENT = "TachyonListsAudit/1.0 (+https://github.com/Dushnilin/tachyon-lists)"
+          STALE_THRESHOLD_DAYS = 90
+          DNS_SERVERS = ("1.1.1.1", "8.8.8.8")
+          QTYPES = (("A", 1), ("AAAA", 28), ("CNAME", 5), ("NS", 2))
+
+          _DOMAIN_LABEL_RE = re.compile(r"^[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?$")
+          _DOMAIN_BAD_CHARS = set("/:\\$^*|,;?&=!@#[](){}<>\"'`~+\t\r\n")
+
+
+          def format_url(template: str, upstreams: dict[str, str]) -> str:
+              res = template
+              for k, v in upstreams.items():
+                  res = res.replace("{" + k + "}", v.rstrip("/"))
+              return res
+
+
+          def collect_source_urls(cfg: dict[str, Any]) -> dict[str, list[str]]:
+              upstreams: dict[str, str] = cfg.get("upstreams", {})
+              url_to_lists: dict[str, list[str]] = {}
+
+              def add_url(url: str, lid: str) -> None:
+                  u = url.strip()
+                  if not u:
+                      return
+                  url_to_lists.setdefault(u, [])
+                  if lid not in url_to_lists[u]:
+                      url_to_lists[u].append(lid)
+
+              for item in cfg.get("lists", []):
+                  lid = str(item.get("id", ""))
+                  for src in item.get("sources", []):
+                      if not isinstance(src, dict):
+                          continue
+                      stype = str(src.get("type", "")).strip()
+                      if src.get("url"):
+                          add_url(format_url(str(src["url"]), upstreams), lid)
+                      elif stype == "dlc":
+                          base_key = src.get("repo") or src.get("upstream")
+                          if base_key and base_key in upstreams:
+                              base_url = upstreams[base_key].rstrip("/")
+                              entries = src.get("entries") if isinstance(src.get("entries"), list) else [src.get("entry")]
+                              for ent in entries:
+                                  if ent:
+                                      add_url(f"{base_url}/{str(ent).lstrip('/')}", lid)
+                      elif stype == "ripe_stat_asn":
+                          asns: list[Any] = []
+                          if src.get("asn"):
+                              asns.append(src["asn"])
+                          if isinstance(src.get("asns"), list):
+                              asns.extend(src["asns"])
+                          for a in asns:
+                              asn_str = str(a).strip().upper()
+                              if not asn_str:
+                                  continue
+                              if not asn_str.startswith("AS"):
+                                  asn_str = f"AS{asn_str}"
+                              add_url(
+                                  f"https://stat.ripe.net/data/announced-prefixes/data.json?resource={asn_str}",
+                                  lid,
+                              )
+                  fb = item.get("fallback_srs")
+                  if isinstance(fb, dict) and fb.get("upstream") in upstreams and fb.get("entry"):
+                      add_url(f"{upstreams[fb['upstream']].rstrip('/')}/{str(fb['entry']).lstrip('/')}", lid)
+                  elif isinstance(fb, str) and fb.strip():
+                      add_url(format_url(fb.strip(), upstreams), lid)
+
+              return url_to_lists
+
+
+          def check_url(url: str) -> dict[str, Any]:
+              now = datetime.now(timezone.utc)
+              cutoff = now - timedelta(days=STALE_THRESHOLD_DAYS)
+
+              for method in ("HEAD", "GET"):
+                  headers = {"User-Agent": USER_AGENT}
+                  if method == "GET":
+                      headers["Range"] = "bytes=0-1023"
+                  req = urllib.request.Request(url, headers=headers, method=method)
+                  try:
+                      with urllib.request.urlopen(req, timeout=20) as resp:
+                          status = getattr(resp, "status", 200)
+                          lm_raw = resp.headers.get("Last-Modified", "")
+                          age_days: int | None = None
+                          is_stale = False
+                          if lm_raw:
+                              try:
+                                  dt = email.utils.parsedate_to_datetime(lm_raw)
+                                  if dt.tzinfo is None:
+                                      dt = dt.replace(tzinfo=timezone.utc)
+                                  age_days = max(0, int((now - dt).total_seconds() // 86400))
+                                  is_stale = dt < cutoff
+                              except Exception:
+                                  pass
+                          return {
+                              "url": url,
+                              "ok": True,
+                              "status": status,
+                              "last_modified": lm_raw,
+                              "age_days": age_days,
+                              "stale": is_stale,
+                              "error": "",
+                          }
+                  except urllib.error.HTTPError as exc:
+                      if method == "HEAD" and exc.code in (403, 405, 501):
+                          continue
+                      if method == "GET" and exc.code == 416:
+                          return {
+                              "url": url,
+                              "ok": True,
+                              "status": 200,
+                              "last_modified": exc.headers.get("Last-Modified", "") if exc.headers else "",
+                              "age_days": None,
+                              "stale": False,
+                              "error": "",
+                          }
+                      return {
+                          "url": url,
+                          "ok": False,
+                          "status": exc.code,
+                          "last_modified": "",
+                          "age_days": None,
+                          "stale": False,
+                          "error": f"HTTP {exc.code}",
+                      }
+                  except Exception as exc:
+                      if method == "HEAD":
+                          continue
+                      return {
+                          "url": url,
+                          "ok": False,
+                          "status": 0,
+                          "last_modified": "",
+                          "age_days": None,
+                          "stale": False,
+                          "error": str(exc),
+                      }
+              return {
+                  "url": url,
+                  "ok": False,
+                  "status": 0,
+                  "last_modified": "",
+                  "age_days": None,
+                  "stale": False,
+                  "error": "Request failed",
+              }
+
+
+          def clean_domain(raw: str) -> str:
+              d = raw.strip().lower()
+              if not d:
+                  return ""
+              if d.startswith("*."):
+                  d = d[2:]
+              if d.endswith(".") and not d.endswith(".."):
+                  d = d[:-1]
+              if not d or d.startswith(".") or ".." in d:
+                  return ""
+              if any(c.isspace() for c in d) or any(c in _DOMAIN_BAD_CHARS for c in d):
+                  return ""
+              try:
+                  ipaddress.ip_address(d)
+                  return ""
+              except ValueError:
+                  pass
+              if not d.isascii():
+                  try:
+                      d = ".".join(lbl.encode("idna").decode("ascii").lower() for lbl in d.split("."))
+                  except UnicodeError:
+                      return ""
+              labels = d.split(".")
+              if len(labels) < 2 or len(d) > 253:
+                  return ""
+              for lbl in labels:
+                  if not _DOMAIN_LABEL_RE.match(lbl):
+                      return ""
+              if len(labels[-1]) < 2 or labels[-1].isdigit() or "_" in labels[-1]:
+                  return ""
+              return d
+
+
+          def collect_custom_domains() -> dict[str, list[str]]:
+              dom_to_files: dict[str, list[str]] = {}
+              if not CUSTOM_DOMAINS_DIR.is_dir():
+                  return dom_to_files
+              for lst_file in sorted(CUSTOM_DOMAINS_DIR.glob("*.lst")):
+                  lid = lst_file.stem
+                  for raw_line in lst_file.read_text(encoding="utf-8").splitlines():
+                      line = raw_line.split("#", 1)[0].strip()
+                      if not line or line.startswith(("!", "[", "@@")):
+                          continue
+                      if line.startswith("||"):
+                          line = line[2:].split("^", 1)[0]
+                      elif line.lower().startswith(("full:", "exact:", "domain:")):
+                          line = line.split(":", 1)[1]
+                      dom = clean_domain(line)
+                      if dom:
+                          dom_to_files.setdefault(dom, [])
+                          if lid not in dom_to_files[dom]:
+                              dom_to_files[dom].append(lid)
+              return dom_to_files
+
+
+          def _build_dns_query(domain: str, qtype: int) -> tuple[int, bytes]:
+              txid = random.randint(0, 65535)
+              header = struct.pack("!HHHHHH", txid, 0x0100, 1, 0, 0, 0)
+              qname = bytearray()
+              for label in domain.split("."):
+                  b = label.encode("ascii")
+                  qname.append(len(b))
+                  qname.extend(b)
+              qname.append(0)
+              question = bytes(qname) + struct.pack("!HH", qtype, 1)
+              return txid, header + question
+
+
+          def _dns_query_udp(server: str, domain: str, qtype: int, timeout: float = 3.0) -> tuple[int, int] | None:
+              txid, packet = _build_dns_query(domain, qtype)
+              with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                  sock.settimeout(timeout)
+                  sock.sendto(packet, (server, 53))
+                  data, _ = sock.recvfrom(4096)
+              if len(data) < 12:
+                  return None
+              resp_id, flags, _qd, ancount, _ns, _ar = struct.unpack("!HHHHHH", data[:12])
+              if resp_id != txid:
+                  return None
+              rcode = flags & 0x0F
+              return rcode, ancount
+
+
+          def _dns_query_tcp(server: str, domain: str, qtype: int, timeout: float = 4.0) -> tuple[int, int] | None:
+              txid, packet = _build_dns_query(domain, qtype)
+              framed = struct.pack("!H", len(packet)) + packet
+              with socket.create_connection((server, 53), timeout=timeout) as sock:
+                  sock.settimeout(timeout)
+                  sock.sendall(framed)
+                  hdr = sock.recv(2)
+                  if len(hdr) < 2:
+                      return None
+                  msg_len = struct.unpack("!H", hdr)[0]
+                  buf = bytearray()
+                  while len(buf) < msg_len:
+                      chunk = sock.recv(msg_len - len(buf))
+                      if not chunk:
+                          break
+                      buf.extend(chunk)
+              if len(buf) < 12:
+                  return None
+              resp_id, flags, _qd, ancount, _ns, _ar = struct.unpack("!HHHHHH", bytes(buf[:12]))
+              if resp_id != txid:
+                  return None
+              return flags & 0x0F, ancount
+
+
+          def check_domain_dns(domain: str) -> tuple[str, str]:
+              saw_nxdomain = False
+              saw_response = False
+              for _qname, qtype in QTYPES:
+                  res: tuple[int, int] | None = None
+                  for server in DNS_SERVERS:
+                      try:
+                          res = _dns_query_udp(server, domain, qtype)
+                          if res is not None:
+                              break
+                      except Exception:
+                          try:
+                              res = _dns_query_tcp(server, domain, qtype)
+                              if res is not None:
+                                  break
+                          except Exception:
+                              continue
+                  if res is None:
+                      continue
+                  saw_response = True
+                  rcode, ancount = res
+                  if rcode == 0 and ancount > 0:
+                      return domain, ""
+                  if rcode == 3:
+                      saw_nxdomain = True
+              if saw_nxdomain:
+                  return domain, "NXDOMAIN"
+              if saw_response:
+                  return domain, "NO_RECORDS"
+              return domain, "TIMEOUT"
+
+
+          cfg = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+          url_map = collect_source_urls(cfg)
+          dom_map = collect_custom_domains()
+
+          http_results: list[dict[str, Any]] = []
+          with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+              for res in pool.map(check_url, sorted(url_map)):
+                  http_results.append(res)
+
+          http_errors = [r for r in http_results if not r["ok"]]
+          stale_urls = [r for r in http_results if r["ok"] and r["stale"]]
+
+          dns_issues: list[tuple[str, str, list[str]]] = []
+          with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:
+              for dom, reason in pool.map(check_domain_dns, sorted(dom_map)):
+                  if reason:
+                      dns_issues.append((dom, reason, dom_map[dom]))
+
+          now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          lines: list[str] = [
+              f"## Upstream & DNS Health Report ({now_str})",
+              "",
+              "| Metric | Count |",
+              "|:---|---:|",
+              f"| Checked upstream URLs | {len(url_map)} |",
+              f"| Unreachable / HTTP errors | {len(http_errors)} |",
+              f"| Stale upstreams (>{STALE_THRESHOLD_DAYS} days) | {len(stale_urls)} |",
+              f"| Checked custom domains | {len(dom_map)} |",
+              f"| Unresolved custom domains | {len(dns_issues)} |",
+              "",
+          ]
+
+          if http_errors:
+              lines.append("### Upstream HTTP Errors")
+              lines.append("")
+              lines.append("| URL | Error | Lists |")
+              lines.append("|:---|:---|:---|")
+              for r in http_errors[:100]:
+                  lists_str = ", ".join(f"`{x}`" for x in url_map[r["url"]][:5])
+                  lines.append(f"| `{r['url']}` | {r['error']} | {lists_str} |")
+              if len(http_errors) > 100:
+                  lines.append(f"\n_... and {len(http_errors) - 100} more URL errors._")
+              lines.append("")
+
+          if stale_urls:
+              lines.append(f"### Stale Upstream URLs (>{STALE_THRESHOLD_DAYS} days)")
+              lines.append("")
+              lines.append("| URL | Age (days) | Last-Modified | Lists |")
+              lines.append("|:---|---:|:---|:---|")
+              for r in sorted(stale_urls, key=lambda x: -(x["age_days"] or 0))[:100]:
+                  lists_str = ", ".join(f"`{x}`" for x in url_map[r["url"]][:5])
+                  lines.append(f"| `{r['url']}` | {r['age_days']} | {r['last_modified']} | {lists_str} |")
+              lines.append("")
+
+          if dns_issues:
+              lines.append("### Custom Domains DNS Issues (`A`/`AAAA`/`CNAME`/`NS` via 1.1.1.1)")
+              lines.append("")
+              lines.append("| Domain | Status | Files |")
+              lines.append("|:---|:---|:---|")
+              for dom, reason, files in dns_issues[:150]:
+                  files_str = ", ".join(f"`custom/domains/{f}.lst`" for f in files[:5])
+                  lines.append(f"| `{dom}` | `{reason}` | {files_str} |")
+              if len(dns_issues) > 150:
+                  lines.append(f"\n_... and {len(dns_issues) - 150} more unresolved domains._")
+              lines.append("")
+
+          if not http_errors and not stale_urls and not dns_issues:
+              lines.append("All upstream URLs and custom domain DNS checks passed without warnings.")
+              lines.append("")
+
+          report_text = "\n".join(lines)
+          Path("audit_report.md").write_text(report_text, encoding="utf-8", newline="\n")
+
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(report_text + "\n")
+
+          has_issues = "true" if (http_errors or stale_urls or dns_issues) else "false"
+          out_path = os.environ.get("GITHUB_OUTPUT")
+          if out_path:
+              with open(out_path, "a", encoding="utf-8") as fh:
+                  fh.write(f"has_issues={has_issues}\n")
+                  fh.write(f"http_errors={len(http_errors)}\n")
+                  fh.write(f"stale_urls={len(stale_urls)}\n")
+                  fh.write(f"dns_issues={len(dns_issues)}\n")
+
+          print(
+              f"[audit] urls={len(url_map)} http_errors={len(http_errors)} "
+              f"stale={len(stale_urls)} domains={len(dom_map)} dns_issues={len(dns_issues)}"
+          )
+          PY
+
+      - name: Sync GitHub audit issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_ISSUES: ${{ steps.audit.outputs.has_issues }}
+        run: |
+          TITLE="[Audit] Upstream & DNS health report"
+          ISSUE_NUM=$(gh issue list \
+            --state open \
+            --search "\"$TITLE\" in:title" \
+            --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" \
+            | head -n 1)
+
+          if [ "$HAS_ISSUES" = "true" ]; then
+            if [ -n "$ISSUE_NUM" ]; then
+              gh issue edit "$ISSUE_NUM" --body-file audit_report.md
+              echo "Updated open audit issue #$ISSUE_NUM"
+            else
+              gh issue create --title "$TITLE" --body-file audit_report.md
+              echo "Created new audit issue"
+            fi
+          else
+            if [ -n "$ISSUE_NUM" ]; then
+              gh issue comment "$ISSUE_NUM" --body "All upstream URLs and custom domain DNS checks passed. Closing audit issue."
+              gh issue close "$ISSUE_NUM"
+              echo "Closed resolved audit issue #$ISSUE_NUM"
+            else
+              echo "No audit issues detected and no open audit issue to close."
+            fi
+          fi

@@ -222,6 +222,9 @@
           "type": "srs",
           "url": "{runetfreedom_geosite_srs}/geosite-ru-available-only-inside.srs"
         }
+      ],
+      "include_lists": [
+        "ru_only_inside"
       ]
     },
     {
@@ -258,6 +261,16 @@
       "sources": []
     },
     {
+      "id": "kz_inside",
+      "group": "regional",
+      "kind": "domains",
+      "recommended_action": "direct",
+      "title": "Казахстан (внутри) — банки (Kaspi, Halyk, Freedom), eGov и сервисы РК",
+      "description": "[Маршрут: Напрямую (Direct — для пользователей в Казахстане)] Локальные банки, государственные порталы, операторы связи и популярные онлайн-сервисы Республики Казахстан.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/kz_inside.srs",
+      "sources": []
+    },
+    {
       "id": "ru_whitelist",
       "group": "direct",
       "kind": "domains",
@@ -285,10 +298,6 @@
       "description": "[Маршрут: Напрямую (Direct)] Все национальные доменные зоны России и СНГ (.ru, .рф, .su, .рус, .москва, .дети, .татар, .by, .бел, .kz, .қаз), а также международные домены российских компаний (Яндекс, VK, Mail.ru, Kaspersky, 1С, 2ГИС, Rutube).",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ru.srs",
       "sources": [
-        {
-          "type": "srs",
-          "url": "{runetfreedom_geosite_srs}/geosite-category-ru.srs"
-        },
         {
           "type": "singbox_json",
           "url": "{metacubex_geosite}/category-ru.json"
@@ -381,6 +390,44 @@
       ]
     },
     {
+      "id": "os_updates_cdn",
+      "group": "direct",
+      "kind": "domains",
+      "recommended_action": "direct",
+      "title": "Обновления ОС и OTA (Direct) — Windows Update, Apple Software Update, Android OTA",
+      "description": "[Маршрут: Напрямую (Direct)] Домены серверов обновлений Windows Update, Apple iOS/macOS Software Update и Android OTA для прямой загрузки крупных системных пакетов без нагрузки на туннель.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/os_updates_cdn.srs",
+      "sources": [
+        {
+          "type": "singbox_json",
+          "url": "{metacubex_geosite}/win-update.json"
+        },
+        {
+          "type": "singbox_json",
+          "url": "{metacubex_geosite}/apple-update.json"
+        }
+      ]
+    },
+    {
+      "id": "ru_banks_gov",
+      "group": "direct",
+      "kind": "domains",
+      "recommended_action": "direct",
+      "title": "Банки РФ, Госуслуги и маркетплейсы (Direct, компактный) — облегчённый список для роутеров",
+      "description": "[Маршрут: Напрямую (Direct)] Компактный список ключевых банков РФ, СБП, государственных порталов и крупных площадок для устройств с ограниченным объёмом памяти.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/ru_banks_gov.srs",
+      "sources": [
+        {
+          "type": "singbox_json",
+          "url": "{metacubex_geosite}/category-bank-ru.json"
+        },
+        {
+          "type": "singbox_json",
+          "url": "{metacubex_geosite}/category-gov-ru.json"
+        }
+      ]
+    },
+    {
       "id": "ai_all",
       "group": "ai",
       "kind": "domains",
@@ -417,6 +464,24 @@
           "type": "srs",
           "url": "{roscomvpn_geosite_srs}/google-deepmind.srs"
         }
+      ],
+      "include_lists": [
+        "openai",
+        "anthropic",
+        "google_ai",
+        "xai",
+        "openrouter",
+        "cursor",
+        "perplexity",
+        "copilot",
+        "deepseek",
+        "qwen",
+        "kimi",
+        "midjourney",
+        "elevenlabs",
+        "huggingface",
+        "ai_video",
+        "ai_cloud_gpu"
       ]
     },
     {
@@ -610,7 +675,7 @@
       "kind": "domains",
       "recommended_action": "proxy",
       "title": "Microsoft & GitHub Copilot — GitHub Copilot, Copilot Chat, Workspace и Designer",
-      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Все домены автодополнения кода GitHub Copilot (githubcopilot.com, copilot-proxy.githubusercontent.com) и ассистента Microsoft Copilot в Windows, Edge и Office 365 (copilot.microsoft.com, sydney.bing.com).",
+      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Все домены автодополнения кода GitHub Copilot (githubcopilot.com, copilot-proxy.githubusercontent.com) и ассистента Microsoft Copilot в Windows, Edge и Microsoft 365 (copilot.microsoft.com, copilot.cloud.microsoft, m365.cloud.microsoft).",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-github-copilot.srs",
       "sources": [
         {
@@ -833,7 +898,7 @@
       "kind": "domains",
       "recommended_action": "proxy",
       "title": "Spotify — музыкальный стриминг, аудио-CDN и клиентские API",
-      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Все домены Spotify: spotify.com, scdn.co, spotifycdn.com, audio-ak-spotify-com.akamaized.net, psavn.com и серверы авторизации приложений.",
+      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Все домены Spotify: spotify.com, scdn.co, spotifycdn.com, audio-ak-spotify-com.akamaized.net, pscdn.co и серверы авторизации приложений.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-spotify.srs",
       "sources": [
         {
@@ -1104,8 +1169,8 @@
       "group": "media",
       "kind": "domains",
       "recommended_action": "proxy",
-      "title": "Зарубежные онлайн-кинотеатры — Disney+, Max (HBO), Amazon Prime Video, Hulu, Paramount+ и Plex",
-      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Западные стриминговые сервисы и медиасерверы: Disney+ (disneyplus.com, bamgrid.com), Max / HBO (max.com, hbomax.com), Amazon Prime Video (primevideo.com, aiv-cdn.net), Hulu, Paramount+, Peacock, MUBI и облако домашнего медиасервера Plex (plex.tv, plex.direct).",
+      "title": "Зарубежные онлайн-кинотеатры — Disney+, HBO Max, Amazon Prime Video, Hulu, Paramount+ и Plex",
+      "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Западные стриминговые сервисы и медиасерверы: Disney+ (disneyplus.com, bamgrid.com), HBO Max (max.com, hbomax.com), Amazon Prime Video (primevideo.com, aiv-cdn.net), Hulu, Paramount+, Peacock, MUBI и облако домашнего медиасервера Plex (plex.tv, plex.direct).",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/disney.srs",
       "sources": [
         {
@@ -1302,7 +1367,7 @@
       "kind": "mixed",
       "recommended_action": "proxy",
       "title": "X (Twitter) — соцсеть, короткие ссылки t.co и медиа-CDN (twimg.com)",
-      "description": "[Маршрут: В Прокси / VPN или Desync] Домены и IP-подсети соцсети X / Twitter: x.com, twitter.com, t.co, twimg.com, abs.twimg.com, pbs.twimg.com и video.twimg.com.",
+      "description": "[Маршрут: В Прокси / VPN или Desync] Домены и IP-подсети соцсети X / Twitter (x.com, twitter.com, t.co, twimg.com, abs.twimg.com, pbs.twimg.com, video.twimg.com), а также федеративные соцсети Bluesky (bsky.app, bsky.network) и Mastodon.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/twitter.srs",
       "sources": [
         {
@@ -1352,7 +1417,7 @@
       "kind": "domains",
       "recommended_action": "proxy",
       "title": "Signal, Viber, TeamSpeak и Matrix — мессенджеры и голосовые чаты",
-      "description": "[Маршрут: В Прокси / VPN] Альтернативные мессенджеры и голосовые серверы для командной связи: Signal (signal.org, whispersystems.org), Viber (viber.com), TeamSpeak 3/5 (teamspeak.com, myteamspeak.com), Guilded, Element / Matrix, Threema, Session, SimpleX и Wire.",
+      "description": "[Маршрут: В Прокси / VPN] Альтернативные мессенджеры и голосовые серверы для командной связи: Signal (signal.org, whispersystems.org), Viber (viber.com), TeamSpeak 3/5 (teamspeak.com, myteamspeak.com), Element / Matrix, Threema, Session, SimpleX и Wire.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-signal.srs",
       "sources": [
         {
@@ -1529,6 +1594,39 @@
           "type": "srs",
           "url": "{roscomvpn_geosite_srs}/faceit.srs"
         }
+      ],
+      "include_lists": [
+        "steam",
+        "epicgames",
+        "ubisoft",
+        "warthunder",
+        "blizzard",
+        "callofduty",
+        "riot",
+        "origin",
+        "consoles_all",
+        "handheld_consoles",
+        "console_homebrew",
+        "gog",
+        "wargaming",
+        "hoyoverse",
+        "minecraft",
+        "rockstar",
+        "pubg",
+        "roblox",
+        "supercell",
+        "escapefromtarkov",
+        "faceit",
+        "game_backends",
+        "cs2_dota2",
+        "survival_coop",
+        "mmorpg",
+        "netease_tencent_games",
+        "japanese_publishers",
+        "fighting_racing",
+        "strategy_sim",
+        "chess_boardgames",
+        "gaming_mods_stats"
       ]
     },
     {
@@ -1656,7 +1754,7 @@
       "kind": "mixed",
       "recommended_action": "proxy",
       "title": "Call of Duty и Demonware — Warzone, Black Ops 6, Modern Warfare II/III, CoD HQ и микропатчи",
-      "description": "[Маршрут: В Прокси / VPN (устраняет ошибки HUENEME-NEGEV / TRAVIS-RILEA и вечный цикл «Обновление завершено. Требуется перезапуск»)] Полный список доменов и 805 IP-подсетей матчей Call of Duty для Steam, Battle.net, Xbox Game Pass и PlayStation: шлюзы матчмейкинга и лобби Demonware (demonware.net + AS60229), CDN микропатчей и шейдеров Beenox (d2cyf1jgpkmugk.cloudfront.net, fastdl/content.callofduty.com, cod-live-updates.activision.com, blzstatic.com) и игровые серверы Warzone.",
+      "description": "[Маршрут: В Прокси / VPN (устраняет ошибки HUENEME-NEGEV / TRAVIS-RILEA и вечный цикл «Обновление завершено. Требуется перезапуск»)] Полный список доменов и официальных BGP-подсетей матчей Call of Duty для Steam, Battle.net, Xbox Game Pass и PlayStation: шлюзы матчмейкинга и лобби Demonware (demonware.net + AS60229 / AS57976), CDN микропатчей и шейдеров Beenox (d2cyf1jgpkmugk.cloudfront.net, fastdl/content.callofduty.com, cod-live-updates.activision.com, blzstatic.com) и игровые серверы Warzone.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/activision-blizzard.srs",
       "sources": [
         {
@@ -1676,8 +1774,19 @@
           "url": "{runetfreedom_geosite_srs}/geosite-blizzard.srs"
         },
         {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS60229.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS57976.list"
+        },
+        {
           "type": "ripe_stat_asn",
-          "asn": "AS60229"
+          "asns": [
+            "AS60229",
+            "AS57976"
+          ]
         }
       ],
       "exclude_lists": [
@@ -1713,7 +1822,7 @@
       "group": "gaming",
       "kind": "domains",
       "recommended_action": "proxy",
-      "title": "EA / Origin — EA App, Apex Legends, Battlefield, EA Sports FC и The Sims",
+      "title": "EA App (ex-Origin) — Apex Legends, Battlefield, EA Sports FC и The Sims",
       "description": "[Маршрут: В Прокси / VPN] Домены Electronic Arts: ea.com, origin.com, tnt-ea.com, apexlegends.com и серверы авторизации, античита и загрузки игр EA App.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ea.srs",
       "sources": [
@@ -1796,6 +1905,12 @@
           "type": "singbox_json",
           "url": "{metacubex_geosite}/oculus.json"
         }
+      ],
+      "include_lists": [
+        "xbox",
+        "playstation",
+        "nintendo",
+        "meta_quest"
       ]
     },
     {
@@ -2139,6 +2254,10 @@
         {
           "type": "plain_subnets",
           "url": "{metacubex_asn}/AS22697.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asn": "AS22697"
         }
       ]
     },
@@ -2147,7 +2266,7 @@
       "group": "gaming",
       "kind": "domains",
       "recommended_action": "proxy",
-      "title": "Supercell — Brawl Stars, Clash Royale, Clash of Clans, Squad Busters",
+      "title": "Supercell — Brawl Stars, Clash Royale, Clash of Clans, Hay Day и mo.co",
       "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Игровые серверы, домены авторизации Supercell ID и CDN обновлений для всех мобильных игр Supercell (ограничивают вход с российских и белорусских IP).",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/supercell.srs",
       "sources": [
@@ -2274,10 +2393,6 @@
       "sources": [
         {
           "type": "singbox_json",
-          "url": "{metacubex_geosite}/netease.json"
-        },
-        {
-          "type": "singbox_json",
           "url": "{metacubex_geosite}/tencent-games.json"
         }
       ]
@@ -2366,8 +2481,8 @@
       "group": "gaming",
       "kind": "domains",
       "recommended_action": "proxy",
-      "title": "Менеджеры модов, оверлеи и стат-трекеры — Thunderstore, Overwolf, WeMod, Tracker.gg, OP.GG и HLTV",
-      "description": "[Маршрут: В Прокси / VPN] Платформы моддинга, игровых оверлеев, трейнеров и киберспортивной статистики за CDN Cloudflare и с региональными ограничениями: Thunderstore Mod Manager / r2modman (thunderstore.io, gcdn.thunderstore.io), Overwolf (overwolf.com), WeMod, ModDB, GameBanana, SteamDB, Tracker.gg, OP.GG, U.GG, Mobalytics, Dotabuff, OpenDota, Stratz, Leetify, Maxroll, Wowhead, Poe.ninja и HLTV.org.",
+      "title": "Менеджеры модов, оверлеи и стат-трекеры — Thunderstore, Overwolf, Wand, Tracker.gg, OP.GG и HLTV",
+      "description": "[Маршрут: В Прокси / VPN] Платформы моддинга, игровых оверлеев, трейнеров и киберспортивной статистики за CDN Cloudflare и с региональными ограничениями: Thunderstore Mod Manager / r2modman (thunderstore.io, gcdn.thunderstore.io), Overwolf (overwolf.com), Wand (ex-WeMod), ModDB, GameBanana, SteamDB, Tracker.gg, OP.GG, U.GG, Mobalytics, Dotabuff, OpenDota, Stratz, Leetify, Maxroll, Wowhead, Poe.ninja и HLTV.org.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-enhance-gaming.srs",
       "sources": [
         {
@@ -2428,7 +2543,7 @@
       "kind": "domains",
       "recommended_action": "proxy",
       "title": "Google Play — магазин приложений Android, обновления и APK-серверы (gvt1/gvt2)",
-      "description": "[Маршрут: В Прокси / VPN (для платных приложений и смены региона) или Direct] Домены магазина Google Play и скачивания приложений Android: play.google.com, play.googleapis.com, android.clients.google.com, gvt1.com, gvt2.com и xn--ngstr-lra8j.com.",
+      "description": "[Маршрут: В Прокси / VPN (для платных приложений и смены региона) или Direct] Домены магазина Google Play и скачивания приложений Android: play.google.com, play.googleapis.com, gvt1.com, gvt2.com и xn--ngstr-lra8j.com.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-play.srs",
       "sources": [
         {
@@ -2953,6 +3068,16 @@
       ]
     },
     {
+      "id": "cdn_web_assets",
+      "group": "tech",
+      "kind": "domains",
+      "recommended_action": "proxy",
+      "title": "Веб-CDN, шрифты и статика — jsDelivr, cdnjs, unpkg, Google Fonts, esm.sh",
+      "description": "[Маршрут: В Прокси / VPN] Публичные CDN статических веб-ресурсов, JavaScript-библиотек и шрифтов для корректной загрузки интерфейса зарубежных сайтов.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cdn_web_assets.srs",
+      "sources": []
+    },
+    {
       "id": "cloudflare",
       "group": "infra",
       "kind": "subnets",
@@ -2986,10 +3111,10 @@
     {
       "id": "fastly",
       "group": "infra",
-      "kind": "domains",
+      "kind": "mixed",
       "recommended_action": "proxy",
       "title": "Fastly CDN — домены и инфраструктура сети доставки контента Fastly",
-      "description": "[Маршрут: В Прокси / VPN] Домены и подсети CDN-провайдера Fastly (fastly.net, fastlylb.net, fsdn.com), используемого Reddit, GitHub, StackOverflow, PyPI и многими западными сервисами.",
+      "description": "[Маршрут: В Прокси / VPN] Домены и BGP-подсети CDN-провайдера Fastly (fastly.net, fastlylb.net, AS54113), используемого Reddit, GitHub, StackOverflow, PyPI и многими западными сервисами.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-fastly.srs",
       "sources": [
         {
@@ -3001,8 +3126,12 @@
           "url": "{metacubex_geosite}/fastly.json"
         },
         {
-          "type": "srs",
-          "url": "{runetfreedom_geoip_srs}/geoip-fastly.srs"
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS54113.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asn": "AS54113"
         }
       ]
     },
@@ -3011,8 +3140,8 @@
       "group": "infra",
       "kind": "subnets",
       "recommended_action": "proxy",
-      "title": "Hetzner — IP-подсети европейских датацентров Hetzner (Германия и Финляндия)",
-      "description": "[Маршрут: В Прокси / VPN] Подсети европейских датацентров хостинг-провайдера Hetzner Online (Германия и Финляндия).",
+      "title": "Hetzner — IP-подсети датацентров Hetzner (Германия, Финляндия, США и Сингапур)",
+      "description": "[Маршрут: В Прокси / VPN] Подсети датацентров хостинг-провайдера Hetzner Online (Германия, Финляндия, США и Сингапур).",
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/hetzner.srs",
       "sources": [
         {
@@ -3028,6 +3157,10 @@
           "url": "{metacubex_asn}/AS212317.list"
         },
         {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS215859.list"
+        },
+        {
           "type": "ripe_stat_asn",
           "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS24940"
         },
@@ -3038,6 +3171,10 @@
         {
           "type": "ripe_stat_asn",
           "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS212317"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS215859"
         }
       ]
     },
@@ -3097,7 +3234,7 @@
       "kind": "domains",
       "recommended_action": "proxy",
       "title": "Speedtest и проверка IP — Ookla Speedtest, Fast.com, 2ip, Whoer, BrowserLeaks и Ping.pe",
-      "description": "[Маршрут: В Прокси / VPN (для теста скорости и IP туннеля) или Direct] Сервисы замера скорости интернета, проверки внешнего IP-адреса, DNS-утечек и маршрутов: Speedtest (speedtest.net, ookla.com), Fast.com, Cloudflare Speed, 2ip.ru / 2ip.io, Whoer.net, BrowserLeaks, IPLeak, IPinfo, Check-Host и Ping.pe.",
+      "description": "[Маршрут: В Прокси / VPN (для теста скорости и IP туннеля) или Direct] Сервисы замера скорости интернета, проверки внешнего IP-адреса, DNS-утечек и маршрутов: Speedtest (speedtest.net, ookla.com), Fast.com, Cloudflare Speed, 2ip.io / 2ip.me, Whoer.net, BrowserLeaks, IPLeak, IPinfo, Check-Host и Ping.pe.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ookla-speedtest.srs",
       "sources": [
         {
@@ -3167,18 +3304,94 @@
           "url": "{metacubex_asn}/AS199524.list"
         },
         {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS202422.list"
+        },
+        {
           "type": "ripe_stat_asn",
           "asns": [
             "AS31898",
             "AS20473",
             "AS63949",
             "AS12876",
-            "AS199524"
+            "AS199524",
+            "AS202422"
           ]
+        },
+        {
+          "type": "oracle_ip_ranges",
+          "url": "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
         }
       ],
       "exclude_lists": [
         "geoip_ru"
+      ]
+    },
+    {
+      "id": "aws",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "Amazon Web Services (AWS) — официальные IP-подсети облака AWS (EC2, S3, без CloudFront)",
+      "description": "[Маршрут: В Прокси / VPN] Официальные публичные IPv4/IPv6-подсети облачной инфраструктуры Amazon Web Services (EC2, S3 и др.) за вычетом диапазонов CloudFront.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/aws.srs",
+      "sources": [
+        {
+          "type": "aws_ip_ranges",
+          "url": "https://ip-ranges.amazonaws.com/ip-ranges.json"
+        }
+      ],
+      "exclude_lists": [
+        "cloudfront"
+      ]
+    },
+    {
+      "id": "gcp",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "Google Cloud Platform (GCP) — официальные IP-подсети облака Google Cloud",
+      "description": "[Маршрут: В Прокси / VPN] Официальные IPv4/IPv6-подсети облачной платформы Google Cloud Platform (cloud.json + AS396982).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/gcp.srs",
+      "sources": [
+        {
+          "type": "google_ip_ranges",
+          "url": "https://www.gstatic.com/ipranges/cloud.json"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS396982.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asn": "AS396982"
+        }
+      ]
+    },
+    {
+      "id": "akamai",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "Akamai CDN — официальные BGP-подсети сети доставки контента Akamai (AS20940 / AS16625)",
+      "description": "[Маршрут: В Прокси / VPN] Публичные IPv4/IPv6-подсети сети доставки контента Akamai Technologies по данным BGP (AS20940, AS16625).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/akamai.srs",
+      "sources": [
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS20940.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS16625.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asns": [
+            "AS20940",
+            "AS16625"
+          ]
+        }
       ]
     },
     {
@@ -3341,8 +3554,8 @@
       "group": "other",
       "kind": "domains",
       "recommended_action": "proxy",
-      "title": "Сайты 18+ (Adult) — Pornhub, XVideos, xHamster, OnlyFans, Fansly, Chaturbate",
-      "description": "[Маршрут: В Прокси / VPN или Desync] Крупнейшие сайты категории 18+, видео-CDN и платформы подписок с региональными ограничениями доступа.",
+      "title": "Сайты 18+ (Adult) — Pornhub, XVideos, xHamster, Chaturbate",
+      "description": "[Маршрут: В Прокси / VPN или Desync] Крупнейшие сайты категории 18+ и видео-CDN с региональными ограничениями доступа.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-porn.srs",
       "sources": [
         {
@@ -3383,10 +3596,6 @@
       "description": "[Маршрут: Только в Прокси / VPN — региональные ограничения и геоблок] Иностранные интернет-магазины и маркетплейсы: iHerb (iherb.com), Amazon (amazon.com), eBay (ebay.com), маркетплейс Poizon / Dewu (dewu.com, poizon.com), StockX, GOAT, Chrono24, Farfetch, ASOS, Yoox, Net-a-Porter, Nike, Adidas, Uniqlo, Zara и IKEA.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/amazon.srs",
       "sources": [
-        {
-          "type": "singbox_json",
-          "url": "{metacubex_geosite}/amazon.json"
-        },
         {
           "type": "singbox_json",
           "url": "{metacubex_geosite}/ebay.json"
@@ -3470,8 +3679,8 @@
       "fallback_srs": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.srs",
       "sources": [
         {
-          "type": "srs",
-          "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.srs"
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/pro-onlydomains.txt"
         }
       ]
     },
@@ -3491,6 +3700,10 @@
         {
           "type": "plain_domains",
           "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/MobileFilter/sections/adservers.txt"
+        },
+        {
+          "type": "plain_domains",
+          "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt"
         },
         {
           "type": "singbox_json",
@@ -3566,6 +3779,10 @@
         {
           "type": "srs",
           "url": "{roscomvpn_geosite_srs}/win-spy.srs"
+        },
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/native.winoffice-onlydomains.txt"
         }
       ]
     },
@@ -3579,14 +3796,6 @@
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-xiaomi@ads.srs",
       "sources": [
         {
-          "type": "srs",
-          "url": "{runetfreedom_geosite_srs}/geosite-xiaomi@ads.srs"
-        },
-        {
-          "type": "srs",
-          "url": "{runetfreedom_geosite_srs}/geosite-samsung@ads.srs"
-        },
-        {
           "type": "singbox_json",
           "url": "{metacubex_geosite}/xiaomi@ads.json"
         },
@@ -3595,8 +3804,20 @@
           "url": "{metacubex_geosite}/samsung@ads.json"
         },
         {
-          "type": "singbox_json",
-          "url": "{metacubex_geosite}/apple@ads.json"
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/native.xiaomi-onlydomains.txt"
+        },
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/native.samsung-onlydomains.txt"
+        },
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/native.lgwebos-onlydomains.txt"
+        },
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/native.roku-onlydomains.txt"
         }
       ]
     },
@@ -3679,7 +3900,7 @@
       "kind": "subnets",
       "recommended_action": "block",
       "title": "Emerging Threats, Spamhaus DROP и FireHOL Level 2 (Block) — базовая IP-защита от ботнетов и угона подсетей",
-      "description": "[Маршрут: Блокировать (Block)] Базовый исходящий IP-фильтр сетевых угроз без ложных срабатываний (аналог профилей threat, etcompromised, spamhaus, firehol_level2 и dshield в banIP): атакующие и ботнет-адреса FireHOL Level 2, скомпрометированные узлы Emerging Threats (ET Block & Compromised), похищенные подсети Spamhaus DROP / eDROP и активные сканеры SANS DShield.",
+      "description": "[Маршрут: Блокировать (Block)] Базовый исходящий IP-фильтр сетевых угроз без ложных срабатываний (аналог профилей threat, etcompromised, spamhaus, firehol_level2 в banIP): атакующие и ботнет-адреса FireHOL Level 2, скомпрометированные узлы Emerging Threats (ET Block & Compromised) и похищенные подсети Spamhaus DROP (IPv4/IPv6).",
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/et_spamhaus_block.srs",
       "sources": [
         {
@@ -3701,14 +3922,6 @@
         {
           "type": "plain_subnets",
           "url": "https://www.spamhaus.org/drop/dropv6.txt"
-        },
-        {
-          "type": "plain_subnets",
-          "url": "{firehol_ipsets}/spamhaus_edrop.netset"
-        },
-        {
-          "type": "plain_subnets",
-          "url": "{firehol_ipsets}/dshield.netset"
         }
       ],
       "exclude_lists": [
@@ -3748,8 +3961,8 @@
       "group": "block",
       "kind": "subnets",
       "recommended_action": "block",
-      "title": "IPsum, CINS Army и Binary Defense (Block) — активные ботнеты, сканеры уязвимостей и брутфорс-узлы",
-      "description": "[Маршрут: Блокировать (Block)] Сводный список IP-адресов с подтверждённой вредоносной активностью по данным десятков независимых сенсоров и ханипотов (аналог профилей ipsum, cinsscore и binarydefense в banIP): IPsum (Level 3+), CINS Army (Sentinel IPS) и Binary Defense ATIF.",
+      "title": "IPsum, CINS Army, FireHOL Abusers и GreenSnow (Block) — активные ботнеты, сканеры уязвимостей и брутфорс-узлы",
+      "description": "[Маршрут: Блокировать (Block)] Сводный список IP-адресов с подтверждённой вредоносной активностью по данным десятков независимых сенсоров и ханипотов: IPsum (Level 3+), CINS Army (Sentinel IPS), FireHOL Abusers 1d и GreenSnow.",
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/botnet_attackers_ip_block.srs",
       "sources": [
         {
@@ -3762,7 +3975,11 @@
         },
         {
           "type": "plain_subnets",
-          "url": "https://www.binarydefense.com/banlist.txt"
+          "url": "{firehol_ipsets}/firehol_abusers_1d.netset"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "https://blocklist.greensnow.co/greensnow.txt"
         }
       ],
       "exclude_lists": [
@@ -3770,6 +3987,36 @@
         "telegram",
         "geoip_ru",
         "ru_whitelist"
+      ]
+    },
+    {
+      "id": "ads_hagezi_light",
+      "group": "block",
+      "kind": "domains",
+      "recommended_action": "block",
+      "title": "Реклама и трекеры (Hagezi Light) — облегчённый список фильтрации для слабых роутеров",
+      "description": "[Маршрут: Блокировать (Block)] Облегчённый список фильтрации рекламных сетей и счётчиков аналитики (Hagezi Multi Light) с минимальным потреблением памяти.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/ads_hagezi_light.srs",
+      "sources": [
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/light-onlydomains.txt"
+        }
+      ]
+    },
+    {
+      "id": "oisd_big",
+      "group": "block",
+      "kind": "domains",
+      "recommended_action": "block",
+      "title": "Реклама и трекеры (OISD Big) — сбалансированная фильтрация с минимумом ложных срабатываний",
+      "description": "[Маршрут: Блокировать (Block)] Популярный список фильтрации рекламы и трекеров OISD Big с акцентом на совместимость и отсутствие поломок сайтов.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/oisd_big.srs",
+      "sources": [
+        {
+          "type": "plain_domains",
+          "url": "https://big.oisd.nl/domainswild2"
+        }
       ]
     },
     {

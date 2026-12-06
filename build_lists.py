@@ -770,6 +770,21 @@ _HOSTS_IGNORED_NAMES: frozenset[str] = frozenset({
     "ip6-allhosts",
 })
 
+_ADBLOCK_ALLOWED_MODIFIERS: frozenset[str] = frozenset({
+    "third-party",
+    "all",
+    "document",
+    "popup",
+    "important",
+    "script",
+    "image",
+    "xmlhttprequest",
+    "subdocument",
+    "frame",
+    "ping",
+    "beacon",
+})
+
 
 def parse_plain_domains(text: str) -> RuleBucket:
     bucket = RuleBucket()
@@ -796,14 +811,23 @@ def parse_plain_domains(text: str) -> RuleBucket:
 
         if line.startswith("||"):
             rest = line[2:]
-            if any(ch in rest for ch in "$*/|?=,"):
-                continue
             if "^" in rest:
                 dom_part, after = rest.split("^", 1)
-                if after:
+                if any(ch in dom_part for ch in "$*/|?=,~"):
                     continue
+                if after:
+                    if not after.startswith("$"):
+                        continue
+                    mods_raw = after[1:]
+                    if not mods_raw or any(ch in mods_raw for ch in "~="):
+                        continue
+                    mods = [m.strip().lower() for m in mods_raw.split(",")]
+                    if not mods or any(m not in _ADBLOCK_ALLOWED_MODIFIERS for m in mods):
+                        continue
                 line = dom_part
             else:
+                if any(ch in rest for ch in "$*/|?=,"):
+                    continue
                 line = rest
         elif line.lower().startswith(("full:", "exact:", "domain:")):
             raw_dom = line.split(":", 1)[1]
@@ -996,6 +1020,43 @@ def parse_google_ip_ranges(
     return bucket
 
 
+def parse_oracle_ip_ranges(
+    raw_bytes: bytes,
+    region: str | list[str] | None = None,
+    tag: str | list[str] | None = None,
+) -> RuleBucket:
+    """Parse Oracle Cloud (OCI) public_ip_ranges.json with optional region/tag filters."""
+    bucket = RuleBucket()
+    obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
+    reg_filter = _normalize_filter_set(region, upper=True)
+    tag_filter = _normalize_filter_set(tag, upper=True)
+    regions = obj.get("regions", [])
+    if not isinstance(regions, list):
+        return bucket
+    for reg_entry in regions:
+        if not isinstance(reg_entry, dict):
+            continue
+        if reg_filter and str(reg_entry.get("region", "")).upper() not in reg_filter:
+            continue
+        cidrs = reg_entry.get("cidrs", [])
+        if not isinstance(cidrs, list):
+            continue
+        for item in cidrs:
+            if not isinstance(item, dict):
+                continue
+            if tag_filter:
+                item_tags = item.get("tags", [])
+                if not isinstance(item_tags, list):
+                    continue
+                upper_tags = {str(t).strip().upper() for t in item_tags if str(t).strip()}
+                if upper_tags.isdisjoint(tag_filter):
+                    continue
+            cidr = item.get("cidr", "")
+            if isinstance(cidr, str) and cidr:
+                _add_network_to_bucket(bucket, cidr)
+    return bucket
+
+
 def parse_cloudflare_ips(raw_bytes: bytes, include_jdcloud: bool = False) -> RuleBucket:
     """Parse official Cloudflare IP ranges (JSON v4 API or plain-text ips-v4/ips-v6)."""
     text = raw_bytes.decode("utf-8", errors="replace").strip()
@@ -1173,6 +1234,7 @@ def optimize_bucket(
     exclude_cidrs: set[str] | None = None,
     exclude_exact_domains: set[str] | None = None,
     exclude_no_suffix: set[str] | None = None,
+    exclude_keywords: set[str] | None = None,
     list_id: str = "",
     group: str = "",
 ) -> tuple[list[str], list[str], list[str], list[str], list[str], list[str]]:
@@ -1268,7 +1330,8 @@ def optimize_bucket(
         else [str(n) for n in ipaddress.collapse_addresses(v6_nets)]
     )
 
-    keywords = sorted({k.strip().lower() for k in bucket.domain_keyword if k.strip()})
+    ex_keywords = {k.strip().lower() for k in (exclude_keywords or set()) if k.strip()}
+    keywords = sorted({k.strip().lower() for k in bucket.domain_keyword if k.strip()} - ex_keywords)
     regexes = sorted({r.strip() for r in bucket.domain_regex if r.strip()})
 
     return (
@@ -1831,7 +1894,7 @@ def _format_source_label(src: dict[str, Any]) -> str:
                 m_res = re.search(r"resource=([^&]+)", parsed.query)
                 if m_res:
                     label = f"stat.ripe.net/{m_res.group(1)}"
-            elif parsed.query and stype not in ("aws_ip_ranges", "geofeed_csv", "google_ip_ranges"):
+            elif parsed.query and stype not in ("aws_ip_ranges", "geofeed_csv", "google_ip_ranges", "oracle_ip_ranges"):
                 label = f"{label}?{parsed.query}"
         if stype == "aws_ip_ranges":
             extra = [str(src[k]) for k in ("service", "region") if src.get(k)]
@@ -1845,6 +1908,10 @@ def _format_source_label(src: dict[str, Any]) -> str:
             extra = [str(src[k]) for k in ("service", "scope") if src.get(k)]
             if extra:
                 label = f"{label} ({', '.join(extra)})"
+        elif stype == "oracle_ip_ranges":
+            extra = [str(src[k]) for k in ("region", "tag") if src.get(k)]
+            if extra:
+                label = f"{label} ({', '.join(extra)})"
         return f"`{label}`"
     return f"`{stype or 'unknown'}`"
 
@@ -1856,6 +1923,9 @@ def _format_item_sources(item_cfg: dict[str, Any], *, include_excludes: bool = T
         parts.append(f"`custom/domains/{lid}.lst`")
     if (CUSTOM_DIR / "subnets" / f"{lid}.lst").is_file():
         parts.append(f"`custom/subnets/{lid}.lst`")
+    if item_cfg.get("include_lists"):
+        inc_joined = ", ".join(f"`{x}`" for x in item_cfg["include_lists"])
+        parts.append(f"include_lists: {inc_joined}")
     if include_excludes and item_cfg.get("exclude_lists"):
         exc_joined = ", ".join(f"`{x}`" for x in item_cfg["exclude_lists"])
         parts.append(f"exclude_lists: {exc_joined}")
@@ -2019,20 +2089,22 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
         readme_path.write_text(updated, encoding="utf-8", newline="\n")
 
 
-def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[str]]:
+def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[str], set[str]]:
     """
     Parse an exclude file supporting:
       - IPv4/IPv6 addresses and CIDRs -> cidr_excludes
       - `full:<domain>` / `exact:<domain>` / `domain:<domain>` -> exact_excludes
       - `no_suffix:<domain>` / `suffix_exact:<domain>` -> no_suffix_excludes
+      - `keyword:<val>` / `domain_keyword:<val>` -> keyword_excludes
       - `domain_suffix:<domain>` / `suffix:<domain>` / plain `<domain>` -> suffix_excludes
     """
     suffix_excludes: set[str] = set()
     exact_excludes: set[str] = set()
     cidr_excludes: set[str] = set()
     no_suffix_excludes: set[str] = set()
+    keyword_excludes: set[str] = set()
     if not path.is_file():
-        return suffix_excludes, exact_excludes, cidr_excludes, no_suffix_excludes
+        return suffix_excludes, exact_excludes, cidr_excludes, no_suffix_excludes, keyword_excludes
 
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         entry = raw_line.split("#", 1)[0].split(";", 1)[0].strip()
@@ -2051,6 +2123,11 @@ def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[s
             if dom:
                 no_suffix_excludes.add(dom)
             continue
+        if lower.startswith(("keyword:", "domain_keyword:")):
+            kw = entry.split(":", 1)[1].strip().lower()
+            if kw:
+                keyword_excludes.add(kw)
+            continue
         if lower.startswith(("domain_suffix:", "suffix:")):
             raw_dom = entry.split(":", 1)[1]
             dom = clean_domain(raw_dom)
@@ -2066,7 +2143,7 @@ def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[s
         dom = clean_domain(entry)
         if dom:
             suffix_excludes.add(dom)
-    return suffix_excludes, exact_excludes, cidr_excludes, no_suffix_excludes
+    return suffix_excludes, exact_excludes, cidr_excludes, no_suffix_excludes, keyword_excludes
 
 
 def load_builtin_ads_excludes(*, refresh: bool = False) -> tuple[set[str], set[str]]:
@@ -2118,6 +2195,7 @@ def _source_urls_with_formats(src: dict[str, Any], upstreams: dict[str, str]) ->
         "singbox_json": "json",
         "aws_ip_ranges": "json",
         "google_ip_ranges": "json",
+        "oracle_ip_ranges": "json",
         "ripe_stat_asn": "json",
         "valve_sdr": "json",
     }
@@ -2213,8 +2291,58 @@ def validate_release() -> int:
         log(f"ERROR: Missing sources file: {SOURCES_FILE}")
         return 1
     cfg = json.loads(SOURCES_FILE.read_text(encoding="utf-8"))
+    upstreams: dict[str, str] = cfg.get("upstreams", {})
     cfg_lists: list[dict[str, Any]] = cfg.get("lists", [])
     cfg_by_id = {str(item["id"]): item for item in cfg_lists}
+
+    # Check sources.json integrity: duplicate source URLs and include_lists/exclude_lists references
+    for item in cfg_lists:
+        lid = str(item.get("id", ""))
+        seen_urls: set[str] = set()
+        for src in item.get("sources", []):
+            if not isinstance(src, dict):
+                continue
+            for url, _ in _source_urls_with_formats(src, upstreams):
+                if url in seen_urls:
+                    errors.append(f"[{lid}] duplicate source URL in sources.json: {url}")
+                else:
+                    seen_urls.add(url)
+        for field in ("include_lists", "exclude_lists"):
+            for ref in item.get(field, []):
+                ref_id = str(ref).strip()
+                if ref_id and ref_id not in cfg_by_id:
+                    errors.append(f"[{lid}] unknown {field} reference in sources.json: {ref_id}")
+
+    # Check for orphaned custom/*.lst files without a matching list ID in sources.json
+    for sub in ("domains", "subnets", "exclude"):
+        cdir = CUSTOM_DIR / sub
+        if not cdir.is_dir():
+            continue
+        for fpath in sorted(cdir.glob("*.lst")):
+            if sub == "exclude" and fpath.name == "domains.lst":
+                continue
+            if fpath.stem not in cfg_by_id:
+                errors.append(
+                    f"Orphaned custom file {fpath.relative_to(ROOT_DIR).as_posix()} (unknown ID in sources.json)"
+                )
+
+    # Check for direct conflicts between custom/domains/<id>.lst and custom/exclude/<id>.lst
+    custom_dom_dir = CUSTOM_DIR / "domains"
+    custom_exc_dir = CUSTOM_DIR / "exclude"
+    if custom_dom_dir.is_dir() and custom_exc_dir.is_dir():
+        for dom_file in sorted(custom_dom_dir.glob("*.lst")):
+            lid = dom_file.stem
+            exc_file = custom_exc_dir / f"{lid}.lst"
+            if not exc_file.is_file():
+                continue
+            dom_bucket = parse_plain_domains(dom_file.read_text(encoding="utf-8"))
+            exc_suf, exc_exact, _exc_cidr, exc_no_suffix, _exc_kw = _parse_exclude_file(exc_file)
+            for d in sorted(dom_bucket.domain):
+                if _is_domain_excluded(d, exc_exact, exc_suf):
+                    errors.append(f"[{lid}] conflict between custom/domains/{lid}.lst and custom/exclude/{lid}.lst: {d}")
+            for s in sorted(dom_bucket.domain_suffix):
+                if s in exc_no_suffix or _is_domain_excluded(s, exc_exact, exc_suf):
+                    errors.append(f"[{lid}] conflict between custom/domains/{lid}.lst and custom/exclude/{lid}.lst: {s}")
 
     catalog_file = RELEASE_DIR / "catalog.json"
     if not catalog_file.is_file():
@@ -2333,11 +2461,15 @@ def validate_release() -> int:
                 errors.append(f"[{lid}] invalid .srs magic bytes")
             elif entry.get("sha256_srs") and hashlib.sha256(sbytes).hexdigest() != entry["sha256_srs"]:
                 errors.append(f"[{lid}] sha256_srs mismatch vs catalog.json")
+            if entry.get("size_srs") is not None and len(sbytes) != int(entry["size_srs"]):
+                errors.append(f"[{lid}] size_srs mismatch: catalog={entry['size_srs']} actual={len(sbytes)}")
 
         if tpath.is_file():
             tbytes = tpath.read_bytes()
             if entry.get("sha256_trs") and hashlib.sha256(tbytes).hexdigest() != entry["sha256_trs"]:
                 errors.append(f"[{lid}] sha256_trs mismatch vs catalog.json")
+            if entry.get("size_trs") is not None and len(tbytes) != int(entry["size_trs"]):
+                errors.append(f"[{lid}] size_trs mismatch: catalog={entry['size_trs']} actual={len(tbytes)}")
             try:
                 summary = decode_tsrs_v2_summary(tbytes)
                 if kind == "domains" and (summary["v4_count"] > 0 or summary["v6_count"] > 0):
@@ -2412,7 +2544,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
     tachyon_bin = ensure_tachyon_core_binary()
     log(f"Using tachyon-core compiler: {tachyon_bin}")
 
-    # Resolve transitive exclude_lists dependencies so --only still resolves exclusions accurately
+    # Resolve transitive exclude_lists / include_lists dependencies so --only still resolves accurately
     needed_ids: set[str] = set()
     queue = [str(item["id"]) for item in target_lists_cfg]
     while queue:
@@ -2422,12 +2554,13 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         needed_ids.add(cur)
         item_cfg = cfg_by_id.get(cur)
         if item_cfg:
-            for dep in item_cfg.get("exclude_lists", []):
-                dep_id = str(dep).strip()
-                if dep_id and dep_id not in cfg_by_id:
-                    raise RuntimeError(f"[{cur}] unknown exclude_lists target: {dep_id}")
-                if dep_id and dep_id not in needed_ids:
-                    queue.append(dep_id)
+            for field in ("exclude_lists", "include_lists"):
+                for dep in item_cfg.get(field, []):
+                    dep_id = str(dep).strip()
+                    if dep_id and dep_id not in cfg_by_id:
+                        raise RuntimeError(f"[{cur}] unknown {field} target: {dep_id}")
+                    if dep_id and dep_id not in needed_ids:
+                        queue.append(dep_id)
 
     # Read existing catalog.json upfront for shrink-guard and conditional generated_at
     catalog_file = RELEASE_DIR / "catalog.json"
@@ -2474,7 +2607,9 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
                 log(f"WARN: Failed prefetching {url}: {exc}")
 
     global_exc_file = CUSTOM_DIR / "exclude" / "domains.lst"
-    global_exc_sufs, global_exc_exact, global_exc_cidrs, global_exc_no_suffix = _parse_exclude_file(global_exc_file)
+    global_exc_sufs, global_exc_exact, global_exc_cidrs, global_exc_no_suffix, global_exc_keywords = (
+        _parse_exclude_file(global_exc_file)
+    )
     ads_exact, ads_suffixes = load_builtin_ads_excludes(refresh=refresh) if need_ads_list else (set(), set())
 
     resolved_memo: dict[
@@ -2577,6 +2712,12 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
                     bucket.merge(
                         parse_google_ip_ranges(raw, service=src.get("service"), scope=src.get("scope"))
                     )
+                elif stype == "oracle_ip_ranges":
+                    url = format_url(str(src["url"]), upstreams)
+                    raw = fetch_url_bytes(url, refresh=refresh, expected_format="json")
+                    bucket.merge(
+                        parse_oracle_ip_ranges(raw, region=src.get("region"), tag=src.get("tag"))
+                    )
                 elif stype == "cloudflare_ips":
                     url = format_url(str(src["url"]), upstreams)
                     raw = fetch_url_bytes(url, refresh=refresh)
@@ -2603,25 +2744,49 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
             if fb_bucket is not None:
                 bucket.merge(fb_bucket)
 
+        for inc in item_cfg.get("include_lists", []):
+            inc_id = str(inc).strip()
+            if not inc_id:
+                continue
+            i_exact, i_sufs, i_kw, i_rx, i_v4, i_v6, _if, _it = resolve_list_items(inc_id, stack + (lid,))
+            bucket.domain.update(i_exact)
+            bucket.domain_suffix.update(i_sufs)
+            bucket.domain_keyword.update(i_kw)
+            bucket.domain_regex.update(i_rx)
+            if kind in ("subnets", "mixed"):
+                bucket.ip_cidr.update(i_v4)
+                bucket.ip_cidr.update(i_v6)
+
         custom_dom_file = CUSTOM_DIR / "domains" / f"{lid}.lst"
+        custom_dom_protected: set[str] = set()
         if custom_dom_file.is_file():
-            bucket.merge(parse_plain_domains(custom_dom_file.read_text(encoding="utf-8")))
+            custom_dom_bucket = parse_plain_domains(custom_dom_file.read_text(encoding="utf-8"))
+            bucket.merge(custom_dom_bucket)
+            custom_dom_protected = {
+                clean_domain(d)
+                for d in (custom_dom_bucket.domain | custom_dom_bucket.domain_suffix)
+                if clean_domain(d)
+            }
 
         custom_sub_file = CUSTOM_DIR / "subnets" / f"{lid}.lst"
         if custom_sub_file.is_file():
             bucket.merge(parse_plain_subnets(custom_sub_file.read_text(encoding="utf-8")))
 
-        exc_suf, exc_exact, exc_cidr, exc_no_suffix = _parse_exclude_file(CUSTOM_DIR / "exclude" / f"{lid}.lst")
+        exc_suf, exc_exact, exc_cidr, exc_no_suffix, exc_keywords = _parse_exclude_file(
+            CUSTOM_DIR / "exclude" / f"{lid}.lst"
+        )
 
         if group != "block" and lid != "twitch_ads":
             g_suf = global_exc_sufs - PROTECTED_PUSH_DOMAINS if lid == "push" else global_exc_sufs
             g_exact = global_exc_exact - PROTECTED_PUSH_DOMAINS if lid == "push" else global_exc_exact
-            a_suf = ads_suffixes - PROTECTED_PUSH_DOMAINS if lid == "push" else ads_suffixes
-            a_exact = ads_exact - PROTECTED_PUSH_DOMAINS if lid == "push" else ads_exact
+            protected_ads = (PROTECTED_PUSH_DOMAINS if lid == "push" else set()) | custom_dom_protected
+            a_suf = ads_suffixes - protected_ads
+            a_exact = ads_exact - protected_ads
             exc_suf |= g_suf | a_suf
             exc_exact |= g_exact | a_exact
             exc_cidr |= global_exc_cidrs
             exc_no_suffix |= global_exc_no_suffix
+            exc_keywords |= global_exc_keywords
 
         for dep in item_cfg.get("exclude_lists", []):
             dep_id = str(dep).strip()
@@ -2640,6 +2805,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
             exclude_cidrs=exc_cidr,
             exclude_exact_domains=exc_exact,
             exclude_no_suffix=exc_no_suffix,
+            exclude_keywords=exc_keywords,
             list_id=lid,
             group=group,
         )
@@ -2829,13 +2995,14 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
                     "subnets": f"release/subnets/{lid}.lst" if (v4_cidrs or v6_cidrs) else None,
                 },
                 "sha256_trs": trs_sha256,
+                "size_trs": len(trs_bytes),
             }
         )
 
     # Compile all .json -> .srs in parallel using tachyon-core
     log(f"Compiling {len(compile_jobs)} binary .srs rule-sets via tachyon-core...")
 
-    def compile_one(job: tuple[str, Path, Path]) -> tuple[str, str]:
+    def compile_one(job: tuple[str, Path, Path]) -> tuple[str, str, int]:
         lid, jpath, spath = job
         tmp_spath = spath.with_name(f".{lid}.{os.getpid()}_{uuid.uuid4().hex[:8]}.srs.tmp")
         try:
@@ -2843,7 +3010,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
                 [str(tachyon_bin), "rule-set", "compile", str(jpath), "-o", str(tmp_spath)],
                 capture_output=True,
                 text=True,
-                timeout=60,
+                timeout=120,
             )
             if res.returncode != 0 or not tmp_spath.is_file():
                 raise RuntimeError(f"Failed compiling {lid}.srs: {res.stderr.strip()}")
@@ -2853,18 +3020,18 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
             tmp_spath.replace(spath)
         finally:
             tmp_spath.unlink(missing_ok=True)
-        return lid, sha256_file(spath)
+        return lid, sha256_file(spath), spath.stat().st_size
 
-    srs_hashes: dict[str, str] = {}
+    srs_meta: dict[str, tuple[str, int]] = {}
     if compile_jobs:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            for lid, h in pool.map(compile_one, compile_jobs):
-                srs_hashes[lid] = h
+            for lid, h, sz in pool.map(compile_one, compile_jobs):
+                srs_meta[lid] = (h, sz)
 
     for entry in catalog_entries:
         lid = str(entry["id"])
-        if lid in srs_hashes:
-            entry["sha256_srs"] = srs_hashes[lid]
+        if lid in srs_meta:
+            entry["sha256_srs"], entry["size_srs"] = srs_meta[lid]
 
     # Prune orphaned artifacts removed from sources.json during a full build
     if only_ids is None:

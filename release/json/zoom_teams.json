@@ -3,7 +3,6 @@
   "rules": [
     {
       "domain_suffix": [
-        "around.co",
         "ciscospark.com",
         "daily.co",
         "gather.town",
@@ -13,13 +12,11 @@
         "livekit.io",
         "loom.com",
         "loomcdn.com",
-        "lync.com",
         "meet.google.com",
         "meet.jit.si",
         "meet.turns.goog",
         "meetings.clients6.google.com",
         "meetings.googleapis.com",
-        "skypeassets.com",
         "slack-core.com",
         "slack-edge.com",
         "slack-files.com",
@@ -31,6 +28,8 @@
         "slackcertified.com",
         "slackdemo.com",
         "slackhq.com",
+        "statics.teams.cdn.office.net",
+        "teams.cloud.microsoft",
         "teams.live.com",
         "teams.microsoft.com",
         "webex.ca",
@@ -69,6 +68,8 @@
         "20.203.158.80/28",
         "20.203.190.192/26",
         "52.61.100.128/25",
+        "52.112.0.0/14",
+        "52.120.0.0/14",
         "64.211.144.0/24",
         "64.224.32.0/19",
         "69.174.110.0/23",
@@ -113,7 +114,11 @@
         "221.123.139.192/27",
         "2001:4860:4864:4:8000::/128",
         "2001:4860:4864:5::/64",
-        "2001:4860:4864:6::/64"
+        "2001:4860:4864:6::/64",
+        "2603:1027::/48",
+        "2603:1037::/48",
+        "2603:1047::/48",
+        "2603:1057::/48"
       ]
     }
   ]

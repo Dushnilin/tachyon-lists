@@ -58,6 +58,9 @@ jobs:
       - name: Validate generated release artifacts
         run: python3 build_lists.py --validate
 
+      - name: Run regression invariants
+        run: python3 tests/test_invariants.py
+
       - name: Commit updated release artifacts to main
         id: commit
         run: |

@@ -1,0 +1,18 @@
+# Push-уведомления (Apple APNs, Huawei, Xiaomi, Samsung, Windows WNS)
+push.apple.com
+courier.push.apple.com
+init.push.apple.com
+api.push.apple.com
+api.development.push.apple.com
+push-api.cloud.huawei.com
+register.xmpush.xiaomi.com
+api.xmpush.global.xiaomi.com
+resolver.msg.global.xiaomi.net
+resolver.msg.xiaomi.net
+push.samsungosp.com
+gld.push.samsungosp.com
+wns.windows.com
+notify.windows.com
+pushmessage.samsung.com
+api.xmpush.xiaomi.com
+sgp-api.xmpush.global.xiaomi.com

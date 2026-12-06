@@ -1,0 +1,4 @@
+# Исключение AI-сервисов, попадающих из nvidia.json
+huggingface.co
+hf.co
+hf.space

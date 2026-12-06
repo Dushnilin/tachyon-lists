@@ -3,8 +3,10 @@
   "rules": [
     {
       "domain_suffix": [
+        "hangouts.clients6.google.com",
         "hangouts.googleapis.com",
         "meet.google.com",
+        "meet.googleapis.com",
         "meet.turns.goog",
         "meetings.clients6.google.com",
         "meetings.googleapis.com",

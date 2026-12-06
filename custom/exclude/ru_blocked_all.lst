@@ -1,10 +1,7 @@
 # Исключение некорректных TLD, публичных DNS, CDN-адресов и коллизий РФ из ru_blocked_all
-full:ua
-full:psk
 showip.net
 yandexwebcache.net
 rnd.ru
-windsurf.com
 joyreactor.cc
 2gis.com.cy
 yandex.com.ua

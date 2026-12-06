@@ -1,2 +1,5 @@
 # Do not block Microsoft Edge CDN required by Windows / Edge / Xbox
 msedge.net
+wns.windows.com
+notify.windows.com
+api.cortana.ai

@@ -3,6 +3,7 @@
   "rules": [
     {
       "domain": [
+        "gog-cdn-lumen.secure2.footprint.net",
         "gog.qtlglb.com"
       ],
       "domain_suffix": [
@@ -11,7 +12,6 @@
         "cdprojekt.red",
         "cdprojektred.com",
         "cyberpunk.net",
-        "gog-cdn-lumen.secure2.footprint.net",
         "gog-cdn.akamaized.net",
         "gog-services.com",
         "gog-statics.com",

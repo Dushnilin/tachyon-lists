@@ -31,7 +31,6 @@ classroom.google.com
 groups.google.com
 workspace.google.com
 admin.google.com
-one.google.com
 maps.google.com
 earth.google.com
 timeline.google.com
@@ -41,12 +40,10 @@ contacts.google.com
 photos.google.com
 keep.google.com
 tasks.google.com
-meet.google.com
 chat.google.com
 messages.google.com
 voice.google.com
 hangouts.google.com
-news.google.com
 books.google.com
 scholar.google.com
 finance.google.com
@@ -63,7 +60,6 @@ about.google.com
 blog.google.com
 search.google.com
 images.google.com
-suggestqueries.google.com
 lens.google.com
 assistant.google.com
 home.google.com
@@ -83,7 +79,6 @@ full:firebase.google.com
 console.firebase.google.com
 colab.research.google.com
 fonts.google.com
-apis.google.com
 ogs.google.com
 notifications.google.com
 full:clients.google.com
@@ -105,7 +100,6 @@ dl.google.com
 safebrowsing.google.com
 chrome.google.com
 chromewebstore.google.com
-mtalk.google.com
 alt1-mtalk.google.com
 alt2-mtalk.google.com
 alt3-mtalk.google.com
@@ -115,7 +109,6 @@ alt6-mtalk.google.com
 alt7-mtalk.google.com
 alt8-mtalk.google.com
 pki.google.com
-ssl.google.com
 recaptcha.google.com
 www.googleapis.com
 fonts.googleapis.com
@@ -124,7 +117,6 @@ ajax.googleapis.com
 storage.googleapis.com
 maps.googleapis.com
 translate.googleapis.com
-oauth2.googleapis.com
 openidconnect.googleapis.com
 accounts.googleapis.com
 people.googleapis.com
@@ -184,10 +176,6 @@ workspace.google
 pixel.google
 research.google
 pki.goog
-dns.goog
-about.goog
-domains.goog
-workspace.goog
 experiments.withgoogle.com
 grow.withgoogle.com
 cloud.withgoogle.com

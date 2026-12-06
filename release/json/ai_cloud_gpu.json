@@ -4,7 +4,6 @@
     {
       "domain_suffix": [
         "anyscale.com",
-        "banana.dev",
         "baseten.co",
         "beam.cloud",
         "cerebras.ai",
@@ -17,6 +16,7 @@
         "fal.run",
         "featherless.ai",
         "fireworks.ai",
+        "groq.com",
         "hyperbolic.xyz",
         "jarvislabs.ai",
         "lambda.ai",
@@ -24,6 +24,7 @@
         "lepton.ai",
         "modal.com",
         "modal.run",
+        "nebius.com",
         "novita.ai",
         "paperspace.com",
         "predibase.com",
