@@ -1,19 +1,9 @@
 #!/usr/bin/env python3
-"""
-Standalone regression and invariant checks for Tachyon routing lists.
-
-Validates:
-- Zero direct conflicts between custom/domains/<id>.lst and custom/exclude/<id>.lst
-- Zero silently dropped domains from custom/domains/*.lst in release/json/*.json
-- Regression invariants across critical categories
-- Presence of newly added categories in sources.json and release/json/
-- 100% include_lists coverage for aggregate lists (ai_all, games_all, russia_outside)
-
-Exit code: 0 on success, 1 on any failed invariant.
-"""
+"""Проверка инвариантов и регрессий для собранных списков Tachyon."""
 
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import json
 import re
@@ -22,6 +12,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from build_lists import apply_tdlt_v1, build_tdlt_v1, compile_tsrs_v2, decode_tdlt_v1
 SOURCES_FILE = ROOT_DIR / "sources.json"
 CUSTOM_DIR = ROOT_DIR / "custom"
 RELEASE_JSON_DIR = ROOT_DIR / "release" / "json"
@@ -229,6 +223,7 @@ def parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[st
             cidr_excludes.add(str(net))
             continue
         except ValueError:
+            # не CIDR, разбираем строку как домен
             pass
         dom = clean_domain(entry)
         if dom:
@@ -367,7 +362,6 @@ def check_regression_invariants(
             if is_domain_matched(dom, exact_s, suf_s):
                 errors.append(f"[invariant] {lid}: forbidden domain {dom!r} is matched")
 
-    # twitch_ads: exact twitch.tv, www.twitch.tv
     data = get_rule("twitch_ads")
     if data is not None:
         exact_s, suf_s, _, _ = data
@@ -385,13 +379,11 @@ def check_regression_invariants(
     forbid_domains("android_ads_block", ("byteoversea.com",))
     forbid_domains("telemetry_mobile_block", ("byteoversea.com",))
 
-    # discord / discord_voice: 35.217.0.0/16
     for lid in ("discord", "discord_voice"):
         data = get_rule(lid)
         if data is not None and not is_cidr_covered("35.217.0.0/16", data[3]):
             errors.append(f"[invariant] {lid}: expected CIDR 35.217.0.0/16 not covered")
 
-    # google_services: no suffix google.com, no youtube.com, no gemini.google.com
     data = get_rule("google_services")
     if data is not None:
         exact_s, suf_s, _, _ = data
@@ -411,12 +403,10 @@ def check_regression_invariants(
         ),
     )
 
-    # et_spamhaus_block: no 1.1.1.1/32
     data = get_rule("et_spamhaus_block")
     if data is not None and is_cidr_overlapping("1.1.1.1/32", data[3]):
         errors.append("[invariant] et_spamhaus_block: forbidden IP 1.1.1.1/32 is matched")
 
-    # fastly: ip_cidr > 500
     data = get_rule("fastly")
     if data is not None and len(data[3]) <= 500:
         errors.append(f"[invariant] fastly: expected len(ip_cidr) > 500, got {len(data[3])}")
@@ -432,7 +422,6 @@ def check_regression_invariants(
     require_domains("paas_db", ("mongodb.net",))
     require_domains("kick", ("live-video.net", "pusher.com"))
 
-    # zoom_teams: teams.cloud.microsoft, 52.112.0.0/14
     require_domains("zoom_teams", ("teams.cloud.microsoft",))
     data = get_rule("zoom_teams")
     if data is not None and not is_cidr_covered("52.112.0.0/14", data[3]):
@@ -443,7 +432,6 @@ def check_regression_invariants(
     require_domains("hodca", ("pki.goog",))
     forbid_domains("hodca", ("symcb.com", "atos.net"))
 
-    # geoblock / russia_inside: no keywords intel., dyson., deepl.
     for lid in ("geoblock", "russia_inside"):
         data = get_rule(lid)
         if data is not None:
@@ -452,7 +440,6 @@ def check_regression_invariants(
                 if kw in kw_s:
                     errors.append(f"[invariant] {lid}: forbidden domain_keyword {kw!r} present")
 
-    # 9 new categories present in sources.json and release/json/
     for lid in REQUIRED_NEW_CATEGORIES:
         if lid not in cfg_by_id:
             errors.append(f"[invariant] required category {lid!r} missing from sources.json")
@@ -549,6 +536,65 @@ def check_aggregate_coverage(
                     )
 
 
+def check_tdlt_roundtrip(errors: list[str]) -> None:
+    base = compile_tsrs_v2(
+        domains=["exact-keep.example", "exact-del.example"],
+        suffixes=["suf-keep.example", "suf-del.example", "parent.example"],
+        keywords=["kwkeep", "kwdel"],
+        regexes=["^re-[0-9]+\\.example$"],
+        ip_cidrs=["198.51.100.0/24", "2001:db9::/32"],
+        total_rules=1,
+    )
+    target = compile_tsrs_v2(
+        domains=["exact-keep.example", "exact-add.example"] + [f"pad-{i}.example" for i in range(40)],
+        suffixes=["suf-keep.example", "suf-add.example", "parent.example"],
+        keywords=["kwkeep", "kwadd"],
+        regexes=["^re-[0-9]+\\.example$"],
+        ip_cidrs=["198.51.100.0/25", "198.51.100.192/26", "203.0.113.0/24", "2001:db9::/33", "2001:dba::/32"],
+        total_rules=1,
+    )
+    patch = build_tdlt_v1(base, target)
+    if patch is None:
+        errors.append("[tdlt] build_tdlt_v1 returned None for valid delta")
+        return
+    meta = decode_tdlt_v1(patch)
+    if not meta["ops"]:
+        errors.append("[tdlt] decoded patch has 0 operations")
+    try:
+        rebuilt = apply_tdlt_v1(base, patch)
+    except Exception as exc:
+        errors.append(f"[tdlt] apply_tdlt_v1 raised: {exc}")
+        return
+    if rebuilt != target:
+        errors.append(f"[tdlt] rebuilt image bytes mismatch: got {len(rebuilt)} vs expected {len(target)}")
+
+
+def check_release_deltas(errors: list[str]) -> None:
+    tachyon_dir = ROOT_DIR / "release" / "tachyon"
+    delta_files = sorted(tachyon_dir.glob("*.trs.delta"))
+    if not delta_files:
+        errors.append("[tdlt] expected non-empty release/tachyon/*.trs.delta set")
+        return
+    for dpath in delta_files:
+        lid = dpath.name[: -len(".trs.delta")]
+        tpath = tachyon_dir / f"{lid}.trs"
+        if not tpath.is_file():
+            errors.append(f"[tdlt] orphan delta without base .trs: {dpath.name}")
+            continue
+        tbytes = tpath.read_bytes()
+        dbytes = dpath.read_bytes()
+        try:
+            meta = decode_tdlt_v1(dbytes)
+        except Exception as exc:
+            errors.append(f"[tdlt] {dpath.name} failed decode_tdlt_v1: {exc}")
+            continue
+        trs_sha = hashlib.sha256(tbytes).hexdigest()
+        if meta["target_sha256"] != trs_sha:
+            errors.append(f"[tdlt] {dpath.name} target_sha256 != {lid}.trs")
+        if len(dbytes) >= len(tbytes):
+            errors.append(f"[tdlt] {dpath.name} ({len(dbytes)} B) is not smaller than {lid}.trs ({len(tbytes)} B)")
+
+
 def main() -> int:
     if not SOURCES_FILE.is_file():
         print(f"[invariants] ERROR: missing {SOURCES_FILE}", file=sys.stderr)
@@ -563,6 +609,8 @@ def main() -> int:
     check_custom_domains_not_dropped(cfg_by_id, rule_cache, errors)
     check_regression_invariants(cfg_by_id, rule_cache, errors)
     check_aggregate_coverage(cfg_by_id, rule_cache, errors)
+    check_tdlt_roundtrip(errors)
+    check_release_deltas(errors)
 
     if errors:
         for err in errors[:80]:

@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -80,20 +82,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          shopt -s nullglob
           TAG="latest"
+          ASSETS=(
+            release/sing-box/*.srs
+            release/tachyon/*.trs
+            release/tachyon/*.trs.delta
+            release/catalog.json
+            release/sha256sums.txt
+          )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" \
-              release/sing-box/*.srs \
-              release/tachyon/*.trs \
-              release/catalog.json \
-              release/sha256sums.txt \
-              --clobber
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
           else
-            gh release create "$TAG" \
-              release/sing-box/*.srs \
-              release/tachyon/*.trs \
-              release/catalog.json \
-              release/sha256sums.txt \
+            gh release create "$TAG" "${ASSETS[@]}" \
               --title "Tachyon Lists (Latest)" \
-              --notes "Unified rule-sets (.trs v2 / .srs), checksums and catalog index for Tachyon."
+              --notes "Unified rule-sets (.trs v2 / .trs.delta / .srs), checksums and catalog index for Tachyon."
           fi

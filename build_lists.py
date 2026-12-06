@@ -1,29 +1,5 @@
 #!/usr/bin/env python3
-"""
-Tachyon Lists Builder (build_lists.py)
-======================================
-Automated multi-source reparser, deduplicator, and compiler for Tachyon routing lists.
-
-Pulls from upstream sources:
-- runetfreedom/russia-v2ray-rules-dat (`.srs`)
-- runetfreedom/russia-blocked-geosite / russia-blocked-geoip
-- MetaCubeX/meta-rules-dat (`sing` branch `.json` / `.srs` and `meta/asn/*.list`)
-- hydraponique/roscomvpn-geosite & roscomvpn-geoip (`.srs` / `.txt`)
-- 1andrevich/Re-filter-lists & dartraiden/no-russia-hosts & antifilter.download
-- hagezi/dns-blocklists, firehol/blocklist-ipsets, zxc-rv/ad-filter, StevenBlack/hosts
-- Official ASN/IP feeds (RIPE Stat, AWS, Google, Cloudflare, DigitalOcean, Telegram)
-
-Outputs:
-- release/tachyon/<id>.trs        (compiled Tachyon zero-copy mmap rule-set v2)
-- release/sing-box/<id>.srs       (compiled sing-box binary rule-set)
-- release/json/<id>.json          (sing-box source rule-set v3)
-- release/domains/<id>.lst        (flat domain list for dnsmasq / routing engines)
-- release/subnets/<id>.lst        (combined collapsed IPv4 + IPv6 CIDRs for nftables)
-- release/subnets/ipv4/<id>.lst   (collapsed IPv4 CIDRs)
-- release/subnets/ipv6/<id>.lst   (collapsed IPv6 CIDRs)
-- release/catalog.json            (metadata, descriptions, counts, SHA-256 hashes)
-- release/sha256sums.txt          (deterministic SHA-256 checksums for release artifacts)
-"""
+"""Сборщик бинарных и текстовых списков маршрутизации Tachyon."""
 
 from __future__ import annotations
 
@@ -71,6 +47,22 @@ TACHYON_CORE_REPO = "Dushnilin/tachyon-core"
 TACHYON_CORE_FALLBACK_TAG = "v0.5.7"
 DEFAULT_CACHE_TTL_SECONDS = int(os.environ.get("TACHYON_CACHE_TTL", "3600"))
 ADS_ALL_JSON_URL = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ads-all.json"
+
+TDLT_MAGIC = b"TDLT"
+TDLT_VERSION = 1
+OP_ADD_DOMAIN = 0x01
+OP_DEL_DOMAIN = 0x02
+OP_ADD_SUFFIX = 0x03
+OP_DEL_SUFFIX = 0x04
+OP_ADD_KEYWORD = 0x05
+OP_DEL_KEYWORD = 0x06
+OP_ADD_CIDR = 0x07
+OP_DEL_CIDR = 0x08
+OP_ADD_PORT = 0x09
+OP_DEL_PORT = 0x0A
+MAX_DELTA_PATCH_BYTES = 128 * 1024 * 1024
+MAX_DELTA_OPS = 4_000_000
+MAX_DELTA_RATIO = 0.90
 
 BUILTIN_TELEMETRY_EXACT_DOMAINS: frozenset[str] = frozenset({
     "openai.qualtrics.com",
@@ -136,7 +128,6 @@ def log(msg: str) -> None:
 
 
 def resolve_latest_tachyon_tag() -> str:
-    """Resolve the latest release tag from Dushnilin/tachyon-core via GitHub redirect."""
     env_tag = os.environ.get("TACHYON_CORE_TAG")
     if env_tag:
         return env_tag if env_tag.startswith("v") else f"v{env_tag}"
@@ -153,7 +144,6 @@ def resolve_latest_tachyon_tag() -> str:
 
 
 def ensure_tachyon_core_binary() -> Path:
-    """Locate tachyon-core on PATH, sibling repo, or download latest official release binary into .cache/bin/."""
     env_bin = os.environ.get("TACHYON_CORE_BIN")
     if env_bin and Path(env_bin).is_file():
         return Path(env_bin)
@@ -290,8 +280,8 @@ def _parse_retry_after(header_val: str | None) -> float | None:
         secs = float(val)
         return min(max(secs, 0.5), 30.0)
     except ValueError:
+        # не число секунд, пробуем разобрать HTTP-дату
         pass
-    try:
         dt = email.utils.parsedate_to_datetime(val)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
@@ -370,6 +360,7 @@ def fetch_url_bytes(
                         _SESSION_VERIFIED_URLS.add(url)
                     return cached_bytes
                 except ValueError:
+                    # битый кэш, перезагружаем источник из сети
                     pass
 
         last_err: Exception | None = None
@@ -415,7 +406,7 @@ def fetch_url_bytes(
                     return cached_bytes
 
                 last_err = exc
-                # Do not retry permanent 4xx client errors (404, 410, etc.) except 408/429
+                # не повторяем постоянные 4xx, кроме 408 и 429
                 if 400 <= exc.code < 500 and exc.code not in (408, 429):
                     break
                 if attempt < retries:
@@ -423,7 +414,7 @@ def fetch_url_bytes(
                     time.sleep(delay if delay is not None else 0.8 * attempt)
             except ValueError as exc:
                 last_err = exc
-                # Invalid payload (empty/HTML/bad magic)
+                # некорректный ответ: пустое тело, HTML или неверная сигнатура
                 if attempt < retries:
                     time.sleep(0.8 * attempt)
             except Exception as exc:
@@ -593,7 +584,6 @@ def parse_dlc_entry(
     *,
     refresh: bool = False,
 ) -> RuleBucket:
-    """Recursively parse a v2ray domain-list-community data/<entry> file."""
     if visited is None:
         visited = set()
 
@@ -682,7 +672,7 @@ def _add_network_to_bucket(bucket: RuleBucket, token: str) -> None:
         if not _is_bogon_or_private(net):
             bucket.ip_cidr.add(str(net))
     except ValueError:
-        pass
+        return
 
 
 def parse_singbox_json_bytes(raw_bytes: bytes) -> RuleBucket:
@@ -849,19 +839,19 @@ def parse_plain_domains(text: str) -> RuleBucket:
 
 _IPV4_EXTRA_BOGONS: tuple[ipaddress.IPv4Network, ...] = (
     ipaddress.IPv4Network("100.64.0.0/10"),   # CGNAT (RFC 6598)
-    ipaddress.IPv4Network("192.88.99.0/24"),  # Deprecated 6to4 relay (RFC 7526)
-    ipaddress.IPv4Network("198.18.0.0/15"),   # Benchmarking / FakeIP (RFC 2544)
+    ipaddress.IPv4Network("192.88.99.0/24"),  # устаревший 6to4 relay (RFC 7526)
+    ipaddress.IPv4Network("198.18.0.0/15"),   # тестирование и FakeIP (RFC 2544)
 )
 
 _IPV6_EXTRA_BOGONS: tuple[ipaddress.IPv6Network, ...] = (
     ipaddress.IPv6Network("2001:20::/28"),   # ORCHIDv2 (RFC 7343)
-    ipaddress.IPv6Network("2001:db8::/32"),  # Documentation (RFC 3849)
+    ipaddress.IPv6Network("2001:db8::/32"),  # документация (RFC 3849)
     ipaddress.IPv6Network("fc00::/7"),       # ULA / FakeIPv6 (RFC 4193)
-    ipaddress.IPv6Network("::ffff:0:0/96"),  # IPv4-mapped IPv6 addresses
-    ipaddress.IPv6Network("64:ff9b::/96"),   # NAT64 well-known prefix (RFC 6052)
-    ipaddress.IPv6Network("64:ff9b:1::/48"), # Local-use IPv4/IPv6 translation (RFC 8215)
-    ipaddress.IPv6Network("::/96"),          # Deprecated IPv4-compatible IPv6 (RFC 4291)
-    ipaddress.IPv6Network("100::/64"),       # Discard-only prefix (RFC 6666)
+    ipaddress.IPv6Network("::ffff:0:0/96"),  # IPv4-отображённые адреса IPv6
+    ipaddress.IPv6Network("64:ff9b::/96"),   # NAT64 (RFC 6052)
+    ipaddress.IPv6Network("64:ff9b:1::/48"), # локальная трансляция IPv4/IPv6 (RFC 8215)
+    ipaddress.IPv6Network("::/96"),          # устаревшие IPv4-совместимые IPv6 (RFC 4291)
+    ipaddress.IPv6Network("100::/64"),       # blackhole-префикс (RFC 6666)
 )
 
 
@@ -923,7 +913,6 @@ def parse_aws_ip_ranges(
     service: str | list[str] | None = None,
     region: str | list[str] | None = None,
 ) -> RuleBucket:
-    """Parse AWS ip-ranges.json with optional service/region filters."""
     bucket = RuleBucket()
     obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
     svc_filter = _normalize_filter_set(service, upper=True)
@@ -951,7 +940,6 @@ def parse_geofeed_csv(
     country: str | list[str] | None = None,
     region: str | list[str] | None = None,
 ) -> RuleBucket:
-    """Parse RFC 8805 geofeed CSV (ip_prefix,country,region,city,postal)."""
     bucket = RuleBucket()
     country_filter = _normalize_filter_set(country, upper=True)
     region_filter = _normalize_filter_set(region, upper=True)
@@ -971,7 +959,6 @@ def parse_geofeed_csv(
 
 
 def parse_ripe_stat_asn(raw_bytes: bytes) -> RuleBucket:
-    """Parse RIPE Stat announced-prefixes JSON response."""
     bucket = RuleBucket()
     obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
     data = obj.get("data", {})
@@ -999,7 +986,6 @@ def parse_google_ip_ranges(
     service: str | list[str] | None = None,
     scope: str | list[str] | None = None,
 ) -> RuleBucket:
-    """Parse Google IP ranges JSON (goog.json / cloud.json)."""
     bucket = RuleBucket()
     obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
     svc_filter = _normalize_filter_set(service, upper=True)
@@ -1025,7 +1011,6 @@ def parse_oracle_ip_ranges(
     region: str | list[str] | None = None,
     tag: str | list[str] | None = None,
 ) -> RuleBucket:
-    """Parse Oracle Cloud (OCI) public_ip_ranges.json with optional region/tag filters."""
     bucket = RuleBucket()
     obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
     reg_filter = _normalize_filter_set(region, upper=True)
@@ -1058,7 +1043,6 @@ def parse_oracle_ip_ranges(
 
 
 def parse_cloudflare_ips(raw_bytes: bytes, include_jdcloud: bool = False) -> RuleBucket:
-    """Parse official Cloudflare IP ranges (JSON v4 API or plain-text ips-v4/ips-v6)."""
     text = raw_bytes.decode("utf-8", errors="replace").strip()
     if text.startswith("{"):
         bucket = RuleBucket()
@@ -1082,7 +1066,6 @@ def parse_cloudflare_ips(raw_bytes: bytes, include_jdcloud: bool = False) -> Rul
 
 
 def parse_valve_sdr(raw_bytes: bytes) -> RuleBucket:
-    """Parse Steam Datagram Relay GetSDRConfig JSON into relay IPv4 CIDRs."""
     bucket = RuleBucket()
     obj = json.loads(raw_bytes.decode("utf-8", errors="replace"))
     pops = obj.get("pops", {})
@@ -1104,7 +1087,6 @@ def parse_valve_sdr(raw_bytes: bytes) -> RuleBucket:
 
 
 def parse_clash_yaml(text: str) -> RuleBucket:
-    """Parse Clash / Mihomo YAML rule-set payload (classical, domain, or ipcidr)."""
     bucket = RuleBucket()
     for raw_line in text.splitlines():
         line = raw_line.split("#", 1)[0].strip()
@@ -1238,11 +1220,6 @@ def optimize_bucket(
     list_id: str = "",
     group: str = "",
 ) -> tuple[list[str], list[str], list[str], list[str], list[str], list[str]]:
-    """
-    Deduplicate, prune redundant subdomains covered by parent domain_suffix,
-    and collapse overlapping IPv4/IPv6 CIDRs.
-    Returns (domain, domain_suffix, domain_keyword, domain_regex, ipv4_cidrs, ipv6_cidrs).
-    """
     ex_suffix = {clean_domain(x) for x in (exclude_domains or set()) if clean_domain(x)}
     ex_exact = {clean_domain(x) for x in (exclude_exact_domains or set()) if clean_domain(x)}
     ex_no_suffix = {clean_domain(x) for x in (exclude_no_suffix or set()) if clean_domain(x)}
@@ -1265,7 +1242,7 @@ def optimize_bucket(
         if dc and _is_allowed_domain(dc, list_id, is_suffix=False) and not _is_domain_excluded(dc, ex_exact, ex_suffix):
             raw_domains.add(dc)
 
-    # Prune child suffixes whose parent is already in raw_suffixes
+    # отбрасываем дочерние суффиксы, уже покрытые родительским
     pruned_suffixes: set[str] = set()
     for d in raw_suffixes:
         parts = d.split(".")
@@ -1278,7 +1255,7 @@ def optimize_bucket(
         if not covered:
             pruned_suffixes.add(d)
 
-    # Prune exact domains covered ONLY by pruned_suffixes (never prune under exact domain)
+    # отбрасываем точные домены только под суффиксом, не под точным совпадением
     pruned_domains: set[str] = set()
     for d in raw_domains:
         if d in pruned_suffixes:
@@ -1372,6 +1349,40 @@ def _merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:
     return merged
 
 
+def _subtract_intervals(
+    base: list[tuple[int, int]], dels: list[tuple[int, int]]
+) -> list[tuple[int, int]]:
+    if not base or not dels:
+        return list(base)
+    out: list[tuple[int, int]] = []
+    j = 0
+    for a, b in base:
+        while j < len(dels) and dels[j][1] < a:
+            j += 1
+        exhausted = False
+        while j < len(dels) and dels[j][0] <= b:
+            ds, de = dels[j]
+            if a < ds:
+                out.append((a, ds - 1))
+            if de >= b:
+                exhausted = True
+                break
+            a = de + 1
+            j += 1
+        if not exhausted:
+            out.append((a, b))
+    return out
+
+
+def _intervals_to_cidrs(intervals: list[tuple[int, int]], is_v6: bool) -> list[str]:
+    addr_cls = ipaddress.IPv6Address if is_v6 else ipaddress.IPv4Address
+    cidrs: list[str] = []
+    for s, e in intervals:
+        for net in ipaddress.summarize_address_range(addr_cls(s), addr_cls(e)):
+            cidrs.append(str(net))
+    return cidrs
+
+
 def compile_tsrs_v2(
     domains: list[str],
     suffixes: list[str],
@@ -1379,11 +1390,9 @@ def compile_tsrs_v2(
     regexes: list[str],
     ip_cidrs: list[str],
     total_rules: int = 1,
+    port_ranges: list[tuple[int, int]] | None = None,
+    extra_bytes_override: bytes | None = None,
 ) -> bytes:
-    """
-    Compile rule-set directly into Tachyon Memory-Mapped Rule-Set v2 (TSRS v2) binary format.
-    Byte-for-byte identical to `core_runtime::route::mmap_set::compiler::RuleSetCompiler`.
-    """
     DOM_FLAG_EXACT = 0x01
     DOM_FLAG_SUFFIX = 0x02
     DOMAIN_BLOCK_SIZE = 128
@@ -1398,7 +1407,6 @@ def compile_tsrs_v2(
         85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 96, 123, 124, 125, 126, 127,
     ]
 
-    # 1. Build merged reversed-key map (`rev_key -> flags`)
     rev_map: dict[bytes, int] = {}
     for d in domains:
         d_clean = clean_domain(d)
@@ -1419,7 +1427,7 @@ def compile_tsrs_v2(
             if rev:
                 rev_map[rev] = rev_map.get(rev, 0) | DOM_FLAG_SUFFIX
 
-    # Prune redundant subdomain keys covered by an ancestor with DOM_FLAG_SUFFIX
+    # отбрасываем дочерние ключи, уже покрытые предком с DOM_FLAG_SUFFIX
     kept_keys: list[tuple[bytes, int]] = []
     active_suffix: bytes | None = None
     for rev_key, flags in sorted(rev_map.items()):
@@ -1435,7 +1443,7 @@ def compile_tsrs_v2(
             active_suffix = rev_key
         kept_keys.append((rev_key, flags))
 
-    # Pack `kept_keys` into Front-Coded Blocks of 128 keys with 87-token dictionary
+    # упаковываем ключи блоками по 128 со словарём из 87 токенов
     dom_blocks_buf = bytearray()
     dom_data = bytearray()
     use_dom_dict = False
@@ -1541,7 +1549,6 @@ def compile_tsrs_v2(
             dom_blocks_buf.extend(struct.pack("<II", first_prefix_be, block_offset))
     dom_blocks_count = (len(kept_keys) + DOMAIN_BLOCK_SIZE - 1) // DOMAIN_BLOCK_SIZE if kept_keys else 0
 
-    # 2. Keywords + 64-bit trigram Bloom filter
     sorted_keywords = sorted({k.strip().lower() for k in keywords if k.strip()})
     string_table = bytearray()
     keywords_buf = bytearray()
@@ -1562,7 +1569,6 @@ def compile_tsrs_v2(
         kw_bloom = 0xFFFFFFFFFFFFFFFF
     keywords_count = len(sorted_keywords)
 
-    # 3. IPv4 & IPv6 merged intervals + 257-entry L1 directories
     v4_raw: list[tuple[int, int]] = []
     v6_raw: list[tuple[int, int]] = []
     for cidr in ip_cidrs:
@@ -1610,13 +1616,20 @@ def compile_tsrs_v2(
                 v6_intervals_buf.extend(e.to_bytes(16, "big"))
     v6_count = len(merged_v6)
 
-    # 4. Extra fallback rules blob (for domain_regex if present)
-    if regexes:
+    if extra_bytes_override is not None:
+        extra_bytes = extra_bytes_override
+    elif regexes:
         extra_bytes = json.dumps(
             [{"domain_regex": list(regexes)}], separators=(",", ":"), ensure_ascii=False
         ).encode("utf-8")
     else:
         extra_bytes = b""
+
+    merged_ports = _merge_intervals([(s, e) for s, e in (port_ranges or ()) if s <= e])
+    ports_buf = bytearray()
+    for s, e in merged_ports:
+        ports_buf.extend(struct.pack("<HH", s, e))
+    dest_ports_count = len(merged_ports)
 
     def align_8(pos: int) -> int:
         return (pos + 7) & ~7
@@ -1658,7 +1671,7 @@ def compile_tsrs_v2(
 
     pos = align_8(pos)
     dest_ports_offset = pos
-    dest_ports_count = 0
+    pos += len(ports_buf)
 
     pos = align_8(pos)
     string_table_offset = pos
@@ -1718,6 +1731,8 @@ def compile_tsrs_v2(
         out[v6_dir_offset : v6_dir_offset + len(v6_dir_buf)] = v6_dir_buf
     if v6_intervals_buf:
         out[v6_intervals_offset : v6_intervals_offset + len(v6_intervals_buf)] = v6_intervals_buf
+    if ports_buf:
+        out[dest_ports_offset : dest_ports_offset + len(ports_buf)] = ports_buf
     if string_table:
         out[string_table_offset : string_table_offset + string_table_len] = string_table
     if extra_bytes:
@@ -1726,7 +1741,6 @@ def compile_tsrs_v2(
 
 
 def decode_tsrs_v2_summary(data: bytes) -> dict[str, Any]:
-    """Decode TSRS v2 binary header and domain blocks for verification and --validate."""
     HEADER_FMT = "<4sIIIQ18I"
     HEADER_SIZE = 96
     HEADER_FLAG_DOM_DICT = 0x02
@@ -1848,8 +1862,393 @@ def decode_tsrs_v2_summary(data: bytes) -> dict[str, Any]:
 
 
 def decode_tsrs_v2_domains(data: bytes) -> list[tuple[str, int]]:
-    """Decode and return `(domain, flags)` pairs from a TSRS v2 rule-set."""
     return list(decode_tsrs_v2_summary(data)["domains"])
+
+
+def decode_tsrs_v2_full(data: bytes) -> dict[str, Any]:
+    summary = decode_tsrs_v2_summary(data)
+    header_flags = int(summary["header_flags"])
+    (
+        _magic,
+        _version,
+        _flags,
+        total_rules,
+        _kw_bloom,
+        _dom_blocks_offset,
+        _dom_blocks_count,
+        _dom_data_offset,
+        _dom_data_len,
+        keywords_offset,
+        keywords_count,
+        _v4_dir_offset,
+        v4_intervals_offset,
+        v4_count,
+        _v6_dir_offset,
+        v6_intervals_offset,
+        v6_count,
+        dest_ports_offset,
+        dest_ports_count,
+        string_table_offset,
+        string_table_len,
+        extra_offset,
+        extra_len,
+    ) = struct.unpack_from("<4sIIIQ18I", data, 0)
+
+    data_len = len(data)
+    if string_table_offset + string_table_len > data_len:
+        raise ValueError("TSRS string_table extends past EOF")
+    if keywords_offset + keywords_count * 8 > data_len:
+        raise ValueError("TSRS keywords extend past EOF")
+    if v4_intervals_offset + v4_count * 8 > data_len:
+        raise ValueError("TSRS v4 intervals extend past EOF")
+    v6_is_64bit = bool(header_flags & 0x04)
+    v6_entry_size = 16 if v6_is_64bit else 32
+    if v6_intervals_offset + v6_count * v6_entry_size > data_len:
+        raise ValueError("TSRS v6 intervals extend past EOF")
+    if dest_ports_offset + dest_ports_count * 4 > data_len:
+        raise ValueError("TSRS dest_ports extend past EOF")
+    if extra_offset + extra_len > data_len:
+        raise ValueError("TSRS extra_bytes extend past EOF")
+
+    domains = {dom for dom, flags in summary["domains"] if flags & 0x01}
+    suffixes = {dom for dom, flags in summary["domains"] if flags & 0x02}
+
+    keywords: set[str] = set()
+    str_buf = data[string_table_offset : string_table_offset + string_table_len]
+    for idx in range(keywords_count):
+        str_off, str_len, _ = struct.unpack_from("<IHH", data, keywords_offset + idx * 8)
+        if str_off + str_len > string_table_len:
+            raise ValueError("TSRS keyword entry out of string_table bounds")
+        keywords.add(str_buf[str_off : str_off + str_len].decode("utf-8"))
+
+    v4_intervals: list[tuple[int, int]] = []
+    for idx in range(v4_count):
+        s, e = struct.unpack_from("<II", data, v4_intervals_offset + idx * 8)
+        v4_intervals.append((s, e))
+
+    v6_intervals: list[tuple[int, int]] = []
+    for idx in range(v6_count):
+        off = v6_intervals_offset + idx * v6_entry_size
+        if v6_is_64bit:
+            s_hi, e_hi = struct.unpack_from("<QQ", data, off)
+            v6_intervals.append((s_hi << 64, (e_hi << 64) | 0xFFFFFFFFFFFFFFFF))
+        else:
+            s_val = int.from_bytes(data[off : off + 16], "big")
+            e_val = int.from_bytes(data[off + 16 : off + 32], "big")
+            v6_intervals.append((s_val, e_val))
+
+    dest_ports: list[tuple[int, int]] = []
+    for idx in range(dest_ports_count):
+        s, e = struct.unpack_from("<HH", data, dest_ports_offset + idx * 4)
+        dest_ports.append((s, e))
+
+    extra_bytes = data[extra_offset : extra_offset + extra_len] if extra_len > 0 else b""
+    return {
+        "total_rules": total_rules,
+        "domains": domains,
+        "suffixes": suffixes,
+        "keywords": keywords,
+        "v4_intervals": v4_intervals,
+        "v6_intervals": v6_intervals,
+        "dest_ports": dest_ports,
+        "extra_bytes": extra_bytes,
+    }
+
+
+def decode_tdlt_v1(patch_bytes: bytes) -> dict[str, Any]:
+    if len(patch_bytes) < 72:
+        raise ValueError(f"TDLT patch too short: {len(patch_bytes)} bytes")
+    if len(patch_bytes) > MAX_DELTA_PATCH_BYTES:
+        raise ValueError(f"TDLT patch exceeds max size: {len(patch_bytes)} bytes")
+    if patch_bytes[:4] != TDLT_MAGIC:
+        raise ValueError(f"Invalid TDLT magic: {patch_bytes[:4]!r}")
+    version = struct.unpack_from("<I", patch_bytes, 4)[0]
+    if version != TDLT_VERSION:
+        raise ValueError(f"Unsupported TDLT version: {version}")
+
+    base_sha256 = patch_bytes[8:40].hex()
+    target_sha256 = patch_bytes[40:72].hex()
+    pos = 72
+    ops: list[tuple[int, Any]] = []
+    while pos < len(patch_bytes):
+        if len(ops) >= MAX_DELTA_OPS:
+            raise ValueError("TDLT op count exceeds MAX_DELTA_OPS")
+        op = patch_bytes[pos]
+        pos += 1
+        if op in (
+            OP_ADD_DOMAIN,
+            OP_DEL_DOMAIN,
+            OP_ADD_SUFFIX,
+            OP_DEL_SUFFIX,
+            OP_ADD_KEYWORD,
+            OP_DEL_KEYWORD,
+            OP_ADD_CIDR,
+            OP_DEL_CIDR,
+        ):
+            if pos + 2 > len(patch_bytes):
+                raise ValueError("Truncated TDLT string operation header")
+            slen = struct.unpack_from("<H", patch_bytes, pos)[0]
+            pos += 2
+            if pos + slen > len(patch_bytes):
+                raise ValueError("Truncated TDLT string operation payload")
+            val = patch_bytes[pos : pos + slen].decode("utf-8")
+            pos += slen
+            ops.append((op, val))
+        elif op in (OP_ADD_PORT, OP_DEL_PORT):
+            if pos + 4 > len(patch_bytes):
+                raise ValueError("Truncated TDLT port operation payload")
+            start, end = struct.unpack_from("<HH", patch_bytes, pos)
+            pos += 4
+            ops.append((op, (start, end)))
+        else:
+            raise ValueError(f"Unknown TDLT opcode: 0x{op:02x}")
+
+    return {
+        "version": version,
+        "base_sha256": base_sha256,
+        "target_sha256": target_sha256,
+        "ops": ops,
+    }
+
+
+def apply_tdlt_v1(base_trs: bytes, patch_bytes: bytes) -> bytes:
+    parsed = decode_tdlt_v1(patch_bytes)
+    actual_base_sha = hashlib.sha256(base_trs).hexdigest()
+    zero_sha = "0" * 64
+    if parsed["base_sha256"] != zero_sha and parsed["base_sha256"] != actual_base_sha:
+        raise ValueError(f"TDLT base sha256 mismatch: expected {parsed['base_sha256']}, got {actual_base_sha}")
+
+    base = decode_tsrs_v2_full(base_trs)
+    domains = set(base["domains"])
+    suffixes = set(base["suffixes"])
+    keywords = set(base["keywords"])
+    v4_intervals = list(base["v4_intervals"])
+    v4_del_pending: list[tuple[int, int]] = []
+    v6_intervals = list(base["v6_intervals"])
+    v6_del_pending: list[tuple[int, int]] = []
+    port_intervals = list(base["dest_ports"])
+    port_del_pending: list[tuple[int, int]] = []
+
+    def flush_v4() -> None:
+        nonlocal v4_intervals, v4_del_pending
+        if v4_del_pending:
+            v4_intervals = _subtract_intervals(_merge_intervals(v4_intervals), _merge_intervals(v4_del_pending))
+            v4_del_pending = []
+
+    def flush_v6() -> None:
+        nonlocal v6_intervals, v6_del_pending
+        if v6_del_pending:
+            v6_intervals = _subtract_intervals(_merge_intervals(v6_intervals), _merge_intervals(v6_del_pending))
+            v6_del_pending = []
+
+    def flush_ports() -> None:
+        nonlocal port_intervals, port_del_pending
+        if port_del_pending:
+            port_intervals = _subtract_intervals(_merge_intervals(port_intervals), _merge_intervals(port_del_pending))
+            port_del_pending = []
+
+    for op, arg in parsed["ops"]:
+        if op == OP_ADD_DOMAIN:
+            dc = clean_domain(arg)
+            if dc and len(dc) <= 253 and all(ord(c) < 128 for c in dc):
+                domains.add(dc)
+        elif op == OP_DEL_DOMAIN:
+            dc = clean_domain(arg)
+            if dc:
+                domains.discard(dc)
+        elif op == OP_ADD_SUFFIX:
+            sc = clean_domain(arg)
+            if sc and len(sc) <= 253 and all(ord(c) < 128 for c in sc):
+                suffixes.add(sc)
+        elif op == OP_DEL_SUFFIX:
+            sc = clean_domain(arg)
+            if sc:
+                suffixes.discard(sc)
+        elif op == OP_ADD_KEYWORD:
+            kw = arg.strip().lower()
+            if kw:
+                keywords.add(kw)
+        elif op == OP_DEL_KEYWORD:
+            keywords.discard(arg.strip().lower())
+        elif op == OP_ADD_CIDR:
+            net = ipaddress.ip_network(arg.strip(), strict=False)
+            if isinstance(net, ipaddress.IPv4Network):
+                flush_v4()
+                v4_intervals.append((int(net.network_address), int(net.broadcast_address)))
+            else:
+                flush_v6()
+                v6_intervals.append((int(net.network_address), int(net.broadcast_address)))
+        elif op == OP_DEL_CIDR:
+            net = ipaddress.ip_network(arg.strip(), strict=False)
+            if isinstance(net, ipaddress.IPv4Network):
+                v4_del_pending.append((int(net.network_address), int(net.broadcast_address)))
+            else:
+                v6_del_pending.append((int(net.network_address), int(net.broadcast_address)))
+        elif op == OP_ADD_PORT:
+            s, e = arg
+            if s <= e:
+                flush_ports()
+                port_intervals.append((s, e))
+        elif op == OP_DEL_PORT:
+            s, e = arg
+            if s <= e:
+                port_del_pending.append((s, e))
+
+    flush_v4()
+    flush_v6()
+    flush_ports()
+
+    cidrs = _intervals_to_cidrs(_merge_intervals(v4_intervals), is_v6=False) + _intervals_to_cidrs(
+        _merge_intervals(v6_intervals), is_v6=True
+    )
+    new_trs = compile_tsrs_v2(
+        domains=sorted(domains),
+        suffixes=sorted(suffixes),
+        keywords=sorted(keywords),
+        regexes=[],
+        ip_cidrs=cidrs,
+        total_rules=int(base["total_rules"]),
+        port_ranges=_merge_intervals(port_intervals),
+        extra_bytes_override=base["extra_bytes"],
+    )
+    if parsed["target_sha256"] != zero_sha:
+        actual_target_sha = hashlib.sha256(new_trs).hexdigest()
+        if parsed["target_sha256"] != actual_target_sha:
+            raise ValueError(
+                f"TDLT target sha256 mismatch: expected {parsed['target_sha256']}, got {actual_target_sha}"
+            )
+    return new_trs
+
+
+def _pack_tdlt_str_op(buf: bytearray, op: int, val: str) -> None:
+    raw = val.encode("utf-8")
+    if len(raw) > 0xFFFF:
+        raise ValueError(f"TDLT string operand exceeds u16 length: {len(raw)}")
+    buf.append(op)
+    buf.extend(struct.pack("<H", len(raw)))
+    buf.extend(raw)
+
+
+def build_tdlt_v1(base_trs: bytes, target_trs: bytes) -> bytes | None:
+    if base_trs == target_trs:
+        return None
+    base = decode_tsrs_v2_full(base_trs)
+    target = decode_tsrs_v2_full(target_trs)
+    # TDLT v1 не меняет total_rules и extra_bytes, при их отличии нужен полный файл
+    if base["total_rules"] != target["total_rules"] or base["extra_bytes"] != target["extra_bytes"]:
+        return None
+
+    ops_buf = bytearray()
+    for d in sorted(base["domains"] - target["domains"]):
+        _pack_tdlt_str_op(ops_buf, OP_DEL_DOMAIN, d)
+    for d in sorted(target["domains"] - base["domains"]):
+        _pack_tdlt_str_op(ops_buf, OP_ADD_DOMAIN, d)
+
+    for s in sorted(base["suffixes"] - target["suffixes"]):
+        _pack_tdlt_str_op(ops_buf, OP_DEL_SUFFIX, s)
+    for s in sorted(target["suffixes"] - base["suffixes"]):
+        _pack_tdlt_str_op(ops_buf, OP_ADD_SUFFIX, s)
+
+    for k in sorted(base["keywords"] - target["keywords"]):
+        _pack_tdlt_str_op(ops_buf, OP_DEL_KEYWORD, k)
+    for k in sorted(target["keywords"] - base["keywords"]):
+        _pack_tdlt_str_op(ops_buf, OP_ADD_KEYWORD, k)
+
+    # удаления CIDR и портов всегда идут раньше добавлений, чтобы компилятор сбросил их до слияния
+    base_v4 = base["v4_intervals"]
+    target_v4 = target["v4_intervals"]
+    for cidr in _intervals_to_cidrs(_subtract_intervals(base_v4, target_v4), is_v6=False):
+        _pack_tdlt_str_op(ops_buf, OP_DEL_CIDR, cidr)
+    for cidr in _intervals_to_cidrs(_subtract_intervals(target_v4, base_v4), is_v6=False):
+        _pack_tdlt_str_op(ops_buf, OP_ADD_CIDR, cidr)
+
+    base_v6 = base["v6_intervals"]
+    target_v6 = target["v6_intervals"]
+    for cidr in _intervals_to_cidrs(_subtract_intervals(base_v6, target_v6), is_v6=True):
+        _pack_tdlt_str_op(ops_buf, OP_DEL_CIDR, cidr)
+    for cidr in _intervals_to_cidrs(_subtract_intervals(target_v6, base_v6), is_v6=True):
+        _pack_tdlt_str_op(ops_buf, OP_ADD_CIDR, cidr)
+
+    base_ports = base["dest_ports"]
+    target_ports = target["dest_ports"]
+    for s, e in _subtract_intervals(base_ports, target_ports):
+        ops_buf.append(OP_DEL_PORT)
+        ops_buf.extend(struct.pack("<HH", s, e))
+    for s, e in _subtract_intervals(target_ports, base_ports):
+        ops_buf.append(OP_ADD_PORT)
+        ops_buf.extend(struct.pack("<HH", s, e))
+
+    if not ops_buf:
+        return None
+    patch = bytearray(72 + len(ops_buf))
+    patch[0:4] = TDLT_MAGIC
+    struct.pack_into("<I", patch, 4, TDLT_VERSION)
+    patch[8:40] = hashlib.sha256(base_trs).digest()
+    patch[40:72] = hashlib.sha256(target_trs).digest()
+    patch[72:] = ops_buf
+
+    if len(patch) >= int(len(target_trs) * MAX_DELTA_RATIO):
+        return None
+    patch_bytes = bytes(patch)
+    if apply_tdlt_v1(base_trs, patch_bytes) != target_trs:
+        return None
+    return patch_bytes
+
+
+def _is_valid_delta_for_target(
+    delta_bytes: bytes, target_trs: bytes, target_sha256: str
+) -> dict[str, Any] | None:
+    if len(delta_bytes) >= int(len(target_trs) * MAX_DELTA_RATIO):
+        return None
+    try:
+        meta = decode_tdlt_v1(delta_bytes)
+    except ValueError:
+        return None
+    if not meta["ops"]:
+        return None
+    if meta["target_sha256"] != target_sha256 or meta["base_sha256"] == target_sha256:
+        return None
+    return meta
+
+
+def _load_prev_git_trs(lid: str, current_trs: bytes) -> bytes | None:
+    rel_path = f"release/tachyon/{lid}.trs"
+    try:
+        log_res = subprocess.run(
+            ["git", "-C", str(ROOT_DIR), "log", "-n", "10", "--format=%H", "--", rel_path],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except Exception:
+        return None
+    if log_res.returncode != 0:
+        return None
+    for rev in log_res.stdout.splitlines():
+        rev = rev.strip()
+        if not rev:
+            continue
+        try:
+            show_res = subprocess.run(
+                ["git", "-C", str(ROOT_DIR), "show", f"{rev}:{rel_path}"],
+                capture_output=True,
+                timeout=10,
+            )
+        except Exception:
+            continue
+        if (
+            show_res.returncode == 0
+            and show_res.stdout.startswith(b"TSRS")
+            and show_res.stdout != current_trs
+        ):
+            return show_res.stdout
+    return None
+
+
+def _artifact_id_from_path(fpath: Path) -> str:
+    if fpath.name.endswith(".trs.delta"):
+        return fpath.name[: -len(".trs.delta")]
+    return fpath.stem
 
 
 def _replace_marker_block(content: str, start_marker: str, end_marker: str, lines: list[str]) -> str:
@@ -1980,7 +2379,6 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
     main_count = len(main_items)
     internal_count = len(internal_items)
 
-    # Update main catalog table
     cat_lines = [
         "<!-- CATALOG_TABLE_START -->",
         "| ID | Категория и описание | Режим | Домены | Подсети (IPv4/IPv6) | Форматы |",
@@ -2010,7 +2408,6 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
         updated, "<!-- CATALOG_TABLE_START -->", "<!-- CATALOG_TABLE_END -->", cat_lines
     )
 
-    # Update optional internal catalog table
     if "<!-- INTERNAL_CATALOG_START -->" in updated and "<!-- INTERNAL_CATALOG_END -->" in updated:
         int_lines = [
             "<!-- INTERNAL_CATALOG_START -->",
@@ -2042,7 +2439,6 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
             updated, "<!-- INTERNAL_CATALOG_START -->", "<!-- INTERNAL_CATALOG_END -->", int_lines
         )
 
-    # Update optional sources matrix table
     if "<!-- SOURCES_MATRIX_START -->" in updated and "<!-- SOURCES_MATRIX_END -->" in updated and lists_cfg:
         mat_lines = [
             "<!-- SOURCES_MATRIX_START -->",
@@ -2061,7 +2457,6 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
             updated, "<!-- SOURCES_MATRIX_START -->", "<!-- SOURCES_MATRIX_END -->", mat_lines
         )
 
-    # Update category counters in badges and headings
     updated = re.sub(r"lists-\d+(%20|_)categories", f"lists-{total_count}\\1categories", updated)
     updated = re.sub(r'alt="\d+\s+Categories"', f'alt="{total_count} Categories"', updated)
     updated = re.sub(
@@ -2090,14 +2485,7 @@ def update_readme_table(catalog_items: list[dict[str, Any]], cfg: dict[str, Any]
 
 
 def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[str], set[str]]:
-    """
-    Parse an exclude file supporting:
-      - IPv4/IPv6 addresses and CIDRs -> cidr_excludes
-      - `full:<domain>` / `exact:<domain>` / `domain:<domain>` -> exact_excludes
-      - `no_suffix:<domain>` / `suffix_exact:<domain>` -> no_suffix_excludes
-      - `keyword:<val>` / `domain_keyword:<val>` -> keyword_excludes
-      - `domain_suffix:<domain>` / `suffix:<domain>` / plain `<domain>` -> suffix_excludes
-    """
+    """Разбирает файл исключений (CIDR, full:, no_suffix:, keyword:, domain_suffix:)."""
     suffix_excludes: set[str] = set()
     exact_excludes: set[str] = set()
     cidr_excludes: set[str] = set()
@@ -2139,6 +2527,7 @@ def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[s
             cidr_excludes.add(str(net))
             continue
         except ValueError:
+            # не CIDR, разбираем строку как домен
             pass
         dom = clean_domain(entry)
         if dom:
@@ -2147,10 +2536,6 @@ def _parse_exclude_file(path: Path) -> tuple[set[str], set[str], set[str], set[s
 
 
 def load_builtin_ads_excludes(*, refresh: bool = False) -> tuple[set[str], set[str]]:
-    """
-    Load built-in @ads and telemetry domains subtracted from non-block categories.
-    Returns `(exact_domains, suffix_domains)`.
-    """
     exact: set[str] = set()
     suffixes: set[str] = set()
     for d in BUILTIN_TELEMETRY_EXACT_DOMAINS:
@@ -2253,7 +2638,8 @@ def _write_if_changed_text(path: Path, text: str) -> None:
         try:
             if path.read_text(encoding="utf-8") == text:
                 return
-        except Exception:
+        except (OSError, UnicodeDecodeError):
+            # не удалось прочитать старый файл, перезаписываем его
             pass
     path.write_text(text, encoding="utf-8", newline="\n")
 
@@ -2263,13 +2649,13 @@ def _write_if_changed_bytes(path: Path, data: bytes) -> None:
         try:
             if path.read_bytes() == data:
                 return
-        except Exception:
+        except OSError:
+            # не удалось прочитать старый файл, перезаписываем его
             pass
     path.write_bytes(data)
 
 
 def write_sha256sums(release_dir: Path = RELEASE_DIR) -> Path:
-    """Write deterministic POSIX-sorted SHA-256 checksums for all release artifacts."""
     sums_path = release_dir / "sha256sums.txt"
     entries: list[tuple[str, str]] = []
     for path in release_dir.rglob("*"):
@@ -2284,7 +2670,6 @@ def write_sha256sums(release_dir: Path = RELEASE_DIR) -> Path:
 
 
 def validate_release() -> int:
-    """Validate all generated artifacts in release/ against sources.json and invariants."""
     errors: list[str] = []
 
     if not SOURCES_FILE.is_file():
@@ -2295,7 +2680,6 @@ def validate_release() -> int:
     cfg_lists: list[dict[str, Any]] = cfg.get("lists", [])
     cfg_by_id = {str(item["id"]): item for item in cfg_lists}
 
-    # Check sources.json integrity: duplicate source URLs and include_lists/exclude_lists references
     for item in cfg_lists:
         lid = str(item.get("id", ""))
         seen_urls: set[str] = set()
@@ -2313,7 +2697,6 @@ def validate_release() -> int:
                 if ref_id and ref_id not in cfg_by_id:
                     errors.append(f"[{lid}] unknown {field} reference in sources.json: {ref_id}")
 
-    # Check for orphaned custom/*.lst files without a matching list ID in sources.json
     for sub in ("domains", "subnets", "exclude"):
         cdir = CUSTOM_DIR / sub
         if not cdir.is_dir():
@@ -2326,7 +2709,6 @@ def validate_release() -> int:
                     f"Orphaned custom file {fpath.relative_to(ROOT_DIR).as_posix()} (unknown ID in sources.json)"
                 )
 
-    # Check for direct conflicts between custom/domains/<id>.lst and custom/exclude/<id>.lst
     custom_dom_dir = CUSTOM_DIR / "domains"
     custom_exc_dir = CUSTOM_DIR / "exclude"
     if custom_dom_dir.is_dir() and custom_exc_dir.is_dir():
@@ -2484,6 +2866,35 @@ def validate_release() -> int:
             except Exception as exc:
                 errors.append(f"[{lid}] invalid .trs binary: {exc}")
 
+            dpath = RELEASE_DIR / "tachyon" / f"{lid}.trs.delta"
+            files_obj = entry.get("files", {}) if isinstance(entry.get("files"), dict) else {}
+            trs_sha = hashlib.sha256(tbytes).hexdigest()
+            if dpath.is_file():
+                dbytes = dpath.read_bytes()
+                try:
+                    dmeta = decode_tdlt_v1(dbytes)
+                    if not dmeta["ops"]:
+                        errors.append(f"[{lid}] .trs.delta contains no operations")
+                    if dmeta["target_sha256"] != trs_sha:
+                        errors.append(f"[{lid}] .trs.delta target_sha256 mismatch vs .trs")
+                    if dmeta["base_sha256"] == trs_sha:
+                        errors.append(f"[{lid}] .trs.delta base_sha256 equals target_sha256")
+                    if len(dbytes) >= len(tbytes):
+                        errors.append(f"[{lid}] .trs.delta is not smaller than full .trs")
+                    expected_rel = f"release/tachyon/{lid}.trs.delta"
+                    if files_obj.get("trs_delta") != expected_rel:
+                        errors.append(f"[{lid}] catalog files.trs_delta={files_obj.get('trs_delta')!r} != {expected_rel!r}")
+                    if entry.get("base_sha256_trs_delta") != dmeta["base_sha256"]:
+                        errors.append(f"[{lid}] base_sha256_trs_delta mismatch vs .trs.delta header")
+                    if entry.get("sha256_trs_delta") != hashlib.sha256(dbytes).hexdigest():
+                        errors.append(f"[{lid}] sha256_trs_delta mismatch vs catalog.json")
+                    if entry.get("size_trs_delta") is None or int(entry["size_trs_delta"]) != len(dbytes):
+                        errors.append(f"[{lid}] size_trs_delta mismatch vs .trs.delta size")
+                except Exception as exc:
+                    errors.append(f"[{lid}] invalid .trs.delta binary: {exc}")
+            elif files_obj.get("trs_delta"):
+                errors.append(f"[{lid}] catalog references missing {files_obj.get('trs_delta')}")
+
         dom_count = int(counts.get("domain", 0) or 0) + int(counts.get("domain_suffix", 0) or 0)
         v4_count = int(counts.get("ipv4_cidr", 0) or 0)
         v6_count = int(counts.get("ipv6_cidr", 0) or 0)
@@ -2544,7 +2955,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
     tachyon_bin = ensure_tachyon_core_binary()
     log(f"Using tachyon-core compiler: {tachyon_bin}")
 
-    # Resolve transitive exclude_lists / include_lists dependencies so --only still resolves accurately
+    # добираем транзитивные зависимости exclude_lists/include_lists, чтобы --only был полным
     needed_ids: set[str] = set()
     queue = [str(item["id"]) for item in target_lists_cfg]
     while queue:
@@ -2562,7 +2973,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
                     if dep_id and dep_id not in needed_ids:
                         queue.append(dep_id)
 
-    # Read existing catalog.json upfront for shrink-guard and conditional generated_at
+    # читаем прошлый catalog.json заранее для shrink-guard и сохранения generated_at
     catalog_file = RELEASE_DIR / "catalog.json"
     prev_doc: dict[str, Any] = {}
     prev_by_id: dict[str, dict[str, Any]] = {}
@@ -2577,7 +2988,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         except Exception as exc:
             log(f"WARN: Failed reading previous catalog.json: {exc}")
 
-    # Pre-fetch direct HTTP URLs in parallel (including exclude_lists dependencies & built-in ads list)
+    # предзагружаем URL параллельно, включая зависимости exclude_lists и список рекламы
     prefetch_formats: dict[str, str | None] = {}
     need_ads_list = False
     for lid in needed_ids:
@@ -2813,7 +3224,6 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         resolved_memo[lid] = res
         return res
 
-    # Phase 1: resolve and verify shrink-guard / empty-guard before mutating release/
     effective_allow_shrink = allow_shrink or (
         os.environ.get("TACHYON_ALLOW_SHRINK", "").strip().lower() in ("1", "true", "yes")
     )
@@ -2827,8 +3237,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
             resolve_list_items(lid, ())
         )
 
-        # IMPORTANT: For kind == "domains", never include ip_cidr in .trs/.srs/.json
-        # so sing-box 1.14+ DNS rules without match_response accept the rule-set.
+        # для kind == "domains" не пишем ip_cidr, иначе DNS-правила sing-box 1.14+ без match_response отклонят rule-set
         rule_obj: dict[str, Any] = {}
         if domains:
             rule_obj["domain"] = domains
@@ -2907,7 +3316,6 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         log(f"Build aborted with {len(abort_errors)} validation/shrink-guard error(s); release/ left untouched.")
         return 1
 
-    # Phase 2: Prepare output directories and write validated artifacts
     for sub in ("tachyon", "sing-box", "json", "domains", "subnets", "subnets/ipv4", "subnets/ipv6"):
         (RELEASE_DIR / sub).mkdir(parents=True, exist_ok=True)
 
@@ -2937,10 +3345,11 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         json_path = RELEASE_DIR / "json" / f"{lid}.json"
         srs_path = RELEASE_DIR / "sing-box" / f"{lid}.srs"
         trs_path = RELEASE_DIR / "tachyon" / f"{lid}.trs"
+        delta_path = RELEASE_DIR / "tachyon" / f"{lid}.trs.delta"
         _write_if_changed_text(json_path, json.dumps(srs_json_doc, indent=2, ensure_ascii=False) + "\n")
         compile_jobs.append((lid, json_path, srs_path))
 
-        # Compile native zero-copy TRS v2 directly in Python
+        prev_trs_bytes = trs_path.read_bytes() if trs_path.is_file() else None
         trs_bytes = compile_tsrs_v2(
             domains=rule_obj.get("domain", []),
             suffixes=rule_obj.get("domain_suffix", []),
@@ -2952,7 +3361,31 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         _write_if_changed_bytes(trs_path, trs_bytes)
         trs_sha256 = hashlib.sha256(trs_bytes).hexdigest()
 
-        # Write flat domain list for dnsmasq / client integrations, or unlink stale file if empty
+        delta_meta: dict[str, Any] | None = None
+        if prev_trs_bytes is not None and prev_trs_bytes != trs_bytes:
+            delta_bytes = build_tdlt_v1(prev_trs_bytes, trs_bytes)
+            if delta_bytes is not None:
+                _write_if_changed_bytes(delta_path, delta_bytes)
+                delta_meta = _is_valid_delta_for_target(delta_bytes, trs_bytes, trs_sha256)
+            else:
+                delta_path.unlink(missing_ok=True)
+        else:
+            existing_meta = (
+                _is_valid_delta_for_target(delta_path.read_bytes(), trs_bytes, trs_sha256)
+                if delta_path.is_file()
+                else None
+            )
+            if existing_meta is not None:
+                delta_meta = existing_meta
+            else:
+                hist_trs = _load_prev_git_trs(lid, trs_bytes)
+                delta_bytes = build_tdlt_v1(hist_trs, trs_bytes) if hist_trs is not None else None
+                if delta_bytes is not None:
+                    _write_if_changed_bytes(delta_path, delta_bytes)
+                    delta_meta = _is_valid_delta_for_target(delta_bytes, trs_bytes, trs_sha256)
+                else:
+                    delta_path.unlink(missing_ok=True)
+
         all_flat_domains = sorted(set(domains) | set(suffixes))
         dom_lst_path = RELEASE_DIR / "domains" / f"{lid}.lst"
         if all_flat_domains:
@@ -2960,7 +3393,6 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         else:
             dom_lst_path.unlink(missing_ok=True)
 
-        # Write subnet CIDR lists for nftables / ipset, or unlink stale files if empty
         v4_lst_path = RELEASE_DIR / "subnets" / "ipv4" / f"{lid}.lst"
         v6_lst_path = RELEASE_DIR / "subnets" / "ipv6" / f"{lid}.lst"
         sub_lst_path = RELEASE_DIR / "subnets" / f"{lid}.lst"
@@ -2977,29 +3409,33 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         else:
             sub_lst_path.unlink(missing_ok=True)
 
-        catalog_entries.append(
-            {
-                "id": lid,
-                "group": item.get("group", "other"),
-                "kind": kind,
-                "recommended_action": item.get("recommended_action", "proxy"),
-                "title": item["title"],
-                "description": item["description"],
-                "fallback_srs": item.get("fallback_srs", ""),
-                "counts": counts,
-                "files": {
-                    "trs": f"release/tachyon/{lid}.trs",
-                    "srs": f"release/sing-box/{lid}.srs",
-                    "json": f"release/json/{lid}.json",
-                    "domains": f"release/domains/{lid}.lst" if all_flat_domains else None,
-                    "subnets": f"release/subnets/{lid}.lst" if (v4_cidrs or v6_cidrs) else None,
-                },
-                "sha256_trs": trs_sha256,
-                "size_trs": len(trs_bytes),
-            }
-        )
+        entry_doc: dict[str, Any] = {
+            "id": lid,
+            "group": item.get("group", "other"),
+            "kind": kind,
+            "recommended_action": item.get("recommended_action", "proxy"),
+            "title": item["title"],
+            "description": item["description"],
+            "fallback_srs": item.get("fallback_srs", ""),
+            "counts": counts,
+            "files": {
+                "trs": f"release/tachyon/{lid}.trs",
+                "trs_delta": f"release/tachyon/{lid}.trs.delta" if delta_path.is_file() else None,
+                "srs": f"release/sing-box/{lid}.srs",
+                "json": f"release/json/{lid}.json",
+                "domains": f"release/domains/{lid}.lst" if all_flat_domains else None,
+                "subnets": f"release/subnets/{lid}.lst" if (v4_cidrs or v6_cidrs) else None,
+            },
+            "sha256_trs": trs_sha256,
+            "size_trs": len(trs_bytes),
+        }
+        if delta_path.is_file() and delta_meta is not None:
+            delta_raw = delta_path.read_bytes()
+            entry_doc["base_sha256_trs_delta"] = delta_meta["base_sha256"]
+            entry_doc["sha256_trs_delta"] = hashlib.sha256(delta_raw).hexdigest()
+            entry_doc["size_trs_delta"] = len(delta_raw)
+        catalog_entries.append(entry_doc)
 
-    # Compile all .json -> .srs in parallel using tachyon-core
     log(f"Compiling {len(compile_jobs)} binary .srs rule-sets via tachyon-core...")
 
     def compile_one(job: tuple[str, Path, Path]) -> tuple[str, str, int]:
@@ -3033,7 +3469,6 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
         if lid in srs_meta:
             entry["sha256_srs"], entry["size_srs"] = srs_meta[lid]
 
-    # Prune orphaned artifacts removed from sources.json during a full build
     if only_ids is None:
         valid_ids = {str(item["id"]) for item in all_lists_cfg}
         for sub in ("tachyon", "sing-box", "json", "domains", "subnets", "subnets/ipv4", "subnets/ipv6"):
@@ -3041,7 +3476,7 @@ def build_all(only_ids: set[str] | None = None, *, refresh: bool = False, allow_
             if not subdir.is_dir():
                 continue
             for fpath in subdir.iterdir():
-                if fpath.is_file() and fpath.stem not in valid_ids:
+                if fpath.is_file() and _artifact_id_from_path(fpath) not in valid_ids:
                     fpath.unlink()
 
     full_entries = catalog_entries
