@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-06T14:07:19Z",
+  "generated_at": "2026-12-06T14:42:54Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 164,
   "lists": [
@@ -3629,8 +3629,8 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 176,
-        "ipv6_cidr": 13
+        "ipv4_cidr": 179,
+        "ipv6_cidr": 14
       },
       "files": {
         "trs": "release/tachyon/digitalocean.trs",
@@ -3639,10 +3639,10 @@
         "domains": null,
         "subnets": "release/subnets/digitalocean.lst"
       },
-      "sha256_trs": "3071e58d82b076a4152a7a88aa567629a9889ca37d231a1f49288a9e2a3774cd",
-      "size_trs": 3144,
-      "sha256_srs": "647c3ac27a8c1c31c55723f4c9d6b11a2c496a3497bc911f8aba1122f0dfe284",
-      "size_srs": 737
+      "sha256_trs": "3b8ec0bcdc8d2ef1aea33543c98116ec5c7d043f52f1f7370ec66292fbde330a",
+      "size_trs": 3160,
+      "sha256_srs": "42d566b65eb804e75b33ca3e6a707e76d643621335b8e1e7d80655f0ac86af38",
+      "size_srs": 743
     },
     {
       "id": "speedtest",
@@ -4158,7 +4158,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 235092,
+        "domain_suffix": 235127,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4171,10 +4171,10 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "2903999983019e2739c2b9fa1fe681847d0e86ced3cec53a9807831f91c4384d",
-      "size_trs": 2136432,
-      "sha256_srs": "67c3f3b33047b0524c9a118f13af3221a96cf07ba26d10714aa411981edfcb2a",
-      "size_srs": 2176715
+      "sha256_trs": "12e2c572125577a4ed148ca41fd66660ec8c00eea88c71b116e0bd03a4a4f7f1",
+      "size_trs": 2139760,
+      "sha256_srs": "c30b6f3771ca7f3f1d2377136b9856054a2da929513f4a1f82614fbcf4eda83a",
+      "size_srs": 2176954
     },
     {
       "id": "win_spy",
@@ -4385,7 +4385,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 25899,
+        "ipv4_cidr": 25926,
         "ipv6_cidr": 0
       },
       "files": {
@@ -4395,10 +4395,10 @@
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "7c4393140730708f7d79173aa70483bdef6278f3843b63c48916a5c43ee9bca1",
-      "size_trs": 194136,
-      "sha256_srs": "010a03528b48953860471a2082bf186c83e7b6e0f1f42a1bd9e2c523b8564fbb",
-      "size_srs": 71253
+      "sha256_trs": "efbdb2b57642017c75c7d8c3f8f00e107be1db6ef16dbce5ef0044bc52c0f570",
+      "size_trs": 194352,
+      "sha256_srs": "fd21c7d11aaed0d7c17545634c031f75696e56b6409c4fce9916cc4d7b19e618",
+      "size_srs": 71325
     },
     {
       "id": "ads_hagezi_light",
@@ -4438,7 +4438,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/oisd_big.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 213828,
+        "domain_suffix": 213834,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4451,10 +4451,10 @@
         "domains": "release/domains/oisd_big.lst",
         "subnets": null
       },
-      "sha256_trs": "07fed16cc533e812c1c1b34a0d55565d3ab42d315bf411283ad04a83595840d6",
-      "size_trs": 1765064,
-      "sha256_srs": "e43e9e80c942d53fd6a20ea402dac9a2564bb9c38d7ebde6de8991c352d2dfd1",
-      "size_srs": 1773963
+      "sha256_trs": "081619af06da397ad38749ef877d030c273dda5dd810adad9df166089822d5cd",
+      "size_trs": 1768080,
+      "sha256_srs": "eedf466f4c17465393f558463802de3e938156c609ef305bc00c28460543f03c",
+      "size_srs": 1774082
     },
     {
       "id": "google_meet",
