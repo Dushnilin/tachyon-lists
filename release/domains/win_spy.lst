@@ -14,6 +14,7 @@ ads.eu.msn.com
 ads.jp.msn.com
 ads.microsoft.com
 ads.msn.com
+ads.trafficmanager.net
 ads1.msn.com
 ads2.msn.com
 adsdk.microsoft.com
@@ -255,7 +256,6 @@ dsp-ad-cache-tm.trafficmanager.net
 eaus2watcab01.blob.core.windows.net
 eaus2watcab02.blob.core.windows.net
 ec.atdmt.com
-ecs.nel.measure.office.net.homeonair.net
 esc-visio-telemetry.officeapps.live.com
 euc-excel-telemetry.officeapps.live.com
 euc-excel-telemetry.wac.trafficmanager.net
@@ -278,7 +278,6 @@ events.data.trafficmanager.net
 eventservice.trafficmanager.net
 excel-telemetry.officeapps.live.com
 excel-telemetry.wac.trafficmanager.net
-excelonline.nel.measure.office.net.homeonair.net
 feedback.search.microsoft.com
 ffc-excel-telemetry.officeapps.live.com
 ffc-word-telemetry.officeapps.live.com
@@ -303,7 +302,6 @@ hk2.settings.data.microsoft.com.akadns.net
 hme-live-loganalytics-namespace.servicebus.windows.net
 hme-uat-loganalytics-namespace.servicebus.windows.net
 i1.services.social.microsoft.com
-identity.nel.measure.office.net.intern.schreinereistumpf.de
 ieonline.microsoft.com
 ieonlinews.microsoft.com
 ieonlinews.trafficmanager.net
@@ -338,12 +336,13 @@ location-microsoft-com.b-0005.b-msedge.net
 location.live.net
 location.microsoft.com
 logs.appsource.microsoft.com
-m365cdn.nel.measure.office.net.homeonair.net
 measure.microsoft.com
 measure.office.com
 measure.office.com.akamaized.net
 measure.office.net
 measure.office.net.edgesuite.net
+measure.office.net.homeonair.net
+measure.office.net.intern.schreinereistumpf.de
 metric.appex-rf.msn.com
 mobileads.msn.com
 mobileleads.msn.com
@@ -363,9 +362,7 @@ oca.microsoft.com
 office-events-data.trafficmanager.net
 oms-analytics.trafficmanager.net
 onecollector.cloudapp.aria.akadns.net
-onenoteonline.nel.measure.office.net.homeonair.net
 outlookads.live.com
-partnerfraudevents.trafficmanager.net
 pgtbr1-excel-telemetry-vip.officeapps.live.com
 pgtbr1-powerpoint-telemetry-vip.officeapps.live.com
 pgtbr2-excel-telemetry-vip.officeapps.live.com
@@ -423,7 +420,6 @@ pre.footprintpredict.com
 presence.teams.live.com
 preview.msn.com
 prod-eventhub-analytics.servicebus.windows.net
-prod.editor.ads.trafficmanager.net
 production-jobactivity-analytics.servicebus.windows.net
 r.msn.com
 rad.live.com
@@ -469,7 +465,6 @@ settingsfd-geo.trafficmanager.net
 sgtus1-excel-telemetry-vip.officeapps.live.com
 sgtus1-powerpoint-telemetry-vip.officeapps.live.com
 sgtus1-word-telemetry-vip.officeapps.live.com
-spo.nel.measure.office.net.homeonair.net
 spynet2.microsoft.com
 spynetalt.microsoft.com
 spyneteurope.microsoft.akadns.net
@@ -484,7 +479,6 @@ statsfe2.ws.microsoft.com
 stjjp.msn.com
 swiftanalyticsprod.servicebus.windows.net
 teams-events-data.trafficmanager.net
-teams.nel.measure.office.net.homeonair.net
 tele.trafficmanager.net
 telecommandsvc.microsoft.com
 telem-edge.smartscreen.microsoft.com
