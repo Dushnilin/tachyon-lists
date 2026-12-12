@@ -3,6 +3,10 @@
   "rules": [
     {
       "domain": [
+        "aicode.clients.google.com",
+        "alkalicore-pa.clients.google.com",
+        "alkalimakersuite-pa.clients.google.com",
+        "antigravity.static.usercontent.goog",
         "appsgenaiserver-pa.clients.google.com",
         "appsgenaiserver-pa.googleapis.com",
         "copilot-telemetry-service.githubusercontent.com",
@@ -16,7 +20,8 @@
         "openaicomproductionae4b.blob.core.windows.net",
         "production-copilot-host-westus.webpubsub.azure.com",
         "production-openaicom-storage.azureedge.net",
-        "servd-anthropic-website.b-cdn.net"
+        "servd-anthropic-website.b-cdn.net",
+        "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
         "agentclientprotocol.com",
@@ -44,6 +49,7 @@
         "antigravity-pa.googleapis.com",
         "antigravity-unleash.goog",
         "antigravity.google",
+        "antigravity.google.com",
         "antigravity.googleapis.com",
         "antspace.dev",
         "anyscale.com",
@@ -369,6 +375,7 @@
         "qoder.com",
         "qodo.ai",
         "qwen.ai",
+        "qwen.com",
         "qwenlm.ai",
         "rask.ai",
         "recraft.ai",

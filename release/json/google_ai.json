@@ -3,9 +3,14 @@
   "rules": [
     {
       "domain": [
+        "aicode.clients.google.com",
+        "alkalicore-pa.clients.google.com",
+        "alkalimakersuite-pa.clients.google.com",
+        "antigravity.static.usercontent.goog",
         "appsgenaiserver-pa.clients.google.com",
         "appsgenaiserver-pa.googleapis.com",
-        "geminiweb-pa.clients.google.com"
+        "geminiweb-pa.clients.google.com",
+        "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
         "ai.google.dev",
@@ -20,6 +25,7 @@
         "antigravity-pa.googleapis.com",
         "antigravity-unleash.goog",
         "antigravity.google",
+        "antigravity.google.com",
         "antigravity.googleapis.com",
         "apis.google.com",
         "assistant-s3-pa.googleapis.com",

@@ -3,6 +3,11 @@
   "rules": [
     {
       "domain": [
+        "aicode.clients.google.com",
+        "aicode.clients6.google.com",
+        "alkalicore-pa.clients.google.com",
+        "alkalimakersuite-pa.clients.google.com",
+        "antigravity.static.usercontent.goog",
         "avail.googleflights.net",
         "c.android.clients.google.com",
         "cache-management-prod.google.com",
@@ -51,6 +56,7 @@
         "staging-databe.floonet.goog",
         "staging.databe.floonet.goog",
         "tools.google.com",
+        "webchannel-alkalimakersuite-pa.clients.google.com",
         "www-googletagmanager.l.google.com",
         "www.destinationurl.com",
         "www.pxcc.com",

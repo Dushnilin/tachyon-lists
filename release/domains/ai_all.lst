@@ -3,6 +3,7 @@ agnai.chat
 ai.google.dev
 ai.meta.com
 ai.studio
+aicode.clients.google.com
 aicode.googleapis.com
 aida.googleapis.com
 aidemos.meta.com
@@ -13,6 +14,8 @@ aistudio.google.com
 aitestkitchen.withgoogle.com
 aiva.ai
 alkali-pa.googleapis.com
+alkalicore-pa.clients.google.com
+alkalimakersuite-pa.clients.google.com
 alkalimakersuite-pa.googleapis.com
 all-hands.dev
 allenai.org
@@ -23,7 +26,9 @@ anthropic.team
 antigravity-pa.googleapis.com
 antigravity-unleash.goog
 antigravity.google
+antigravity.google.com
 antigravity.googleapis.com
+antigravity.static.usercontent.goog
 antspace.dev
 anyscale.com
 anysphere.inc
@@ -361,6 +366,7 @@ qianwen.com
 qoder.com
 qodo.ai
 qwen.ai
+qwen.com
 qwenlm.ai
 rask.ai
 recraft.ai
@@ -443,6 +449,7 @@ volces.com
 wan.video
 wandb.ai
 warp.dev
+webchannel-alkalimakersuite-pa.clients.google.com
 weights.com
 weights.gg
 weightsandbiases.com
