@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-13T13:21:19Z",
+  "generated_at": "2026-12-14T05:28:06Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 164,
   "lists": [
@@ -46,7 +46,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/no-russia-hosts.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 1192,
+        "domain_suffix": 1210,
         "domain_keyword": 102,
         "domain_regex": 5,
         "ipv4_cidr": 0,
@@ -60,13 +60,13 @@
         "domains": "release/domains/geoblock.lst",
         "subnets": null
       },
-      "sha256_trs": "cd30bc0bbdfa5ceae1ebc941b9f76f1c6662f9370a0c5667cc10c4d6f49def9a",
-      "size_trs": 10817,
-      "base_sha256_trs_delta": "793c63cd6de88a1f80ffc9526248bf3e21f326359e7a5092561b2b4fa7cba1e6",
-      "sha256_trs_delta": "1f3c73b4a221f6768abfafdb78f64b9823724bc745cbb823581fd34548a5494e",
-      "size_trs_delta": 130,
-      "sha256_srs": "549d2c21cc4423c97ccec40328ac461f3867665cf4176aa724074a53dc2809d3",
-      "size_srs": 9172
+      "sha256_trs": "7d13fb95e2c6c7e7e13320386bae19bb942975cab24887f4b7d5caaddcef1ba5",
+      "size_trs": 10977,
+      "base_sha256_trs_delta": "cd30bc0bbdfa5ceae1ebc941b9f76f1c6662f9370a0c5667cc10c4d6f49def9a",
+      "sha256_trs_delta": "dc3ab45f6ee8885a3aaac158e0a533999bb7dbc5a84100da6e901dbb1ec6d352",
+      "size_trs_delta": 697,
+      "sha256_srs": "db52ddf1503afc46c6ca7e7c953171d2415c7074d8beee26b6fe3c86597c7c50",
+      "size_srs": 9378
     },
     {
       "id": "block",
@@ -4672,7 +4672,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 242371,
+        "domain_suffix": 244570,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4686,13 +4686,13 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "6347200d7ac7bec1e31db1d763e8b2ced8c43ec320ad3fa936edc9a62281b055",
-      "size_trs": 2199800,
-      "base_sha256_trs_delta": "da53d3dc515d7c9fd35917e31d183f2a393523e1e01e008259edf3a2ea16d90c",
-      "sha256_trs_delta": "f792896689007f6367933f9e2c4e3d199acd2707398b7638259271c28fbe78b6",
-      "size_trs_delta": 5508,
-      "sha256_srs": "ab69a1aab9aab55b28c6d1a99564331eb58c904660c1bd88602ddceb515e0553",
-      "size_srs": 2239318
+      "sha256_trs": "7ed6a0b38a4845cc550ffce1058d4e4122407d5d0ff5940a0adbaf097c1f7ef1",
+      "size_trs": 2210528,
+      "base_sha256_trs_delta": "6347200d7ac7bec1e31db1d763e8b2ced8c43ec320ad3fa936edc9a62281b055",
+      "sha256_trs_delta": "241cea22475d2a1c331a323b6a11d8b2a70371d2bd981f483771f3347fc78078",
+      "size_trs_delta": 135067,
+      "sha256_srs": "665610eca31274171a8b6eb82c6d9baac85930d2e379c70b9318e808696e2d23",
+      "size_srs": 2254999
     },
     {
       "id": "win_spy",
@@ -4800,7 +4800,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/phishing_malware_block.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 125747,
+        "domain_suffix": 125314,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4814,13 +4814,13 @@
         "domains": "release/domains/phishing_malware_block.lst",
         "subnets": null
       },
-      "sha256_trs": "a9ae5a03f056361bd062eab53cf938dbcdd99c8fe5126bc8616710628e9e93bb",
-      "size_trs": 927120,
-      "base_sha256_trs_delta": "1d94a0ff4f92d2e69f707b2d0f00c6d60e21dc1c9357bc4b615656b92d27be57",
-      "sha256_trs_delta": "215fde4b8a098f7796dd1871c2e26d938d9e30705bc95f850d8f89a94555b591",
-      "size_trs_delta": 20327,
-      "sha256_srs": "dcebc23aceb61a1ce8af8639bd191e472085ea01fed63fb5ec08e27340cf5a9c",
-      "size_srs": 986991
+      "sha256_trs": "9dfd3c692ad35e10a184a465c385d53987bcd06a549b6c765e58940940b39a92",
+      "size_trs": 926792,
+      "base_sha256_trs_delta": "a9ae5a03f056361bd062eab53cf938dbcdd99c8fe5126bc8616710628e9e93bb",
+      "sha256_trs_delta": "0885c6e2e329769a85737636e5044230069c0488cbdd2d6ffcffd7f1675264fd",
+      "size_trs_delta": 47478,
+      "sha256_srs": "655b95254ef61c28accc0123dfeba00d35f23d6b0755e3a6f4718a5f565a9587",
+      "size_srs": 983747
     },
     {
       "id": "telemetry_mobile_block",
@@ -4832,7 +4832,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/telemetry_mobile_block.srs",
       "counts": {
         "domain": 57,
-        "domain_suffix": 1634,
+        "domain_suffix": 1632,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4846,13 +4846,13 @@
         "domains": "release/domains/telemetry_mobile_block.lst",
         "subnets": null
       },
-      "sha256_trs": "5b297d5382c3a8f9e01e04d69a1fe87bb5282d4a208243052653cebfbdf63f4a",
-      "size_trs": 13968,
-      "base_sha256_trs_delta": "398622bbf29e1bebc47993910a9e84b32d1c05e0ad509eeed77a2b153030d37a",
-      "sha256_trs_delta": "ee4cd674367098128d49c3f6ce6fe57e6eb9e479fb4c09aa198f20e7b7c36320",
-      "size_trs_delta": 402,
-      "sha256_srs": "27be66d4d437696678a6f59cdd579ef661be0aa8d3babb0427209dbb3faf738e",
-      "size_srs": 14396
+      "sha256_trs": "7e3eacecd3bf31d9fc7e6b6fa0c9bbf56c77996e0d1cb3e8e42adb49bac4da87",
+      "size_trs": 13936,
+      "base_sha256_trs_delta": "5b297d5382c3a8f9e01e04d69a1fe87bb5282d4a208243052653cebfbdf63f4a",
+      "sha256_trs_delta": "8c359a355d407077ea2674c0cf1ac18916f5490fe6a9669642475213b26a3d03",
+      "size_trs_delta": 104,
+      "sha256_srs": "091db6e4e45915228472e78e9da64459cde1373bcc58ad67d19e9fd8c2c4ec55",
+      "size_srs": 14381
     },
     {
       "id": "et_spamhaus_block",

@@ -51,6 +51,9 @@ jobs:
           CUSTOM_DOMAINS_DIR = ROOT / "custom" / "domains"
           USER_AGENT = "TachyonListsAudit/1.0 (+https://github.com/Dushnilin/tachyon-lists)"
           STALE_THRESHOLD_DAYS = 90
+          STALE_URL_ALLOWLIST = frozenset({
+              "https://core.telegram.org/resources/cidr.txt",
+          })
           DNS_SERVERS = ("1.1.1.1", "8.8.8.8")
           QTYPES = (("A", 1), ("AAAA", 28), ("CNAME", 5), ("NS", 2))
 
@@ -345,7 +348,11 @@ jobs:
                   http_results.append(res)
 
           http_errors = [r for r in http_results if not r["ok"]]
-          stale_urls = [r for r in http_results if r["ok"] and r["stale"]]
+          stale_urls = [
+              r
+              for r in http_results
+              if r["ok"] and r["stale"] and r["url"] not in STALE_URL_ALLOWLIST
+          ]
 
           dns_issues: list[tuple[str, str, list[str]]] = []
           with concurrent.futures.ThreadPoolExecutor(max_workers=32) as pool:

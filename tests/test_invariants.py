@@ -432,6 +432,8 @@ def check_regression_invariants(
     require_domains("hodca", ("pki.goog",))
     forbid_domains("hodca", ("symcb.com", "atos.net"))
 
+    forbid_domains("geoblock", ("googleapis.com", "play.googleapis.com"))
+
     for lid in ("geoblock", "russia_inside"):
         data = get_rule(lid)
         if data is not None:
