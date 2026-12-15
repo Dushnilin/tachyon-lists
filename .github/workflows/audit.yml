@@ -308,29 +308,45 @@ jobs:
 
           def check_domain_dns(domain: str) -> tuple[str, str]:
               saw_nxdomain = False
+              saw_noerror = False
               saw_response = False
               for _qname, qtype in QTYPES:
                   res: tuple[int, int] | None = None
                   for server in DNS_SERVERS:
+                      cur: tuple[int, int] | None = None
                       try:
-                          res = _dns_query_udp(server, domain, qtype)
-                          if res is not None:
-                              break
+                          cur = _dns_query_udp(server, domain, qtype)
                       except Exception:
                           try:
-                              res = _dns_query_tcp(server, domain, qtype)
-                              if res is not None:
-                                  break
+                              cur = _dns_query_tcp(server, domain, qtype)
                           except Exception:
                               continue
+                      if cur is None:
+                          continue
+                      res = cur
+                      rcode_cur, ancount_cur = cur
+                      # Stop early if we got answers or a clean NOERROR; fall back to
+                      # secondary resolver on SERVFAIL/REFUSED/NXDOMAIN anomalies.
+                      if rcode_cur == 0 and ancount_cur > 0:
+                          return domain, ""
+                      if rcode_cur == 0:
+                          saw_noerror = True
+                          break
                   if res is None:
                       continue
                   saw_response = True
                   rcode, ancount = res
                   if rcode == 0 and ancount > 0:
                       return domain, ""
-                  if rcode == 3:
+                  if rcode == 0:
+                      saw_noerror = True
+                  elif rcode == 3:
                       saw_nxdomain = True
+              # RFC 8020: an Empty Non-Terminal suffix domain (e.g. clients.google.com,
+              # update.playstation.net) returns NOERROR with 0 answers for A/AAAA/CNAME/NS
+              # while its subdomains actively resolve. Only report NXDOMAIN / SERVFAIL / TIMEOUT.
+              if saw_noerror:
+                  return domain, ""
               if saw_nxdomain:
                   return domain, "NXDOMAIN"
               if saw_response:
