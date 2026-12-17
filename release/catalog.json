@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T17:09:16Z",
+  "generated_at": "2026-12-17T00:02:20Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 164,
   "lists": [
@@ -14,7 +14,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ru-blocked.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 73305,
+        "domain_suffix": 73347,
         "domain_keyword": 102,
         "domain_regex": 5,
         "ipv4_cidr": 0,
@@ -28,13 +28,13 @@
         "domains": "release/domains/russia_inside.lst",
         "subnets": null
       },
-      "sha256_trs": "3fc09b1c7fc557275ac860c2171f27bd5f3abeb923af5e7f0d8695f2949fe499",
-      "size_trs": 449113,
-      "base_sha256_trs_delta": "660abae7667614fb94a1d4018ce7a6502952b868fc75e79cdb1cc0ed1d6c52bc",
-      "sha256_trs_delta": "6bfb422e96fa0136dc39c6889ddf41b00e5f0d7c8798ba1d0b6932e665d254b5",
-      "size_trs_delta": 175,
-      "sha256_srs": "fa44c4669668c841c89ef2e575b442234452faefb8a708b11643d838630e0c9e",
-      "size_srs": 490471
+      "sha256_trs": "648bfddbcea9638c4ac8e55c076097402d6b24c6f7a13758942a8108f537de33",
+      "size_trs": 449409,
+      "base_sha256_trs_delta": "3fc09b1c7fc557275ac860c2171f27bd5f3abeb923af5e7f0d8695f2949fe499",
+      "sha256_trs_delta": "7043ed154b782560e7ec8c8504d011e9e4d127d95a3bdcb68df703faa68484cf",
+      "size_trs_delta": 712,
+      "sha256_srs": "98405206295b4b1d4a28baf1e92fc8e4e9d8602d1911b383b8b9bfeea55a36c2",
+      "size_srs": 490677
     },
     {
       "id": "geoblock",
@@ -46,7 +46,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/no-russia-hosts.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 1210,
+        "domain_suffix": 1254,
         "domain_keyword": 102,
         "domain_regex": 5,
         "ipv4_cidr": 0,
@@ -60,13 +60,13 @@
         "domains": "release/domains/geoblock.lst",
         "subnets": null
       },
-      "sha256_trs": "7d13fb95e2c6c7e7e13320386bae19bb942975cab24887f4b7d5caaddcef1ba5",
-      "size_trs": 10977,
-      "base_sha256_trs_delta": "cd30bc0bbdfa5ceae1ebc941b9f76f1c6662f9370a0c5667cc10c4d6f49def9a",
-      "sha256_trs_delta": "dc3ab45f6ee8885a3aaac158e0a533999bb7dbc5a84100da6e901dbb1ec6d352",
-      "size_trs_delta": 697,
-      "sha256_srs": "db52ddf1503afc46c6ca7e7c953171d2415c7074d8beee26b6fe3c86597c7c50",
-      "size_srs": 9378
+      "sha256_trs": "f28e7097c43028f7ea20d76d6f67235bbf7fbaf77d245468946c3f66cc559567",
+      "size_trs": 11225,
+      "base_sha256_trs_delta": "7d13fb95e2c6c7e7e13320386bae19bb942975cab24887f4b7d5caaddcef1ba5",
+      "sha256_trs_delta": "d0b4c3735ec2ef156ffe9c5acd400439cc2b1a576d5ee6a51fc738b2732bd392",
+      "size_trs_delta": 743,
+      "sha256_srs": "452323be6e6f130e5f7fbba10efc11251f3d03da1ec785c831e4fecb1bdb3de3",
+      "size_srs": 9654
     },
     {
       "id": "block",
@@ -2884,7 +2884,7 @@
         "domain_suffix": 6,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 28,
+        "ipv4_cidr": 29,
         "ipv6_cidr": 12
       },
       "files": {
@@ -2895,13 +2895,13 @@
         "domains": "release/domains/cs2_dota2.lst",
         "subnets": "release/subnets/cs2_dota2.lst"
       },
-      "sha256_trs": "5af77057e04304294281ca230af0cbf9a62d828daeab1e6f84523692f1dc360e",
-      "size_trs": 2512,
-      "base_sha256_trs_delta": "6fc16db3f08433c795003961bd4b40a21166030d65e3fc147f5048a45006915c",
-      "sha256_trs_delta": "de51a66dfcbf510b528c255206501ce46a210dc74f6ff622db5d3254679324b6",
-      "size_trs_delta": 148,
-      "sha256_srs": "99de5e2b1e3f86d7b900541b2709cb2b74777c0b081697b260ee4e77624c3334",
-      "size_srs": 330
+      "sha256_trs": "608ba187d2fc3e1ad9d86d13be66636d3bd26ebeca79122a114bde2c412fc30d",
+      "size_trs": 2520,
+      "base_sha256_trs_delta": "5af77057e04304294281ca230af0cbf9a62d828daeab1e6f84523692f1dc360e",
+      "sha256_trs_delta": "4566f379baa3f6c49a2c8f5d6d82801ff0f7eab1ceaac36ba0a3fa8ce60357e4",
+      "size_trs_delta": 89,
+      "sha256_srs": "e883f0c8df5ae8ca2b14fa72e2abf041b9eb5eb113d34c896ee899f0044b54fc",
+      "size_srs": 339
     },
     {
       "id": "survival_coop",
@@ -4053,7 +4053,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 739,
+        "ipv4_cidr": 743,
         "ipv6_cidr": 19
       },
       "files": {
@@ -4064,13 +4064,13 @@
         "domains": null,
         "subnets": "release/subnets/ovh.lst"
       },
-      "sha256_trs": "81d378b9f36a39ee04da1a583a3ab1212127277ac6e23b927cf0ef1cb1d0529c",
-      "size_trs": 8024,
-      "base_sha256_trs_delta": "b4c20d8bcdf95c31c48f083ebebee2d97a0fa55d0567b3a2d662d070433bbc68",
-      "sha256_trs_delta": "38d24970241ba004d0d44d0ba42448b7d9d04b35c9d6e6ff04fe82b3d6f33111",
-      "size_trs_delta": 178,
-      "sha256_srs": "ca9b7fed4e088adffe82965e149a52e0b94dbf598213cd04bc5730aca37bdd30",
-      "size_srs": 3798
+      "sha256_trs": "7327b33dd22b8bcffa76a3be8af70a45aa8cf73c8a1bfc25a78e3e90e25cc684",
+      "size_trs": 8048,
+      "base_sha256_trs_delta": "81d378b9f36a39ee04da1a583a3ab1212127277ac6e23b927cf0ef1cb1d0529c",
+      "sha256_trs_delta": "e18b59e564313e1e028c54577c8545ef7ebc2960ebebdc134b52f0b316b48489",
+      "size_trs_delta": 145,
+      "sha256_srs": "a856ce4d86b46d08d27e72ebb68a58db358a6e3ae27532c8ff0e09cfcd0d3b69",
+      "size_srs": 3813
     },
     {
       "id": "digitalocean",
@@ -4146,7 +4146,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-doh.srs",
       "counts": {
         "domain": 14,
-        "domain_suffix": 3539,
+        "domain_suffix": 3538,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 33,
@@ -4160,13 +4160,13 @@
         "domains": "release/domains/doh_dot_dns.lst",
         "subnets": "release/subnets/doh_dot_dns.lst"
       },
-      "sha256_trs": "4b6473aa0036642c5c5b0124eee09982a9e9c56b9384a161eb25b7122e17d3fd",
-      "size_trs": 32136,
-      "base_sha256_trs_delta": "82d89e862743b811d54e88fbf596a7a2a9aa5c95c6c7ddf7cbb986e887953755",
-      "sha256_trs_delta": "406e414d4216385b45241db14ac73c1cfa952db3ad5d888b6a077188f5813ef7",
-      "size_trs_delta": 369,
-      "sha256_srs": "8df363327db32a7451069745bfdac9036620a8eb7359c073ccacb6eff2d5dd34",
-      "size_srs": 33942
+      "sha256_trs": "7c03c477cedfed996d552cc4b0c7896868659a89a7158f3aa26044f6fa9090d9",
+      "size_trs": 32176,
+      "base_sha256_trs_delta": "4b6473aa0036642c5c5b0124eee09982a9e9c56b9384a161eb25b7122e17d3fd",
+      "sha256_trs_delta": "6fd7a681a8cfc9ce725ae07024658445e9ff77fe98ffb6a1b2fd17077c3a7a69",
+      "size_trs_delta": 147,
+      "sha256_srs": "301b1f124311cf27dff32e0e8f9ab5446d384aec681297ffd558e19c02d1c5e7",
+      "size_srs": 33936
     },
     {
       "id": "vps_clouds",
@@ -4181,8 +4181,8 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 2638,
-        "ipv6_cidr": 548
+        "ipv4_cidr": 2780,
+        "ipv6_cidr": 552
       },
       "files": {
         "trs": "release/tachyon/vps_clouds.trs",
@@ -4192,13 +4192,13 @@
         "domains": null,
         "subnets": "release/subnets/vps_clouds.lst"
       },
-      "sha256_trs": "2b69751d6e76d209712558dbf471e058630bafa1944cfdd828db9e01d48b3467",
-      "size_trs": 24016,
-      "base_sha256_trs_delta": "8c04cfdaf6efc20fedfc6731d88b43a42e4e552c63ef4d67d1e726614acf8a4a",
-      "sha256_trs_delta": "a0517ea327b775f4f1f1c00452862ab0aaf418a53fddb4b44a046305a5f738bd",
-      "size_trs_delta": 210,
-      "sha256_srs": "e0f347f822efd4b1d13de05a4308df96cdee2611accd18d681f559bfbbc10506",
-      "size_srs": 12756
+      "sha256_trs": "3996344e9432cdce8728b3441dc9bd184b51c63c6ae558f9752dbaf80180e7b8",
+      "size_trs": 24968,
+      "base_sha256_trs_delta": "2b69751d6e76d209712558dbf471e058630bafa1944cfdd828db9e01d48b3467",
+      "sha256_trs_delta": "52e717295b7cbfe033b68438a831c6ad29297aeac1932388d82da6a1f33bca13",
+      "size_trs_delta": 2873,
+      "sha256_srs": "432fab055170efa9982409079f38e50f8c05f61c9f94a471396ceffaf85c5b17",
+      "size_srs": 13217
     },
     {
       "id": "aws",
@@ -4213,7 +4213,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 2406,
+        "ipv4_cidr": 2405,
         "ipv6_cidr": 2353
       },
       "files": {
@@ -4224,13 +4224,13 @@
         "domains": null,
         "subnets": "release/subnets/aws.lst"
       },
-      "sha256_trs": "ef1cba9cb566dae30e2539b452b804e3d3aa36e6aa2c61ab85e5362f91803969",
-      "size_trs": 79392,
-      "base_sha256_trs_delta": "e7c4b946f7f4d61fd8aef8a244a638de154a9865fad798037099d2b9ceedfde6",
-      "sha256_trs_delta": "03328c86858b99f68869e0911eb1b77ae2b2ce20fd5f1b897e211253b90ce1c5",
-      "size_trs_delta": 147,
-      "sha256_srs": "0890ab722469f0606ef2960a0e65ce2d1fd46fe57f1374bdd3427f6961b51084",
-      "size_srs": 17365
+      "sha256_trs": "7853cd7c3edacdb57eebb18e7c8df5ab6bad7d1d9e520d69166a9154502254ed",
+      "size_trs": 79384,
+      "base_sha256_trs_delta": "ef1cba9cb566dae30e2539b452b804e3d3aa36e6aa2c61ab85e5362f91803969",
+      "sha256_trs_delta": "2aaf26230d175298d249773833ab24482981f2901761fd80d6fd4c3fbf175fd0",
+      "size_trs_delta": 88,
+      "sha256_srs": "24712eb8a7e53a40cfa3575afec7ffe14129c620c6d297382254002d61be17bc",
+      "size_srs": 17363
     },
     {
       "id": "gcp",
@@ -4643,7 +4643,7 @@
       "fallback_srs": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 236625,
+        "domain_suffix": 236807,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4657,13 +4657,13 @@
         "domains": "release/domains/ads_hagezi_pro.lst",
         "subnets": null
       },
-      "sha256_trs": "19ee0b37c2839bb0b6976be031cdd3ca112eace9669217139101558b055a3cc0",
-      "size_trs": 1935664,
-      "base_sha256_trs_delta": "8fc8d870db6f957f9ef47575e7d1ceb6ca326f051b6f159bf06ac50f495ef4d4",
-      "sha256_trs_delta": "e81e5be86e0211269e79142c1c05bacaf75dd2c0862f340c59a3caee8e06e65c",
-      "size_trs_delta": 54844,
-      "sha256_srs": "54b04862fb3ce191d4b6a325868e4f44fd6a2a9ff1d1a9be14533f3ca6fbbb1a",
-      "size_srs": 1972503
+      "sha256_trs": "0905c5eeeec34362e47cb1b5b352bfb9d533399e9d59b87a24fe8315a467fec7",
+      "size_trs": 1931896,
+      "base_sha256_trs_delta": "19ee0b37c2839bb0b6976be031cdd3ca112eace9669217139101558b055a3cc0",
+      "sha256_trs_delta": "c0db5ca9d0e6661f7f9126d572a4a0117def61a0c7a82d5d163ae537da29b565",
+      "size_trs_delta": 11291,
+      "sha256_srs": "8743553b5f211fcab3a69150dd66fd5c22fe422423aa9ba54b79a17742236f6a",
+      "size_srs": 1974208
     },
     {
       "id": "android_ads_block",
@@ -4675,7 +4675,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 246983,
+        "domain_suffix": 247076,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4689,13 +4689,13 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "38f4b7873e1d00996681a9564ae414e516dabd3472568b68601130ba8230cf33",
-      "size_trs": 2238744,
-      "base_sha256_trs_delta": "17f2d275ffc31ec4b0cad4c16682db889fe411c93c7a7cbefe0957fc11743beb",
-      "sha256_trs_delta": "b7f639970e3f065e4431865186e317c09e6978dce04d715b0ad5ee7be4688223",
-      "size_trs_delta": 4350,
-      "sha256_srs": "a78441ccfd249aea60e7d6d60fc9ffbf2df8ec61db2ec470e5db9b10781b505a",
-      "size_srs": 2285318
+      "sha256_trs": "d6f4f09246c749dbe295d6f007744f1bb1c7d2b3ec82ee919a76605cbce76136",
+      "size_trs": 2253312,
+      "base_sha256_trs_delta": "38f4b7873e1d00996681a9564ae414e516dabd3472568b68601130ba8230cf33",
+      "sha256_trs_delta": "8f42a32ed396a6717e4c80f988fb690825751547117effbeff36c4c4f3597314",
+      "size_trs_delta": 2066,
+      "sha256_srs": "acb23d51378cde6c98f09d01a8077c35193601d7c19165ab649a28f68247cb8f",
+      "size_srs": 2285776
     },
     {
       "id": "win_spy",
@@ -4771,7 +4771,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/gambling_block.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 120956,
+        "domain_suffix": 120811,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4785,13 +4785,13 @@
         "domains": "release/domains/gambling_block.lst",
         "subnets": null
       },
-      "sha256_trs": "e0aaab0d87e3a5d31ef1c9b212cb293e684e1cf6ee4e7d29fa0a1927a47e879b",
-      "size_trs": 762592,
-      "base_sha256_trs_delta": "3a142c9fb30cbc5dd923962718b1180e439e66240a79ff422e4e0a7bf4a3ed82",
-      "sha256_trs_delta": "0b3e82fbea58c1727dff8f81bb55e4b9d09078eee8de94a1082c0e03a4440991",
-      "size_trs_delta": 198113,
-      "sha256_srs": "901d72bc45cfa95a8288a6480391b0d96b44560d66b1046600f4fd0ebc60e2fd",
-      "size_srs": 827631
+      "sha256_trs": "a8f40191a27ae70ea506d113977da0c4d6cfae569ccfb7a22b4055c17fdd1fe0",
+      "size_trs": 756224,
+      "base_sha256_trs_delta": "e0aaab0d87e3a5d31ef1c9b212cb293e684e1cf6ee4e7d29fa0a1927a47e879b",
+      "sha256_trs_delta": "0006c8b270f08884c72c5bd21acb118268c13ed6df433f279b7974d7b32bd142",
+      "size_trs_delta": 5530,
+      "sha256_srs": "c2cb94883412c02bbb14472951bb2dde9cc1fd97910bd2946ab6077cdcd0c9dd",
+      "size_srs": 826890
     },
     {
       "id": "phishing_malware_block",
@@ -4803,7 +4803,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/phishing_malware_block.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 125516,
+        "domain_suffix": 126388,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4817,13 +4817,13 @@
         "domains": "release/domains/phishing_malware_block.lst",
         "subnets": null
       },
-      "sha256_trs": "c931b144db1c8ef89840a68ca41c11a0975b63b3a95da1bafe93a6c8a9436769",
-      "size_trs": 923224,
-      "base_sha256_trs_delta": "5ec0fac0bfcb963760e7ebdef39081f65135f18f134cd6fe154c1744c4a43d35",
-      "sha256_trs_delta": "7abedb0c54688eca10089298ee1adc09504db4a742ed0e139a12164989776857",
-      "size_trs_delta": 60092,
-      "sha256_srs": "4ae3f305efe298367109586410350f92b881b08c9fa388799711701c46cc1902",
-      "size_srs": 979033
+      "sha256_trs": "83a51b47abb2e576920d4751eca5404c547dd7093c9ed310f79f62e5d66ee80c",
+      "size_trs": 929688,
+      "base_sha256_trs_delta": "c931b144db1c8ef89840a68ca41c11a0975b63b3a95da1bafe93a6c8a9436769",
+      "sha256_trs_delta": "77cfc23a16c8b23d4f9a2b2b7c7f7639773c367599da5243fced07a1a9f5544b",
+      "size_trs_delta": 34618,
+      "sha256_srs": "8795d7faa09865dd253eee24f1fd35dc4b17c9718fbddf3a33aa500e9c2b5827",
+      "size_srs": 985887
     },
     {
       "id": "telemetry_mobile_block",
@@ -4870,21 +4870,24 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 18256,
+        "ipv4_cidr": 18239,
         "ipv6_cidr": 80
       },
       "files": {
         "trs": "release/tachyon/et_spamhaus_block.trs",
-        "trs_delta": null,
+        "trs_delta": "release/tachyon/et_spamhaus_block.trs.delta",
         "srs": "release/sing-box/et_spamhaus_block.srs",
         "json": "release/json/et_spamhaus_block.json",
         "domains": null,
         "subnets": "release/subnets/et_spamhaus_block.lst"
       },
-      "sha256_trs": "f2fa8f4f17dde8dd4f60aaf329ad5433597b6e3832d1d133411d3e28845b77c3",
-      "size_trs": 145376,
-      "sha256_srs": "6727cdf13fae8806be7ec61a1ea747df79fdefdd2ae5989eeee5798d30464649",
-      "size_srs": 60875
+      "sha256_trs": "c0d47fb396e4e59b3d14125acd92bd6196926d3256cfb183bce1d97c72cb25e5",
+      "size_trs": 145248,
+      "base_sha256_trs_delta": "f2fa8f4f17dde8dd4f60aaf329ad5433597b6e3832d1d133411d3e28845b77c3",
+      "sha256_trs_delta": "f402e612afbb899ee55542de26e54f536f961174d67891fc6fc59c67e2b0e9cc",
+      "size_trs_delta": 465,
+      "sha256_srs": "224b0aee83fe4696ec8678dce6d500449d68ab164f4214c736f9dd8abdc59266",
+      "size_srs": 60827
     },
     {
       "id": "hagezi_tif_ip_block",
@@ -4899,7 +4902,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 30545,
+        "ipv4_cidr": 30563,
         "ipv6_cidr": 0
       },
       "files": {
@@ -4910,13 +4913,13 @@
         "domains": null,
         "subnets": "release/subnets/hagezi_tif_ip_block.lst"
       },
-      "sha256_trs": "38c4b4ec39459f71b34cc3cbf7d1977443be99f38ce3a0765a2807d8e48177c6",
-      "size_trs": 235232,
-      "base_sha256_trs_delta": "494f4eb51c25c3c805a86a0b85ff6cd68840c353be61505d87f4d2b0911e343a",
-      "sha256_trs_delta": "b09f74582589586a40355497103f1335e9837ad8fb497ce939ff98be2cfac6b8",
-      "size_trs_delta": 457,
-      "sha256_srs": "c6adec3d15728d5d33a0ffe7738865b9353fdf10e06653ba0bccff0790075ae5",
-      "size_srs": 82860
+      "sha256_trs": "4166fed9c481816298da27e8e74f99d7821feedeed1f68dc8f0ead654d63401c",
+      "size_trs": 235360,
+      "base_sha256_trs_delta": "38c4b4ec39459f71b34cc3cbf7d1977443be99f38ce3a0765a2807d8e48177c6",
+      "sha256_trs_delta": "9a3b1fc75fe89cd6b6d385e719ec755b7a8274400a57332d82033ef8f13ce508",
+      "size_trs_delta": 434,
+      "sha256_srs": "b8d9551f3afb48824461d9e34696d416cc70999965cfc800787b316919145b72",
+      "size_srs": 82903
     },
     {
       "id": "botnet_attackers_ip_block",
@@ -4931,21 +4934,24 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 26150,
+        "ipv4_cidr": 27105,
         "ipv6_cidr": 0
       },
       "files": {
         "trs": "release/tachyon/botnet_attackers_ip_block.trs",
-        "trs_delta": null,
+        "trs_delta": "release/tachyon/botnet_attackers_ip_block.trs.delta",
         "srs": "release/sing-box/botnet_attackers_ip_block.srs",
         "json": "release/json/botnet_attackers_ip_block.json",
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "0a4a0ab0cbf34afc7a962f2ad9f323b9c85aad9b2607f874b684c000d3039f5a",
-      "size_trs": 194888,
-      "sha256_srs": "f5466c1255a3ebc728cf604750714a402b360a9790a1504fdd83624296246dd8",
-      "size_srs": 71930
+      "sha256_trs": "ef6691ff9f455ce8d438b18f788960f6dd5004900ba5f6e6f5d0e5aecc617267",
+      "size_trs": 202200,
+      "base_sha256_trs_delta": "0a4a0ab0cbf34afc7a962f2ad9f323b9c85aad9b2607f874b684c000d3039f5a",
+      "sha256_trs_delta": "f5b04705ef4f6f246bd2011a522be4b171d4a1e4544dc9a157c62ae355d23532",
+      "size_trs_delta": 92481,
+      "sha256_srs": "f29bab4074b3c869cbb30e0ae07c522ddc04202c1586a01afc2bb5950f817421",
+      "size_srs": 73956
     },
     {
       "id": "ads_hagezi_light",
@@ -4957,7 +4963,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/ads_hagezi_light.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 91498,
+        "domain_suffix": 91484,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4971,13 +4977,13 @@
         "domains": "release/domains/ads_hagezi_light.lst",
         "subnets": null
       },
-      "sha256_trs": "f941352d42147a74d6f4f4904bb995ad42559ea021901f304492905d1020adc8",
-      "size_trs": 783936,
-      "base_sha256_trs_delta": "12cceb7aaf39c21e232959af554de8560eab15ed823b063e4f17f0504fbe27d3",
-      "sha256_trs_delta": "6ec8214252024612a9be5b868a899d32b1d37ea61d3329042ef86697bfde83fc",
-      "size_trs_delta": 16806,
-      "sha256_srs": "ea3340243b0c5bfea9410701fed9abfa7d9bd078733cf93f80316f98c53bb88f",
-      "size_srs": 802172
+      "sha256_trs": "11809f0710ddd73d3127fef447bf3276742a9bb11add7debfe108676d960fcb3",
+      "size_trs": 787960,
+      "base_sha256_trs_delta": "f941352d42147a74d6f4f4904bb995ad42559ea021901f304492905d1020adc8",
+      "sha256_trs_delta": "6c22cded49c340ee37621ead0dac0aa2fad29a4c18fae8bc3b90c822e2995c55",
+      "size_trs_delta": 1254,
+      "sha256_srs": "d4937aa7a7f550363bf9e27893fea75d64cb45d2c564e3f9670660e6fb3963db",
+      "size_srs": 802080
     },
     {
       "id": "oisd_big",
@@ -4989,7 +4995,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/oisd_big.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 217752,
+        "domain_suffix": 218856,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -5003,13 +5009,13 @@
         "domains": "release/domains/oisd_big.lst",
         "subnets": null
       },
-      "sha256_trs": "1e1903723cbc1c500051ff19d700fa45d5ca9ca153f1fee959c8c6b46e2500f7",
-      "size_trs": 1790936,
-      "base_sha256_trs_delta": "542831cb71137bbdd4eb4c9ec99d552b05cbaae8562f03722b0ddbf94f1c0124",
-      "sha256_trs_delta": "d77999b2d2d39af1cbb64b21e6499e5fc8c38e89f6b64f641b9bf0f95fa19e74",
-      "size_trs_delta": 33736,
-      "sha256_srs": "75b126a917f9bc7c7088ecd9e558870f3da38ec6c26bcde9f06ac58dcd3401c0",
-      "size_srs": 1806854
+      "sha256_trs": "d0fc2c6addcbc589cd8f1cdca05a66f1946f03ec8f21eda241499b5d9e9f95d7",
+      "size_trs": 1797424,
+      "base_sha256_trs_delta": "1e1903723cbc1c500051ff19d700fa45d5ca9ca153f1fee959c8c6b46e2500f7",
+      "sha256_trs_delta": "52737dbfc665d1aea767d8f4b205aafd2e92aa669772350e6ac1f69207368d78",
+      "size_trs_delta": 25043,
+      "sha256_srs": "f86747d9dee6d1b1ea31aec353088e17256facb53bd5a03b318c0d99f5f47988",
+      "size_srs": 1816196
     },
     {
       "id": "google_meet",
