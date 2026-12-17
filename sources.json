@@ -3685,6 +3685,21 @@
       ]
     },
     {
+      "id": "ads_hagezi_ultimate",
+      "group": "block",
+      "kind": "domains",
+      "recommended_action": "block",
+      "title": "Реклама и трекеры (Hagezi Multi ULTIMATE) — максимальная блокировка (≥256 МБ RAM)",
+      "description": "[Маршрут: Блокировать (Block)] Максимально строгий список блокировки рекламы, трекеров, телеметрии, фишинга и вредоносных доменов (Hagezi Multi ULTIMATE). Требует больше памяти на роутере (рекомендуется ≥256 МБ RAM).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/ads_hagezi_ultimate.srs",
+      "sources": [
+        {
+          "type": "plain_domains",
+          "url": "{hagezi_wildcard}/ultimate-onlydomains.txt"
+        }
+      ]
+    },
+    {
       "id": "android_ads_block",
       "group": "block",
       "kind": "domains",
