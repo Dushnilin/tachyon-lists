@@ -1281,6 +1281,10 @@
         {
           "type": "plain_subnets",
           "url": "{refilter_raw}/discord_ips.lst"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "https://raw.githubusercontent.com/GhostRooter0953/discord-voice-ips/master/voice_domains/discord-voice-ip-list"
         }
       ],
       "exclude_lists": [
@@ -1527,6 +1531,10 @@
         {
           "type": "plain_subnets",
           "url": "{refilter_raw}/discord_ips.lst"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "https://raw.githubusercontent.com/GhostRooter0953/discord-voice-ips/master/voice_domains/discord-voice-ip-list"
         }
       ],
       "exclude_lists": [
