@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-18T12:37:34Z",
+  "generated_at": "2026-12-21T04:25:24Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 165,
   "lists": [
@@ -46,7 +46,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/legiz-ru/sb-rule-sets/main/no-russia-hosts.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 1254,
+        "domain_suffix": 1268,
         "domain_keyword": 102,
         "domain_regex": 5,
         "ipv4_cidr": 0,
@@ -60,13 +60,13 @@
         "domains": "release/domains/geoblock.lst",
         "subnets": null
       },
-      "sha256_trs": "f28e7097c43028f7ea20d76d6f67235bbf7fbaf77d245468946c3f66cc559567",
-      "size_trs": 11225,
-      "base_sha256_trs_delta": "7d13fb95e2c6c7e7e13320386bae19bb942975cab24887f4b7d5caaddcef1ba5",
-      "sha256_trs_delta": "d0b4c3735ec2ef156ffe9c5acd400439cc2b1a576d5ee6a51fc738b2732bd392",
-      "size_trs_delta": 743,
-      "sha256_srs": "452323be6e6f130e5f7fbba10efc11251f3d03da1ec785c831e4fecb1bdb3de3",
-      "size_srs": 9654
+      "sha256_trs": "92d6360f1a2075bef9aa4dfd4ca7cc3490e6cd0aff28304309b19239402dd56e",
+      "size_trs": 11345,
+      "base_sha256_trs_delta": "f28e7097c43028f7ea20d76d6f67235bbf7fbaf77d245468946c3f66cc559567",
+      "sha256_trs_delta": "c3eba8d27b9cbc95878101dfd53f119b2e307160b008a212505a4ac492f691cd",
+      "size_trs_delta": 408,
+      "sha256_srs": "e263a96a78a3143fe19b5fe33af434cec96f930caf4c331930617e2daf0bdb98",
+      "size_srs": 9768
     },
     {
       "id": "block",
@@ -648,7 +648,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-category-ai-!cn.srs",
       "counts": {
         "domain": 19,
-        "domain_suffix": 453,
+        "domain_suffix": 458,
         "domain_keyword": 0,
         "domain_regex": 1,
         "ipv4_cidr": 0,
@@ -662,13 +662,13 @@
         "domains": "release/domains/ai_all.lst",
         "subnets": null
       },
-      "sha256_trs": "bbee90d99d724d77078d1a4c557ace30119cc037360431de7cf75e0663f87295",
-      "size_trs": 4413,
-      "base_sha256_trs_delta": "ec356b02ce013ab3cef8481bed73886e908f3b9e5f0c41bae6a74a8718655596",
-      "sha256_trs_delta": "d66c6b9b208f203599f7f74f6f4cccead00a2e9a9d3f64925be3dbefade89df2",
-      "size_trs_delta": 107,
-      "sha256_srs": "3d14a74741957b0b80dbad9e3d2ec14d1ba6547786c5f675536b4b7c2d53f397",
-      "size_srs": 3884
+      "sha256_trs": "a82bd7137dbf0ceee0d2cb417e093268d615afbb8470198239b39a7a3950fb7e",
+      "size_trs": 4445,
+      "base_sha256_trs_delta": "bbee90d99d724d77078d1a4c557ace30119cc037360431de7cf75e0663f87295",
+      "sha256_trs_delta": "84f631f7c08b543af9c4f28f1db1cfa48af3f00871e54bb1ad41f859fd1150d5",
+      "size_trs_delta": 156,
+      "sha256_srs": "a5eaf57fc128a2e7f466f8e94f91a68c12e6ab7a62da26245ef96d716471d6ff",
+      "size_srs": 3913
     },
     {
       "id": "openai",

@@ -432,7 +432,9 @@ def check_regression_invariants(
     require_domains("hodca", ("pki.goog",))
     forbid_domains("hodca", ("symcb.com", "atos.net"))
 
-    forbid_domains("geoblock", ("googleapis.com", "play.googleapis.com"))
+    forbid_domains("geoblock", ("googleapis.com", "play.googleapis.com", "google.com"))
+    require_domains("geoblock", ("gemini.google.com",))
+    require_domains("ai_all", ("statsigapi.net", "api.statsigcdn.com", "statsig.com"))
 
     for lid in ("geoblock", "russia_inside"):
         data = get_rule(lid)
