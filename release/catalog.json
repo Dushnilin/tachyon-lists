@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T23:03:51Z",
+  "generated_at": "2026-12-23T05:56:22Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 165,
   "lists": [
@@ -4716,7 +4716,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 250054,
+        "domain_suffix": 250145,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4730,13 +4730,13 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "6c332bdcadecdd6831bade858ca2c3674ac26725fc1288b07ac0129a6f06b6a5",
-      "size_trs": 2266280,
-      "base_sha256_trs_delta": "8c0d8c8027d8779ac36e77fef3902fdcbaafa4839e3bcdd6d038de75f7796b65",
-      "sha256_trs_delta": "13b46e9e6ea688461bf634e6c578900ac3b3940af1b1a38060466113dd3f0ce3",
-      "size_trs_delta": 3656,
-      "sha256_srs": "6bdec79497393daffd4774a03f87d152da3f8d9401363ff1f859e226fc33f168",
-      "size_srs": 2308867
+      "sha256_trs": "c741eda94445d1e52531060ccc09a857fa25c7abd845e92bfbf66b3c06afe3e0",
+      "size_trs": 2268040,
+      "base_sha256_trs_delta": "6c332bdcadecdd6831bade858ca2c3674ac26725fc1288b07ac0129a6f06b6a5",
+      "sha256_trs_delta": "0d409062cc2fe30f9f44e3e7157e36fdfb72885922475ad18c525c4fef503d04",
+      "size_trs_delta": 2072,
+      "sha256_srs": "0dd77f7180aaad24b24eddc47548f7b3fefae934a30f518db348029a0a217113",
+      "size_srs": 2309721
     },
     {
       "id": "win_spy",
@@ -4975,24 +4975,21 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 28864,
+        "ipv4_cidr": 27754,
         "ipv6_cidr": 0
       },
       "files": {
         "trs": "release/tachyon/botnet_attackers_ip_block.trs",
-        "trs_delta": "release/tachyon/botnet_attackers_ip_block.trs.delta",
+        "trs_delta": null,
         "srs": "release/sing-box/botnet_attackers_ip_block.srs",
         "json": "release/json/botnet_attackers_ip_block.json",
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "da9cc26bcc3ee5b7db4fdfba7148b4414efce1055d415671a94c09708a05c7b1",
-      "size_trs": 216480,
-      "base_sha256_trs_delta": "5e6e79c95b4e8fd624d86b62c9089b6b3c9212d0a3416edf98bd12d0ab9f960a",
-      "sha256_trs_delta": "89f2c14682d968b25e8fa9c957a2316a3f1f980b789141772376c45b4b74c2e5",
-      "size_trs_delta": 103848,
-      "sha256_srs": "1ba9abf4c2d7e3d1e78af783d5ee7409c0cb3bfce01c5ea7f2560484ae82400b",
-      "size_srs": 79347
+      "sha256_trs": "ad262845ea3798aef2a6c91a02dea817308c41a4710f0a431c0de9247480ca0f",
+      "size_trs": 208728,
+      "sha256_srs": "01aeb705c97ac3c968588c56e5c4346c39a856e5ea6b23bf890d4a208669c4c3",
+      "size_srs": 76462
     },
     {
       "id": "ads_hagezi_light",
@@ -5036,7 +5033,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/oisd_big.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 217704,
+        "domain_suffix": 217752,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -5050,13 +5047,13 @@
         "domains": "release/domains/oisd_big.lst",
         "subnets": null
       },
-      "sha256_trs": "927683b1147ce3c5889cf73d968b7271b0f2b1f8477a5fe9d9a7919f45b8f521",
-      "size_trs": 1796648,
-      "base_sha256_trs_delta": "8177b570d0fffb67d632e01f9f5570f6c8b6622028a00b46d6c91bc6681f25df",
-      "sha256_trs_delta": "126f81ae3a2f46d365df855220e0d2f17d899f0f82cc609d84db4b31c76b7442",
-      "size_trs_delta": 11311,
-      "sha256_srs": "4d694cae044020d22e689cd2efb9e371a103cd668cde88ec13efbee5b9938cd4",
-      "size_srs": 1808022
+      "sha256_trs": "a43803c61d578838e2d9151117089937f5866ca80bc379805ffb07a825781007",
+      "size_trs": 1794280,
+      "base_sha256_trs_delta": "927683b1147ce3c5889cf73d968b7271b0f2b1f8477a5fe9d9a7919f45b8f521",
+      "sha256_trs_delta": "9efc1602bb0d48be6cdaf533b4ec9f3dff4105ef7d076101b531b1d56e63d027",
+      "size_trs_delta": 24214,
+      "sha256_srs": "23510683addb7334b077ae594ca1ff9426e7fb6e417204221300a907f1da32db",
+      "size_srs": 1808081
     },
     {
       "id": "google_meet",
