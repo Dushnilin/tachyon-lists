@@ -556,7 +556,6 @@
         "sovcloud-usercontent.cn",
         "sovcloud.cn",
         "spo-msedge.net",
-        "spoprod-a.akamaihd.net",
         "sprinklesapp.com",
         "sqlserveronlinux.com",
         "staffhub.ms",
@@ -645,11 +644,6 @@
         "xboxstudios.com",
         "xbx.lv",
         "yammer.com"
-      ],
-      "domain_keyword": [
-        "1drv",
-        "onedrive",
-        "skydrive"
       ]
     }
   ]
