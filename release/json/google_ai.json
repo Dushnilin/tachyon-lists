@@ -6,6 +6,7 @@
         "aicode.clients.google.com",
         "alkalicore-pa.clients.google.com",
         "alkalimakersuite-pa.clients.google.com",
+        "alkalimakersuiteapplets.pa.clients.google.com",
         "antigravity.static.usercontent.goog",
         "appsgenaiserver-pa.clients.google.com",
         "appsgenaiserver-pa.googleapis.com",
@@ -13,6 +14,7 @@
         "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
+        "ai.dev",
         "ai.google.dev",
         "ai.studio",
         "aicode.googleapis.com",

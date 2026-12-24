@@ -10,12 +10,8 @@ accounts.googleapis.com
 actifio.com
 adgoogle.net
 admin.google.com
-aicode.clients.google.com
-aicode.clients6.google.com
 ajax.googleapis.com
 alerts.google.com
-alkalicore-pa.clients.google.com
-alkalimakersuite-pa.clients.google.com
 alt1-mtalk.google.com
 alt2-mtalk.google.com
 alt3-mtalk.google.com
@@ -29,7 +25,6 @@ android.com
 android.googleapis.com
 androidify.com
 angulardart.org
-antigravity.static.usercontent.goog
 api.ai
 apigee.com
 appbridge.ca
@@ -243,17 +238,12 @@ firebase.googleapis.com
 firebase.io
 firebaseapp.com
 firebaseappcheck.googleapis.com
-firebaseappdistribution.googleapis.com
-firebaseapptesters.googleapis.com
-firebasedynamiclinks-ipv4.googleapis.com
-firebasedynamiclinks-ipv6.googleapis.com
 firebasedynamiclinks.googleapis.com
 firebaseinappmessaging.googleapis.com
 firebaseinstallations.googleapis.com
 firebaseio.com
 firebaselogging-pa.googleapis.com
 firebaselogging.googleapis.com
-firebaseperusertopics-pa.googleapis.com
 firebaseremoteconfig.googleapis.com
 fit.google.com
 fitbit.com
@@ -614,9 +604,6 @@ mfg-inspector.com
 mobileview.page
 monitoring.googleapis.com
 moodstocks.com
-mtalk-dev.google.com
-mtalk-staging.google.com
-mtalk4.google.com
 myaccount.google.com
 myactivity.google.com
 near.by
@@ -709,7 +696,6 @@ savethedate.foo
 saynow.com
 schemer.com
 scholar.google.com
-scholar.l.google.com
 screenwisetrends.com
 screenwisetrendspanel.com
 script.google.com
@@ -786,7 +772,6 @@ wear.googleapis.com
 web.app
 web.dev
 webappfieldguide.com
-webchannel-alkalimakersuite-pa.clients.google.com
 webmproject.org
 webpkgcache.com
 webrtc.org

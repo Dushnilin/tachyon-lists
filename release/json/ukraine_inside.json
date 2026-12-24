@@ -3,11 +3,8 @@
   "rules": [
     {
       "domain": [
-        "edu.tinkoff.ru",
         "kp-config-smart-tv.akamaized.net",
-        "kp-configs-smart-tv.s3.eu-central-1.amazonaws.com",
-        "st-ok-pts.cdn-vk.ru",
-        "st-ok.cdn-vk.ru"
+        "kp-configs-smart-tv.s3.eu-central-1.amazonaws.com"
       ],
       "domain_suffix": [
         "1440.space",
