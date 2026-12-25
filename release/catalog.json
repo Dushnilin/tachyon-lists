@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T22:52:44Z",
+  "generated_at": "2026-12-25T05:55:29Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 165,
   "lists": [
@@ -142,7 +142,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ru-blocked-all.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 1753439,
+        "domain_suffix": 1763085,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 816,
@@ -156,13 +156,13 @@
         "domains": "release/domains/ru_blocked_all.lst",
         "subnets": "release/subnets/ru_blocked_all.lst"
       },
-      "sha256_trs": "79937adfcb0fd729a7fde8ca27c5e9288fa6404fe6db6afef55d9c9d2e74b241",
-      "size_trs": 11827632,
-      "base_sha256_trs_delta": "1f3d412fcaaf8e9e583023f01ea8dab7c03bf0c0d4020398583a1a8cd0915370",
-      "sha256_trs_delta": "5abb8fe2225ca96bf44d47e5d1c6f827377e8f353041fb08f05f9b5c51a51162",
-      "size_trs_delta": 376615,
-      "sha256_srs": "e140861ebf450af4cb03888755829395b49b1554c7b8925f39055f6e18ef62fb",
-      "size_srs": 12060025
+      "sha256_trs": "a741b6bc05001f3e95802dbc6dae983768a68b67d76912eb3a1529b43936663b",
+      "size_trs": 11849960,
+      "base_sha256_trs_delta": "79937adfcb0fd729a7fde8ca27c5e9288fa6404fe6db6afef55d9c9d2e74b241",
+      "sha256_trs_delta": "e21418b12d1e8a48f266b7bea7d824371f7dbdcaeb87391154142477b9fa0f6e",
+      "size_trs_delta": 250194,
+      "sha256_srs": "a5f75d8962dc1933954fd71f326260ee02649159bc01f1c28453817586fc3f63",
+      "size_srs": 12130114
     },
     {
       "id": "antifilter",
@@ -270,7 +270,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ru.srs",
       "counts": {
         "domain": 2,
-        "domain_suffix": 1440,
+        "domain_suffix": 1441,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -284,13 +284,13 @@
         "domains": "release/domains/ukraine_inside.lst",
         "subnets": null
       },
-      "sha256_trs": "e6413d48a8471e92ccbd059d52f2596399d5d8cc14242bf46c87041b0fa2ea06",
+      "sha256_trs": "207ebcfe2661d6ccaaec2062f9a252e4010ab818cfeb0ca160559d1a7f7e007e",
       "size_trs": 9864,
-      "base_sha256_trs_delta": "f43a93602903b4fc7c9dc5c073b40b44754eade261bbe6107b4809dfdb341fce",
-      "sha256_trs_delta": "3c9a48236cc0ccc61f9a8896b851ca09c2737468ca38eb0db02245d89a17bca3",
-      "size_trs_delta": 129,
-      "sha256_srs": "3a39cd2a31cb2b40424d88f3eb8760751073be359350e63e93aec48a92010d4d",
-      "size_srs": 9933
+      "base_sha256_trs_delta": "e6413d48a8471e92ccbd059d52f2596399d5d8cc14242bf46c87041b0fa2ea06",
+      "sha256_trs_delta": "2653033c7c7004a3a93a556cb60603cbb54cf28a74008998580e8fca4e8df400",
+      "size_trs_delta": 95,
+      "sha256_srs": "e64dfd60d05b9d5f4f7281b6b10b0f4025c8c2a867f4af3cde2bdb4dca8d5c23",
+      "size_srs": 9951
     },
     {
       "id": "belarus_inside",
@@ -395,7 +395,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ru.srs",
       "counts": {
         "domain": 2,
-        "domain_suffix": 870,
+        "domain_suffix": 871,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 36676,
@@ -403,16 +403,19 @@
       },
       "files": {
         "trs": "release/tachyon/ru_domains.trs",
-        "trs_delta": null,
+        "trs_delta": "release/tachyon/ru_domains.trs.delta",
         "srs": "release/sing-box/ru_domains.srs",
         "json": "release/json/ru_domains.json",
         "domains": "release/domains/ru_domains.lst",
         "subnets": "release/subnets/ru_domains.lst"
       },
-      "sha256_trs": "be0a5e6c7484557fd9795846f4b68af326643f8cf0633517d24d8b31797809ba",
-      "size_trs": 6624,
-      "sha256_srs": "e4b7b2d8042ab816646e71aac768e027582854628c2d857eaa6bae1b3c6aae55",
-      "size_srs": 6571
+      "sha256_trs": "77d7447e7b01e9c28da92b0f135fba089dc7f38ae9f9a5fb58c445ae72763af7",
+      "size_trs": 6640,
+      "base_sha256_trs_delta": "be0a5e6c7484557fd9795846f4b68af326643f8cf0633517d24d8b31797809ba",
+      "sha256_trs_delta": "a3178ba69dc17a7f4d29893e722fd704b32d5f5da50800d6ae9f3618f687bcb4",
+      "size_trs_delta": 95,
+      "sha256_srs": "fcebe5823c346dbae4ea717e17390503fd598f2a8c539d98a8996121df2d34db",
+      "size_srs": 6598
     },
     {
       "id": "ru_only_inside",
@@ -647,8 +650,8 @@
       "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Единый полный список всех зарубежных ИИ-сервисов и инструментов разработки: OpenAI (ChatGPT, Sora), Anthropic (Claude, Claude Code), Google (Gemini, AI Studio, NotebookLM, Antigravity), xAI (Grok), OpenRouter, OpenCode, Cursor, Windsurf, Codeium, Perplexity, GitHub/MS Copilot, JetBrains AI, DeepSeek, Qwen, Kimi, Midjourney, Civitai, ElevenLabs, Suno, Udio, Runway, Kling, Hugging Face, Poe, Groq и Mistral.",
       "fallback_srs": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-category-ai-!cn.srs",
       "counts": {
-        "domain": 20,
-        "domain_suffix": 456,
+        "domain": 22,
+        "domain_suffix": 454,
         "domain_keyword": 0,
         "domain_regex": 1,
         "ipv4_cidr": 0,
@@ -662,13 +665,13 @@
         "domains": "release/domains/ai_all.lst",
         "subnets": null
       },
-      "sha256_trs": "03ec9fd10e2f5e36f7232a41efe761d6553d5ad08a5707a0c2a86a814e528868",
+      "sha256_trs": "882a6cd8bfaede70dc84d0dfa06633704b6e486e08212fd534fac20147e7504d",
       "size_trs": 4453,
-      "base_sha256_trs_delta": "c3a244ce3ee75963b03afb912fbcf942ffa9d681e29fd278b730c40761574413",
-      "sha256_trs_delta": "2590beef0a45a586e4e6c5bde8c42c86e546c8af8afa983f4830480c00a8629f",
-      "size_trs_delta": 129,
-      "sha256_srs": "7c2ec6bd2d006d40594348f3db8275517ca3258350487b9b1fad8ff0841ea318",
-      "size_srs": 3885
+      "base_sha256_trs_delta": "03ec9fd10e2f5e36f7232a41efe761d6553d5ad08a5707a0c2a86a814e528868",
+      "sha256_trs_delta": "fbe440506973d3be433b07de4c472b4eb5bf7109dbd52be49dd9bad328ebea92",
+      "size_trs_delta": 186,
+      "sha256_srs": "9700c30516c4beec7e9ba6231e2cde60e62d91391cbedd4cd40fe7761455b77a",
+      "size_srs": 3882
     },
     {
       "id": "openai",
@@ -743,8 +746,8 @@
       "description": "[Маршрут: Только в Прокси / VPN — геоблок по IP] Все домены ИИ-экосистемы Google: gemini.google.com, aistudio.google.com, notebooklm.google.com, antigravity.google, jules.google, stitch.withgoogle.com, labs.google, deepmind.google и generativelanguage.googleapis.com.",
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-gemini.srs",
       "counts": {
-        "domain": 9,
-        "domain_suffix": 58,
+        "domain": 11,
+        "domain_suffix": 56,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -758,13 +761,13 @@
         "domains": "release/domains/google_ai.lst",
         "subnets": null
       },
-      "sha256_trs": "9e5c377688be7b805e3f229987c58ceb146c53f04f598d9e170304fc798b94b7",
+      "sha256_trs": "a467ff0d7c6be80c381a006136be53085a0264b2ef9f52249850a8313efb7388",
       "size_trs": 888,
-      "base_sha256_trs_delta": "0d517ebfb67827a4c68a3d47d731d3ad92a2f9f8fc40ae77bdc75a8009c92576",
-      "sha256_trs_delta": "602af3dc227e3542e68f5a1f0ea23cd0f89c03ef557997b7c99bed978c2b5b4e",
-      "size_trs_delta": 129,
-      "sha256_srs": "916d759147786518a7f0283727b63daca3677a6d7b296667cd9ce3a9fa6be17c",
-      "size_srs": 755
+      "base_sha256_trs_delta": "9e5c377688be7b805e3f229987c58ceb146c53f04f598d9e170304fc798b94b7",
+      "sha256_trs_delta": "da5b1a38f843591f77f66cf7166ba698efc1c5de382ea612da5c47819334a91b",
+      "size_trs_delta": 186,
+      "sha256_srs": "edbd52780e14d802e1eb9c80774e933ac0f13f843c2135de2ca6038ae3741e8e",
+      "size_srs": 750
     },
     {
       "id": "xai",
@@ -3559,7 +3562,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs",
       "counts": {
         "domain": 44,
-        "domain_suffix": 767,
+        "domain_suffix": 768,
         "domain_keyword": 0,
         "domain_regex": 2,
         "ipv4_cidr": 0,
@@ -3573,13 +3576,13 @@
         "domains": "release/domains/google_services.lst",
         "subnets": null
       },
-      "sha256_trs": "4f1c6ec9485d522d742462fe84bc6f49c1a29183e8bf745ddd7d38c58470c57d",
-      "size_trs": 6088,
-      "base_sha256_trs_delta": "aa940a2c7419657e244c2159b215d6b5749bbf5299ba5bbfd0353b572b419c1e",
-      "sha256_trs_delta": "54f21fb0f86fc2e82d20031737c58df63d6bca39fd4c17c546a00539dba5eba1",
-      "size_trs_delta": 593,
-      "sha256_srs": "b55bca67ec36e416de57448034fce225da4f5fa9e4d1da625b8527526e336916",
-      "size_srs": 6145
+      "sha256_trs": "b5813c0a3e3188162ef59dcda3b0a948b07e34e956cbbff9fb84e408d3a6a66d",
+      "size_trs": 6096,
+      "base_sha256_trs_delta": "4f1c6ec9485d522d742462fe84bc6f49c1a29183e8bf745ddd7d38c58470c57d",
+      "sha256_trs_delta": "b44910874faa1ecf816d76a640ecc54f0aca1e306999efbb2f708d1f23ef6f90",
+      "size_trs_delta": 81,
+      "sha256_srs": "c4ec5990fab41593f2f66177836751501b42a4704aebeb284793a1ec9d931842",
+      "size_srs": 6168
     },
     {
       "id": "captcha_auth",
@@ -4204,13 +4207,13 @@
         "domains": null,
         "subnets": "release/subnets/vps_clouds.lst"
       },
-      "sha256_trs": "64526f4fe9e84f4e0109968c29c82dfe172e443b1b7277be04814736838574f1",
+      "sha256_trs": "c913991dac14820935074ee478ec17994869ac898bf5b22e995b9d83ff52cd37",
       "size_trs": 23896,
-      "base_sha256_trs_delta": "618cf1576cc7aa73c2e3b793d8d2253749da564e6f9157a7df969790fecb168d",
-      "sha256_trs_delta": "029d1293060cc3daca47df2e64c831e5ecb3e1d5d5bf30a460d6a83e31cc2dd1",
-      "size_trs_delta": 1007,
-      "sha256_srs": "5030fe016d720abb77005b79ea180e265895bf2489d1af64a96d0e6e612835a2",
-      "size_srs": 12661
+      "base_sha256_trs_delta": "64526f4fe9e84f4e0109968c29c82dfe172e443b1b7277be04814736838574f1",
+      "sha256_trs_delta": "aecf10911fee1d2a08950d926f24b0404f07bd1011771c5011129d1d46f2e25d",
+      "size_trs_delta": 324,
+      "sha256_srs": "aa4b74b5e9801c3f550eac75f116510f6c4f9dfcde547ce32a75c7a062358fb5",
+      "size_srs": 12662
     },
     {
       "id": "aws",
@@ -4225,7 +4228,7 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 2410,
+        "ipv4_cidr": 2409,
         "ipv6_cidr": 2354
       },
       "files": {
@@ -4236,13 +4239,13 @@
         "domains": null,
         "subnets": "release/subnets/aws.lst"
       },
-      "sha256_trs": "97dc03d49c318791f3ec682b2c815caab7b6ed1fa0d8ff372870b1977b228a38",
-      "size_trs": 79448,
-      "base_sha256_trs_delta": "d99ba654bf345bb2e5f7da89c9a3c44459b1d17eaf7b6d91a2a01e6dd1988ac8",
-      "sha256_trs_delta": "e33b6ec945d304a91f2a0c8d895f1816ca1d2a6ab65b1a1a0b25606ad5b2a3c2",
+      "sha256_trs": "d99ba654bf345bb2e5f7da89c9a3c44459b1d17eaf7b6d91a2a01e6dd1988ac8",
+      "size_trs": 79440,
+      "base_sha256_trs_delta": "97dc03d49c318791f3ec682b2c815caab7b6ed1fa0d8ff372870b1977b228a38",
+      "sha256_trs_delta": "77f5f0930b513de222a4243ba56b912f55db1de39e6aaaba8e2fb8e170d7b573",
       "size_trs_delta": 88,
-      "sha256_srs": "ea4ca15887e61fc8b0f98cc1cc30f2393a45709f63df11fbf4fb1feeb99e4f1f",
-      "size_srs": 17388
+      "sha256_srs": "13ac1882f88594b9bd3c3ecd520f531b415fb1e33a8e3eb715eb1a474009076b",
+      "size_srs": 17383
     },
     {
       "id": "gcp",
@@ -4722,7 +4725,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 250427,
+        "domain_suffix": 250521,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4736,13 +4739,13 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "2f60ce41cf11f33b1c4d3d4cb8eecb6d9b74383f13cd2f080cd8e1dd4ceb493b",
-      "size_trs": 2276224,
-      "base_sha256_trs_delta": "8086cc9582091a10dca6cff23bf71c360247fb906ee080cab66a23f94a2d0df7",
-      "sha256_trs_delta": "40dc08882c8b22e1bf17772e7b7805c1e272e141dd2f146c5ddbf8977e61b1bd",
-      "size_trs_delta": 4098,
-      "sha256_srs": "5b5b57aa760400b65832299e52d0186ec9de6c96284aff91b910e06ac0c1e567",
-      "size_srs": 2312913
+      "sha256_trs": "36c7f7bd90d3bcf75abb78697dd939ef7b3d9b55c3e55bfd4a75a736e9cbba11",
+      "size_trs": 2270072,
+      "base_sha256_trs_delta": "2f60ce41cf11f33b1c4d3d4cb8eecb6d9b74383f13cd2f080cd8e1dd4ceb493b",
+      "sha256_trs_delta": "14b387bc98e97bbafc2ba85635031a79299da3e131ac020bdc0d61c6633ce7c8",
+      "size_trs_delta": 2038,
+      "sha256_srs": "e46aff53a348775ccb70e763145e55b654fc5bd9c0b3f194f3d454433cd64e01",
+      "size_srs": 2313421
     },
     {
       "id": "win_spy",
@@ -4978,24 +4981,21 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 29926,
+        "ipv4_cidr": 28057,
         "ipv6_cidr": 0
       },
       "files": {
         "trs": "release/tachyon/botnet_attackers_ip_block.trs",
-        "trs_delta": "release/tachyon/botnet_attackers_ip_block.trs.delta",
+        "trs_delta": null,
         "srs": "release/sing-box/botnet_attackers_ip_block.srs",
         "json": "release/json/botnet_attackers_ip_block.json",
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "ac782a4b9f92d000ba5dd8d975646f7b501c9d1d5b58e643d8c09f2106ef0869",
-      "size_trs": 224160,
-      "base_sha256_trs_delta": "b92cb8ad70604cb0545adf1d250782fc6ce1836bda7d59301adf24fcf501e03a",
-      "sha256_trs_delta": "12f0bb6c372389f2dad3caac45e340dca3cf7b90785d759a713d4f40328ad716",
-      "size_trs_delta": 116202,
-      "sha256_srs": "b70098f5a69a446fb763cd678874f1e871190ad69aa3d74d008c15816ed34a7a",
-      "size_srs": 81874
+      "sha256_trs": "4c90d196407669fed5e2c976ad1147095060f0cf96e9f850a0d27e7ea1618db9",
+      "size_trs": 210008,
+      "sha256_srs": "47639f398ea6e654554f30a89237aba6988560dae07b3d617aca00dd4407c973",
+      "size_srs": 77157
     },
     {
       "id": "ads_hagezi_light",
@@ -5039,7 +5039,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/oisd_big.srs",
       "counts": {
         "domain": 0,
-        "domain_suffix": 217983,
+        "domain_suffix": 218001,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -5053,13 +5053,13 @@
         "domains": "release/domains/oisd_big.lst",
         "subnets": null
       },
-      "sha256_trs": "afa92145285add524d32a0cabd89e17878a26e7c84871f8e42e50b2cbfbd88cd",
-      "size_trs": 1794320,
-      "base_sha256_trs_delta": "0df2355a40dd573b4eb5b270dfef1edadb80fcc21ce8a37f2af7d69da69cbd37",
-      "sha256_trs_delta": "bc2d859c52bab6cd8ec56bf151c18cbbf1e4d2ef5aab321b0779e02821f3f5e1",
-      "size_trs_delta": 11796,
-      "sha256_srs": "0fb5edda72d2dc1df158ec475d65471fb2f9087a6992ee677588ddbf741c4076",
-      "size_srs": 1808640
+      "sha256_trs": "32916a896f1be928ed244e2d2492816514bc41b48e25fa949c2e4b79da80a0e8",
+      "size_trs": 1794504,
+      "base_sha256_trs_delta": "afa92145285add524d32a0cabd89e17878a26e7c84871f8e42e50b2cbfbd88cd",
+      "sha256_trs_delta": "072eec27e3abe694e25e16915051faf7992ed3925c5578c901e62d9df5f6a56a",
+      "size_trs_delta": 22171,
+      "sha256_srs": "08bd47a6769f0657d9cbb7bb06d6231cc1d80489c2c864df980e3a86aeb5e92e",
+      "size_srs": 1807929
     },
     {
       "id": "google_meet",
@@ -5103,7 +5103,7 @@
       "fallback_srs": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ru.srs",
       "counts": {
         "domain": 2,
-        "domain_suffix": 870,
+        "domain_suffix": 871,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -5117,13 +5117,13 @@
         "domains": "release/domains/geosite_ru.lst",
         "subnets": null
       },
-      "sha256_trs": "be0a5e6c7484557fd9795846f4b68af326643f8cf0633517d24d8b31797809ba",
-      "size_trs": 6624,
-      "base_sha256_trs_delta": "3e58ff5548c31d70549958792e061e36beadef6a9df18bea0a4d6e51602a5922",
-      "sha256_trs_delta": "a5479b6ade6eeb8e92e3d9134a63f1f0a1cdad3cde1f492e64886e9464c6b9ad",
-      "size_trs_delta": 84,
-      "sha256_srs": "e4b7b2d8042ab816646e71aac768e027582854628c2d857eaa6bae1b3c6aae55",
-      "size_srs": 6571
+      "sha256_trs": "77d7447e7b01e9c28da92b0f135fba089dc7f38ae9f9a5fb58c445ae72763af7",
+      "size_trs": 6640,
+      "base_sha256_trs_delta": "be0a5e6c7484557fd9795846f4b68af326643f8cf0633517d24d8b31797809ba",
+      "sha256_trs_delta": "a3178ba69dc17a7f4d29893e722fd704b32d5f5da50800d6ae9f3618f687bcb4",
+      "size_trs_delta": 95,
+      "sha256_srs": "fcebe5823c346dbae4ea717e17390503fd598f2a8c539d98a8996121df2d34db",
+      "size_srs": 6598
     },
     {
       "id": "geoip_ru",

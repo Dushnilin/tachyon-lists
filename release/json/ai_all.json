@@ -4,6 +4,7 @@
     {
       "domain": [
         "aicode.clients.google.com",
+        "aicode.googleapis.com",
         "alkalicore-pa.clients.google.com",
         "alkalimakersuite-pa.clients.google.com",
         "alkalimakersuiteapplets.pa.clients.google.com",
@@ -14,6 +15,7 @@
         "copilot-telemetry.githubusercontent.com",
         "geminiweb-pa.clients.google.com",
         "http-intake.logs.us5.datadoghq.com",
+        "labstailwind.pa.googleapis.com",
         "openaiapi-site.azureedge.net",
         "openaiassets.blob.core.windows.net",
         "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
@@ -31,7 +33,6 @@
         "ai.google.dev",
         "ai.meta.com",
         "ai.studio",
-        "aicode.googleapis.com",
         "aida.googleapis.com",
         "aidemos.meta.com",
         "aider.chat",
@@ -263,7 +264,6 @@
         "labelstudio.io",
         "labs.google",
         "labs.google.com",
-        "labstailwind.pa.googleapis.com",
         "laion.ai",
         "lalal.ai",
         "lambda.ai",

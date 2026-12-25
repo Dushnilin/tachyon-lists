@@ -4,6 +4,7 @@
     {
       "domain": [
         "aicode.clients.google.com",
+        "aicode.googleapis.com",
         "alkalicore-pa.clients.google.com",
         "alkalimakersuite-pa.clients.google.com",
         "alkalimakersuiteapplets.pa.clients.google.com",
@@ -11,13 +12,13 @@
         "appsgenaiserver-pa.clients.google.com",
         "appsgenaiserver-pa.googleapis.com",
         "geminiweb-pa.clients.google.com",
+        "labstailwind.pa.googleapis.com",
         "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
         "ai.dev",
         "ai.google.dev",
         "ai.studio",
-        "aicode.googleapis.com",
         "aida.googleapis.com",
         "aisandbox-pa.googleapis.com",
         "aistudio.google.com",
@@ -56,7 +57,6 @@
         "jules.google.com",
         "labs.google",
         "labs.google.com",
-        "labstailwind.pa.googleapis.com",
         "makersuite.google.com",
         "notebook.google",
         "notebook.google.com",
