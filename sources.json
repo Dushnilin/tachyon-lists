@@ -1285,6 +1285,10 @@
         {
           "type": "plain_subnets",
           "url": "https://raw.githubusercontent.com/GhostRooter0953/discord-voice-ips/master/voice_domains/discord-voice-ip-list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "https://raw.githubusercontent.com/123jjck/cdn-ip-ranges/main/discord-voice/discord-voice_plain.txt"
         }
       ],
       "exclude_lists": [
@@ -1303,6 +1307,16 @@
         {
           "type": "plain_subnets",
           "url": "https://core.telegram.org/resources/cidr.txt"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asns": [
+            "AS62041",
+            "AS62014",
+            "AS211157",
+            "AS44907",
+            "AS59930"
+          ]
         },
         {
           "type": "singbox_json",
@@ -1535,6 +1549,10 @@
         {
           "type": "plain_subnets",
           "url": "https://raw.githubusercontent.com/GhostRooter0953/discord-voice-ips/master/voice_domains/discord-voice-ip-list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "https://raw.githubusercontent.com/123jjck/cdn-ip-ranges/main/discord-voice/discord-voice_plain.txt"
         }
       ],
       "exclude_lists": [
@@ -3287,13 +3305,25 @@
       "group": "infra",
       "kind": "subnets",
       "recommended_action": "proxy",
-      "title": "Облачные хостинги (VPS) — IP-подсети Oracle Cloud, Vultr, Linode (Akamai), Scaleway и GCore",
-      "description": "[Маршрут: В Прокси / VPN] Сводные IPv4/IPv6-подсети популярных зарубежных облачных провайдеров и VPS-хостингов: Oracle Cloud (AS31898), Vultr / Constant (AS20473), Linode / Akamai Connected Cloud (AS63949), Scaleway / Online.net (AS12876) и GCore Labs (AS199524) в дополнение к спискам Hetzner, OVH и DigitalOcean.",
+      "title": "Облачные хостинги (VPS) — IP-подсети Oracle Cloud, Vultr, Linode, Scaleway, GCore, Contabo, Vercel и Railway",
+      "description": "[Маршрут: В Прокси / VPN] Сводные IPv4/IPv6-подсети зарубежных облачных и VPS-хостингов: Oracle Cloud (AS31898, AS6142, AS20054, AS54253), Vultr / Constant (AS20473), Linode / Akamai Connected Cloud (AS63949), Scaleway (AS12876), GCore (AS199524, AS202422), Contabo (AS51167, AS141995), Vercel, Railway (AS400940), BuyVM (AS53667), GleSYS (AS42708), GTHost (AS63023), MelBiCom (AS8849, AS56630) и Scalaxy (AS58061) в дополнение к Hetzner, OVH и DigitalOcean.",
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/vps_clouds.srs",
       "sources": [
         {
           "type": "plain_subnets",
           "url": "{metacubex_asn}/AS31898.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS6142.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS20054.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS54253.list"
         },
         {
           "type": "plain_subnets",
@@ -3316,19 +3346,71 @@
           "url": "{metacubex_asn}/AS202422.list"
         },
         {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS51167.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS141995.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS400940.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS53667.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS42708.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS63023.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS8849.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS56630.list"
+        },
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS58061.list"
+        },
+        {
           "type": "ripe_stat_asn",
           "asns": [
             "AS31898",
+            "AS6142",
+            "AS20054",
+            "AS54253",
             "AS20473",
             "AS63949",
             "AS12876",
             "AS199524",
-            "AS202422"
+            "AS202422",
+            "AS51167",
+            "AS141995",
+            "AS400940",
+            "AS53667",
+            "AS42708",
+            "AS63023",
+            "AS8849",
+            "AS56630",
+            "AS58061"
           ]
         },
         {
           "type": "oracle_ip_ranges",
           "url": "https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json"
+        },
+        {
+          "type": "geofeed_csv",
+          "url": "https://ip-ranges.vercel-infra.com/geofeed.csv"
         }
       ],
       "exclude_lists": [
@@ -3400,6 +3482,65 @@
             "AS16625"
           ]
         }
+      ]
+    },
+    {
+      "id": "bunny",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "BunnyCDN — официальные BGP-подсети сети доставки контента Bunny (AS200325)",
+      "description": "[Маршрут: В Прокси / VPN] Публичные IPv4/IPv6-подсети CDN-провайдера BunnyWay / BunnyCDN по данным BGP (AS200325).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/bunny.srs",
+      "sources": [
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS200325.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asn": "AS200325"
+        }
+      ]
+    },
+    {
+      "id": "cdn77",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "CDN77 — официальные BGP-подсети сети доставки контента CDN77 (AS60068)",
+      "description": "[Маршрут: В Прокси / VPN] Публичные IPv4/IPv6-подсети CDN-провайдера CDN77 по данным BGP (AS60068) за вычетом российских диапазонов.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cdn77.srs",
+      "sources": [
+        {
+          "type": "plain_subnets",
+          "url": "{metacubex_asn}/AS60068.list"
+        },
+        {
+          "type": "ripe_stat_asn",
+          "asn": "AS60068"
+        }
+      ],
+      "exclude_lists": [
+        "geoip_ru"
+      ]
+    },
+    {
+      "id": "cdn_all",
+      "group": "infra",
+      "kind": "mixed",
+      "recommended_action": "proxy",
+      "title": "Глобальные CDN (все) — Cloudflare, CloudFront, Fastly, Akamai, BunnyCDN и CDN77",
+      "description": "[Маршрут: В Прокси / VPN] Сводный список подсетей и CDN-доменов шести основных зарубежных сетей доставки контента: Cloudflare, Amazon CloudFront, Fastly, Akamai, BunnyCDN и CDN77.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cdn_all.srs",
+      "sources": [],
+      "include_lists": [
+        "cloudflare",
+        "cloudfront",
+        "fastly",
+        "akamai",
+        "bunny",
+        "cdn77"
       ]
     },
     {

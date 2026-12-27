@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T04:25:24Z",
+  "generated_at": "2026-12-27T18:43:44Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
-  "total_lists": 165,
+  "total_lists": 168,
   "lists": [
     {
       "id": "russia_inside",
@@ -1750,7 +1750,7 @@
         "domain_suffix": 26,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 432,
+        "ipv4_cidr": 865,
         "ipv6_cidr": 25
       },
       "files": {
@@ -1761,13 +1761,13 @@
         "domains": "release/domains/discord.lst",
         "subnets": "release/subnets/discord.lst"
       },
-      "sha256_trs": "bde76561dfdd359f3346aab7e08d530875f9708b7cfd0dd01435ba232f70e418",
-      "size_trs": 6368,
-      "base_sha256_trs_delta": "89f109af0976fe8f132fb51392e01032cb70b9370508d3f312caa959d4d47160",
-      "sha256_trs_delta": "2b774a0fc4c9cc3d2f7962bcca3611b0fc9f86ec75c7ca9be8615430e8c2d124",
-      "size_trs_delta": 89,
-      "sha256_srs": "57ff1495a08e2f72f2a6fd22a4392eb00e8d4bdea7cf042c2291a1084be83510",
-      "size_srs": 2057
+      "sha256_trs": "3b1011599b589998fc1a1146f124a51bc4077932c09b4e3b4b41c46dcad229d4",
+      "size_trs": 9824,
+      "base_sha256_trs_delta": "bde76561dfdd359f3346aab7e08d530875f9708b7cfd0dd01435ba232f70e418",
+      "sha256_trs_delta": "9c577b270db744ff030e6aa4f01051946bb855fc6978323ead5a04ed62437619",
+      "size_trs_delta": 8015,
+      "sha256_srs": "8d273b3589d30b9029d73d96f8c29afb58b921443c9b0ea569c9e9098e77f646",
+      "size_srs": 3030
     },
     {
       "id": "telegram",
@@ -1782,7 +1782,7 @@
         "domain_suffix": 27,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 8,
+        "ipv4_cidr": 9,
         "ipv6_cidr": 4
       },
       "files": {
@@ -1793,13 +1793,13 @@
         "domains": "release/domains/telegram.lst",
         "subnets": "release/subnets/telegram.lst"
       },
-      "sha256_trs": "8e345801c0fbbd5c326cd65d4944702cf7c10d843c2edc29fc504739f0f8a2fe",
-      "size_trs": 2536,
-      "base_sha256_trs_delta": "edd1b13d08c8dff57cbd4322a92ea8655e8e2ee2c03413bdfb56cbf238bf5f9c",
-      "sha256_trs_delta": "32cf951a5d62d098cc56690c6aeabb8e71e21a8cbb8b8a6b1aca123cfbaa3f5b",
-      "size_trs_delta": 105,
-      "sha256_srs": "a8462f5295cc8f77ca8801feee99019f9a87471ae1be9285e2d3bf230aba0cf1",
-      "size_srs": 397
+      "sha256_trs": "2aeafef3035d180456a2c18ef40611a85178e260150802d97ecf22ba1fbdb73d",
+      "size_trs": 2544,
+      "base_sha256_trs_delta": "8e345801c0fbbd5c326cd65d4944702cf7c10d843c2edc29fc504739f0f8a2fe",
+      "sha256_trs_delta": "9050d414012bd6dde30cead74be5b070a53a12fd5f5177e15ed378011b01e974",
+      "size_trs_delta": 91,
+      "sha256_srs": "9867cf89ff322cff483edfaeb56ab77217c2ff5443ef97df1f4d57aeed2c2955",
+      "size_srs": 406
     },
     {
       "id": "meta",
@@ -2035,7 +2035,7 @@
         "domain_suffix": 1,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 432,
+        "ipv4_cidr": 865,
         "ipv6_cidr": 25
       },
       "files": {
@@ -2046,13 +2046,13 @@
         "domains": "release/domains/discord_voice.lst",
         "subnets": "release/subnets/discord_voice.lst"
       },
-      "sha256_trs": "0b8ce982877bd8d80d82953f36191362136d9273f9da81171dde251445dba2d1",
-      "size_trs": 5968,
-      "base_sha256_trs_delta": "01da188162e04117ca8f31fa3e93799f0c016c61b3dea9ba70659258992f0a52",
-      "sha256_trs_delta": "248d4df4fd42cda58f4a55bcd0e29dba41db75e65cc5bd32b8369f23225a8b13",
-      "size_trs_delta": 1155,
-      "sha256_srs": "2b02695f9df0aeb296831da49b0ecff0738f60109e7fc03e14c59dcbc6e0d900",
-      "size_srs": 1613
+      "sha256_trs": "f7966776ba8531d78cfa6f0c43123788591ae6863a90d4a1b573e8b9f42f9f41",
+      "size_trs": 9424,
+      "base_sha256_trs_delta": "0b8ce982877bd8d80d82953f36191362136d9273f9da81171dde251445dba2d1",
+      "sha256_trs_delta": "e5f497bcfd13770da7bbaff835fcd5af90ea64a4d5c89f029fb9a2f56cc8b91b",
+      "size_trs_delta": 8015,
+      "sha256_srs": "b2dc43dde7994f686a32e423c2a4a4fb6b749e01e91611fc587ef1f83d712f32",
+      "size_srs": 2584
     },
     {
       "id": "games_all",
@@ -4176,32 +4176,29 @@
       "group": "infra",
       "kind": "subnets",
       "recommended_action": "proxy",
-      "title": "Облачные хостинги (VPS) — IP-подсети Oracle Cloud, Vultr, Linode (Akamai), Scaleway и GCore",
-      "description": "[Маршрут: В Прокси / VPN] Сводные IPv4/IPv6-подсети популярных зарубежных облачных провайдеров и VPS-хостингов: Oracle Cloud (AS31898), Vultr / Constant (AS20473), Linode / Akamai Connected Cloud (AS63949), Scaleway / Online.net (AS12876) и GCore Labs (AS199524) в дополнение к спискам Hetzner, OVH и DigitalOcean.",
+      "title": "Облачные хостинги (VPS) — IP-подсети Oracle Cloud, Vultr, Linode, Scaleway, GCore, Contabo, Vercel и Railway",
+      "description": "[Маршрут: В Прокси / VPN] Сводные IPv4/IPv6-подсети зарубежных облачных и VPS-хостингов: Oracle Cloud (AS31898, AS6142, AS20054, AS54253), Vultr / Constant (AS20473), Linode / Akamai Connected Cloud (AS63949), Scaleway (AS12876), GCore (AS199524, AS202422), Contabo (AS51167, AS141995), Vercel, Railway (AS400940), BuyVM (AS53667), GleSYS (AS42708), GTHost (AS63023), MelBiCom (AS8849, AS56630) и Scalaxy (AS58061) в дополнение к Hetzner, OVH и DigitalOcean.",
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/vps_clouds.srs",
       "counts": {
         "domain": 0,
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 2625,
-        "ipv6_cidr": 549
+        "ipv4_cidr": 4029,
+        "ipv6_cidr": 932
       },
       "files": {
         "trs": "release/tachyon/vps_clouds.trs",
-        "trs_delta": "release/tachyon/vps_clouds.trs.delta",
+        "trs_delta": null,
         "srs": "release/sing-box/vps_clouds.srs",
         "json": "release/json/vps_clouds.json",
         "domains": null,
         "subnets": "release/subnets/vps_clouds.lst"
       },
-      "sha256_trs": "883ee7b6ce3a74e47ae5b96439e20b17d33b69602b893f30e1955e82810d0108",
-      "size_trs": 23736,
-      "base_sha256_trs_delta": "28045a09421687213de6b1fd4265e26aade618d3cbe3f158df2553d866669ae6",
-      "sha256_trs_delta": "5ac4f6978025a4f0707075da9e1b3bc23ac12138a0f5c0d12f2e79f4319dbab6",
-      "size_trs_delta": 219,
-      "sha256_srs": "90b2d61e1a8c058b967e80bf636ada04b8a0e5170f8275ece17a4d69cddec10d",
-      "size_srs": 12597
+      "sha256_trs": "19d658977550ea48eadfe6773660e4aced73ef496ce82bdeb31faeb8ae337c36",
+      "size_trs": 38216,
+      "sha256_srs": "3e5353fe1be84d5d97ad1c36c1d436da205fbbfc6c3ff5a838b9545403fbf85b",
+      "size_srs": 20595
     },
     {
       "id": "aws",
@@ -4295,6 +4292,93 @@
       "size_trs": 3616,
       "sha256_srs": "2717fa73edb0066eae5e2cc078bb4b30d8b9011db09a1702db1e9132eef5f249",
       "size_srs": 987
+    },
+    {
+      "id": "bunny",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "BunnyCDN — официальные BGP-подсети сети доставки контента Bunny (AS200325)",
+      "description": "[Маршрут: В Прокси / VPN] Публичные IPv4/IPv6-подсети CDN-провайдера BunnyWay / BunnyCDN по данным BGP (AS200325).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/bunny.srs",
+      "counts": {
+        "domain": 0,
+        "domain_suffix": 0,
+        "domain_keyword": 0,
+        "domain_regex": 0,
+        "ipv4_cidr": 13,
+        "ipv6_cidr": 16
+      },
+      "files": {
+        "trs": "release/tachyon/bunny.trs",
+        "trs_delta": null,
+        "srs": "release/sing-box/bunny.srs",
+        "json": "release/json/bunny.json",
+        "domains": null,
+        "subnets": "release/subnets/bunny.lst"
+      },
+      "sha256_trs": "7404fa25d0bb2a41663d3a1f68689e88ae226853cfe44388d5b6821fe082b580",
+      "size_trs": 2424,
+      "sha256_srs": "ef20f1a9d9d075a615405763de6bbb1894858de2f4d7e6cf046d0c92aaf6d3a8",
+      "size_srs": 210
+    },
+    {
+      "id": "cdn77",
+      "group": "infra",
+      "kind": "subnets",
+      "recommended_action": "proxy",
+      "title": "CDN77 — официальные BGP-подсети сети доставки контента CDN77 (AS60068)",
+      "description": "[Маршрут: В Прокси / VPN] Публичные IPv4/IPv6-подсети CDN-провайдера CDN77 по данным BGP (AS60068) за вычетом российских диапазонов.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cdn77.srs",
+      "counts": {
+        "domain": 0,
+        "domain_suffix": 0,
+        "domain_keyword": 0,
+        "domain_regex": 0,
+        "ipv4_cidr": 202,
+        "ipv6_cidr": 33
+      },
+      "files": {
+        "trs": "release/tachyon/cdn77.trs",
+        "trs_delta": null,
+        "srs": "release/sing-box/cdn77.srs",
+        "json": "release/json/cdn77.json",
+        "domains": null,
+        "subnets": "release/subnets/cdn77.lst"
+      },
+      "sha256_trs": "0b7de76f41375efa9af0bb72e5fa8f81ca8b578c1a5e9815f61b21c2780e9d83",
+      "size_trs": 3536,
+      "sha256_srs": "0aeee962152211a58db92ce98ae51258546bdefbcc0979ae3a2d3b49e25a51f5",
+      "size_srs": 790
+    },
+    {
+      "id": "cdn_all",
+      "group": "infra",
+      "kind": "mixed",
+      "recommended_action": "proxy",
+      "title": "Глобальные CDN (все) — Cloudflare, CloudFront, Fastly, Akamai, BunnyCDN и CDN77",
+      "description": "[Маршрут: В Прокси / VPN] Сводный список подсетей и CDN-доменов шести основных зарубежных сетей доставки контента: Cloudflare, Amazon CloudFront, Fastly, Akamai, BunnyCDN и CDN77.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cdn_all.srs",
+      "counts": {
+        "domain": 0,
+        "domain_suffix": 9,
+        "domain_keyword": 0,
+        "domain_regex": 0,
+        "ipv4_cidr": 645,
+        "ipv6_cidr": 703
+      },
+      "files": {
+        "trs": "release/tachyon/cdn_all.trs",
+        "trs_delta": null,
+        "srs": "release/sing-box/cdn_all.srs",
+        "json": "release/json/cdn_all.json",
+        "domains": "release/domains/cdn_all.lst",
+        "subnets": "release/subnets/cdn_all.lst"
+      },
+      "sha256_trs": "604a2dcf28abdc1d4e4c911a41bf21f0241c5e69895b42c4d7db6b96cf410cd4",
+      "size_trs": 16080,
+      "sha256_srs": "ad6ee73d91cff4f3f6cef93d96be9c74ad5bb469b82e2ac51df2c6392af74a83",
+      "size_srs": 6641
     },
     {
       "id": "crypto",

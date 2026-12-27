@@ -58,6 +58,9 @@ REQUIRED_NEW_CATEGORIES: tuple[str, ...] = (
     "aws",
     "gcp",
     "akamai",
+    "bunny",
+    "cdn77",
+    "cdn_all",
     "ads_hagezi_light",
     "oisd_big",
     "cdn_web_assets",
@@ -68,6 +71,7 @@ AGGREGATE_COVERAGE_LISTS: tuple[str, ...] = (
     "ai_all",
     "games_all",
     "russia_outside",
+    "cdn_all",
 )
 
 
@@ -381,8 +385,27 @@ def check_regression_invariants(
 
     for lid in ("discord", "discord_voice"):
         data = get_rule(lid)
-        if data is not None and not is_cidr_covered("35.217.0.0/16", data[3]):
-            errors.append(f"[invariant] {lid}: expected CIDR 35.217.0.0/16 not covered")
+        if data is not None:
+            if not is_cidr_covered("35.217.0.0/16", data[3]):
+                errors.append(f"[invariant] {lid}: expected CIDR 35.217.0.0/16 not covered")
+            if is_cidr_overlapping("104.16.0.0/12", data[3]):
+                errors.append(f"[invariant] {lid}: forbidden Cloudflare CIDR 104.16.0.0/12 is matched")
+            if len(data[3]) < 700:
+                errors.append(f"[invariant] {lid}: expected len(ip_cidr) >= 700 with live voice feed, got {len(data[3])}")
+
+    data = get_rule("telegram")
+    if data is not None:
+        for cidr in ("149.154.160.0/20", "109.239.140.0/24"):
+            if not is_cidr_covered(cidr, data[3]):
+                errors.append(f"[invariant] telegram: expected CIDR {cidr} not covered")
+
+    data = get_rule("vps_clouds")
+    if data is not None:
+        for cidr in ("76.76.21.0/24", "155.121.128.0/24", "155.248.28.0/22", "158.178.176.0/21"):
+            if not is_cidr_covered(cidr, data[3]):
+                errors.append(f"[invariant] vps_clouds: expected CIDR {cidr} not covered")
+        if is_cidr_overlapping("78.208.0.0/13", data[3]):
+            errors.append("[invariant] vps_clouds: forbidden Iliad Italia mobile block 78.208.0.0/13 is matched")
 
     data = get_rule("google_services")
     if data is not None:
