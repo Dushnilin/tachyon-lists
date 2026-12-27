@@ -2,9 +2,17 @@
   "version": 3,
   "rules": [
     {
+      "domain": [
+        "riotgamespatcher-a.akamaihd.net"
+      ],
       "domain_suffix": [
+        "arcane.com",
+        "bandletale.com",
         "championshipseriesleague.com",
+        "competetft.com",
         "convrgencegame.com",
+        "emea-competitiveops.com",
+        "hextechmayhem.com",
         "historyofdota.com",
         "historyofdota.net",
         "historyofdota.org",
@@ -35,28 +43,44 @@
         "lolusercontent.com",
         "lpl.com.cn",
         "molesports.com",
+        "playriftbound.com",
+        "playruneterra.com",
         "playvalorant.com",
         "pvp.net",
         "pvp.tv",
+        "rdatasrv.net",
+        "rgmerch.io",
         "rgpub.io",
         "riot-games.com",
+        "riot-store.co.kr",
         "riot.com",
         "riot.net",
+        "riotcdn.com",
         "riotcdn.net",
+        "riotesports.com",
+        "riotesportsdata.com",
         "riotforgegames.com",
         "riotgames.co.kr",
         "riotgames.com",
         "riotgames.info",
+        "riotgames.io",
         "riotgames.jp",
         "riotgames.net",
         "riotgames.tv",
         "riotpin.com",
         "riotpoints.com",
+        "riotsports.com",
         "rstatic.net",
         "ruinedking.com",
+        "songofnunu.com",
         "supremacy.com",
         "supremacy.net",
-        "ulol.com"
+        "teamfighttactics.com",
+        "tellstones.com",
+        "themageseeker.com",
+        "ulol.com",
+        "valorantesports.com",
+        "wildriftesports.com"
       ]
     }
   ]
