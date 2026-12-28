@@ -24,6 +24,7 @@
         "production-copilot-host-westus.webpubsub.azure.com",
         "production-openaicom-storage.azureedge.net",
         "servd-anthropic-website.b-cdn.net",
+        "stitch.googleapis.com",
         "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
@@ -425,6 +426,7 @@
         "stackblitz.com",
         "statsig.com",
         "statsigapi.net",
+        "stitch.google.com",
         "stitch.withgoogle.com",
         "studio.firebase.google.com",
         "suggestqueries.google.com",
