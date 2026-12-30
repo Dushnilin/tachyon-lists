@@ -4,6 +4,7 @@
     {
       "domain": [
         "http-intake.logs.us5.datadoghq.com",
+        "o1158394.ingest.us.sentry.io",
         "servd-anthropic-website.b-cdn.net"
       ],
       "domain_suffix": [

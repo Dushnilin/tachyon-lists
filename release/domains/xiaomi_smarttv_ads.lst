@@ -82,6 +82,7 @@ al-rdx2-lgtvsdp-com.aws-prd.net
 alphonso.tv
 am-ad-lgsmartad-com.aws-prd.net
 am-rdx2-lgtvsdp-com.aws-prd.net
+ams-howl.api.intl.miui.com
 analytics-api.samsunghealthcn.com
 analytics-dev-api.test.samsunghealth.com
 analytics-stg.samsungknox.com
@@ -93,6 +94,7 @@ analytics.samsungknox.com
 ao-ad-lgsmartad-com.aws-prd.net
 ao-info-lgsmartad-com.aws-prd.net
 ao-rdx2-lgtvsdp-com.aws-prd.net
+api-partners.kindred.co
 api-rec.stellar.intl.miui.com
 api.accelerator.intl.miui.com
 api.ads.xiaomi.com
@@ -116,6 +118,7 @@ api.micloud.xiaomi.net
 api.mintbrs.intl.miui.com
 api.miui.security.xiaomi.com
 api.muc.intl.miui.com
+api.newsfeed.intl.miui.com
 api.runestone.samsung.com
 api.sec.miui.com
 api.setting.intl.miui.com
@@ -351,6 +354,7 @@ eu7-info-lgsmartad-com.aws-prd.net
 eu7-rdx2-lgtvsdp-com.aws-prd.net
 event-tracking.samsung.com
 events.miui.com
+events.viuing.io
 extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com
 extranet.ap-south-1.miui-l7-feedback.y5qvxdjy6g.elb.xiaomi.com
 extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com
@@ -474,6 +478,7 @@ in-miuilog.sms.intl.xiaomi.com
 in-protect-dev.sec.intl.miui.com
 in-rdx2-lgtvsdp-com.aws-prd.net
 in.tv.global.mi.com
+ind-howl.api.intl.miui.com
 india.miui.com
 inf.miui.com
 info.analysis.kp.sec.miui.com
@@ -510,6 +515,8 @@ jp-rdx2-lgtvsdp-com.aws-prd.net
 jupiter.intl.sys.miui.com
 jupiter.rus.sys.miui.com
 jupiter.sys.miui.com
+kaikai-now.eu.cosmose.co
+kaikai-now.sg.cosmose.co
 ke-ad-lgsmartad-com.aws-prd.net
 ke-info-lgsmartad-com.aws-prd.net
 ke-rdx2-lgtvsdp-com.aws-prd.net
@@ -544,6 +551,7 @@ live.miphone.pandora.xiaomi.com
 lk-ad-lgsmartad-com.aws-prd.net
 lk-info-lgsmartad-com.aws-prd.net
 log-abroad.avlyun.sec.miui.com
+log.lscreenc.com
 logs.prod.ap.int.roku.com
 logs.roku.com
 logs.staging.roku.com
@@ -604,8 +612,6 @@ mistat.rus.xiaomi.com.ksyna.net
 mistat.xiaomi.com
 mistat.xiaomi.com.download.ks-cdn.com
 mistat.xiaomi.com.mgslb.com
-miui-l7-data-other-c3.pt.miui.com
-miui-l7-data-other.pt.miui.com
 miui.net
 mk-ad-lgsmartad-com.aws-prd.net
 mk-info-lgsmartad-com.aws-prd.net
@@ -624,6 +630,7 @@ moai-dev-samsung.com
 mob.pandora.xiaomi.com
 mon.be.xiaomi.com
 monitor.pt.ai.xiaomi.com
+mos-howl.api.intl.miui.com
 mqs-log.miui.com
 mr-ad-lgsmartad-com.aws-prd.net
 msg.ptqy.gitv.tv
@@ -905,6 +912,7 @@ sg-ad-lgsmartad-com.aws-prd.net
 sg-info-lgsmartad-com.aws-prd.net
 sg-rdx2-lgtvsdp-com.aws-prd.net
 sgp-api.xmpush.global.xiaomi.com
+sgp-howl.api.intl.miui.com
 shealth-analytics-api.samsunghealth.com
 shealth-analytics-stg-api.samsunghealth.com
 shoes.app-xae.xiaomi.com
@@ -946,6 +954,7 @@ stats.music.xiaomi.com
 stats.samsungpass.com
 statusapi.micloud.xiaomi.net
 stg-apigw.samsungdmroute.com
+stream.feedcoopapi.com
 sv-ad-lgsmartad-com.aws-prd.net
 sv-info-lgsmartad-com.aws-prd.net
 sy-ad-lgsmartad-com.aws-prd.net

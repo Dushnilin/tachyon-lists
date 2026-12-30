@@ -13,6 +13,7 @@
         "appsgenaiserver-pa.googleapis.com",
         "geminiweb-pa.clients.google.com",
         "labstailwind.pa.googleapis.com",
+        "stitch.googleapis.com",
         "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
@@ -52,6 +53,7 @@
         "gemma.ai",
         "generativeai.google",
         "generativelanguage.googleapis.com",
+        "google.ai",
         "idx.google.com",
         "jules.google",
         "jules.google.com",
@@ -69,6 +71,7 @@
         "proactivebackend-pa.googleapis.com",
         "robinfrontend-pa.googleapis.com",
         "speechs3proto2-pa.googleapis.com",
+        "stitch.google.com",
         "stitch.withgoogle.com",
         "studio.firebase.google.com",
         "suggestqueries.google.com"

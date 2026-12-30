@@ -16,6 +16,7 @@
         "geminiweb-pa.clients.google.com",
         "http-intake.logs.us5.datadoghq.com",
         "labstailwind.pa.googleapis.com",
+        "o1158394.ingest.us.sentry.io",
         "openaiapi-site.azureedge.net",
         "openaiassets.blob.core.windows.net",
         "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
@@ -24,6 +25,7 @@
         "production-copilot-host-westus.webpubsub.azure.com",
         "production-openaicom-storage.azureedge.net",
         "servd-anthropic-website.b-cdn.net",
+        "stitch.googleapis.com",
         "webchannel-alkalimakersuite-pa.clients.google.com"
       ],
       "domain_suffix": [
@@ -213,6 +215,7 @@
         "githubcopilot.com",
         "githubnext.com",
         "glhf.chat",
+        "google.ai",
         "gpt4all.io",
         "gptengineer.app",
         "grazie.ai",
@@ -425,6 +428,7 @@
         "stackblitz.com",
         "statsig.com",
         "statsigapi.net",
+        "stitch.google.com",
         "stitch.withgoogle.com",
         "studio.firebase.google.com",
         "suggestqueries.google.com",

@@ -43,6 +43,7 @@ geminiweb-pa.clients.google.com
 gemma.ai
 generativeai.google
 generativelanguage.googleapis.com
+google.ai
 idx.google.com
 jules.google
 jules.google.com
@@ -61,6 +62,8 @@ opal.google.com
 proactivebackend-pa.googleapis.com
 robinfrontend-pa.googleapis.com
 speechs3proto2-pa.googleapis.com
+stitch.google.com
+stitch.googleapis.com
 stitch.withgoogle.com
 studio.firebase.google.com
 suggestqueries.google.com
