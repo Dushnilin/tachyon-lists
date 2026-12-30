@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Dushnilin/tachyon-lists/actions/workflows/build.yml"><img src="https://github.com/Dushnilin/tachyon-lists/actions/workflows/build.yml/badge.svg" alt="Build &amp; Publish Tachyon Lists"></a>
   <a href="https://github.com/Dushnilin/tachyon-lists/releases/tag/latest"><img src="https://img.shields.io/badge/release-latest%20(auto%206h)-38bdf8?labelColor=19191b" alt="Latest Release"></a>
-  <a href="./release/catalog.json"><img src="https://img.shields.io/badge/lists-168%20categories-232325?labelColor=19191b" alt="168 Categories"></a>
+  <a href="./release/catalog.json"><img src="https://img.shields.io/badge/lists-170%20categories-232325?labelColor=19191b" alt="170 Categories"></a>
   <a href="./sources.json"><img src="https://img.shields.io/badge/upstreams-16%20bases%20%2B%2018%20feeds-232325?labelColor=19191b" alt="16 Upstreams + 18 Feeds"></a>
 </p>
 
@@ -130,7 +130,7 @@ python3 build_lists.py --validate                                  # Прове�
 </p>
 
 <details>
-<summary><b>Пофайловая матрица источников для всех 168 категорий (<code>sources.json</code> → входные файлы и <code>fallback_srs</code>)</b></summary>
+<summary><b>Пофайловая матрица источников для всех 170 категорий (<code>sources.json</code> → входные файлы и <code>fallback_srs</code>)</b></summary>
 
 <br>
 
@@ -261,6 +261,8 @@ python3 build_lists.py --validate                                  # Прове�
 | `smart_cars` | `tech` | `domains` | `metacubex_geosite/tesla.json` + `metacubex_geosite/bmw.json` + `metacubex_geosite/category-automobile-cn.json` + `custom/domains/smart_cars.lst` | `MetaCubeX/meta-rules-dat` → `category-automobile-cn.srs` |
 | `linux_repos` | `tech` | `domains` | `metacubex_geosite/archlinux.json` + `metacubex_geosite/redhat.json` + `metacubex_geosite/fedora.json` + `metacubex_geosite/debian.json` + `metacubex_geosite/ubuntu.json` + `metacubex_geosite/canonical.json` + `custom/domains/linux_repos.lst` | `MetaCubeX/meta-rules-dat` → `ubuntu.srs` |
 | `cdn_web_assets` | `tech` | `domains` | `custom/domains/cdn_web_assets.lst` | `Dushnilin/tachyon-lists` → `cdn_web_assets.srs` |
+| `cloud_phones_emulators` | `tech` | `domains` | `custom/domains/cloud_phones_emulators.lst` | `Dushnilin/tachyon-lists` → `cloud_phones_emulators.srs` |
+| `antidetect_browsers` | `tech` | `domains` | `custom/domains/antidetect_browsers.lst` | `Dushnilin/tachyon-lists` → `antidetect_browsers.srs` |
 | `cloudflare` | `infra` | `subnets` | `api.cloudflare.com/client/v4/ips` | `Dushnilin/tachyon-lists` → `cloudflare.srs` |
 | `cloudfront` | `infra` | `subnets` | `ip-ranges.amazonaws.com/ip-ranges.json (CLOUDFRONT)` | `MetaCubeX/meta-rules-dat` → `cloudfront.srs` |
 | `fastly` | `infra` | `mixed` | `runetfreedom_geosite_srs/geosite-fastly.srs` + `metacubex_geosite/fastly.json` + `metacubex_asn/AS54113.list` + `stat.ripe.net/AS54113` | `runetfreedom/russia-v2ray-rules-dat` → `geosite-fastly.srs` |
@@ -319,10 +321,10 @@ python3 build_lists.py --validate                                  # Прове�
   <img src="./assets/readme/catalog-groups.svg" width="100%" alt="Витрина 150 категорий списков маршрутизации по 11 тематическим группам">
 </p>
 
-### Полный каталог (168 категорий)
+### Полный каталог (170 категорий)
 
 <details>
-<summary><b>Полная таблица 163 основных списков (описания, счётчики доменов/подсетей и прямые ссылки — автообновление 6ч)</b></summary>
+<summary><b>Полная таблица 165 основных списков (описания, счётчики доменов/подсетей и прямые ссылки — автообновление 6ч)</b></summary>
 
 <br>
 
@@ -453,6 +455,8 @@ python3 build_lists.py --validate                                  # Прове�
 | `smart_cars` | **Умные автомобили и электрокары — LiXiang (Li Auto), Zeekr, BYD, Voyah, Geely, Xiaomi Auto, Tesla и BMW**<br><sub>[Маршрут: Напрямую (Direct) или в китайский/целевой прокси] Серверы телематики, OTA-обновлений, мастер-аккаунтов и штатной навигации современных автомобилей: китайские электрокары и гибриды LiXiang / Li Auto (lixiang.com, chj.com), Zeekr (zeekrlife.com, zeekr.com), BYD, Voyah, Geely, Changan, Xiaomi SU7, NIO, XPeng, а также приложения и облака Tesla (tesla.com), BMW (MyBMW / ConnectedDrive) и Mercedes me. Позволяет на роутере в авто не пускать китайскую телематику в европейский VPN во избежание региональных ограничений экранов.</sub> | `Direct` | `826` | `0` | [`.trs`](release/tachyon/smart_cars.trs) · [`.srs`](release/sing-box/smart_cars.srs) · [`.json`](release/json/smart_cars.json) · [`.lst`](release/domains/smart_cars.lst) |
 | `linux_repos` | **Репозитории и пакеты Linux — Flathub, Snapcraft, Ubuntu PPA (Launchpad), Arch AUR, Proxmox, RedHat и Fedora**<br><sub>[Маршрут: В Прокси / VPN] Пакетные репозитории, магазины приложений Linux и серверные дистрибутивы с региональными ограничениями доступа (Red Hat, Fedora, Canonical Launchpad, Flathub): Flathub / Flatpak (flathub.org), Snapcraft (snapcraft.io), Ubuntu / Launchpad PPA (launchpad.net), Arch Linux & AUR (archlinux.org), Proxmox VE (proxmox.com), Red Hat (redhat.com), Fedora, Debian, Alpine, Kali и NixOS.</sub> | `Proxy` | `50` | `0` | [`.trs`](release/tachyon/linux_repos.trs) · [`.srs`](release/sing-box/linux_repos.srs) · [`.json`](release/json/linux_repos.json) · [`.lst`](release/domains/linux_repos.lst) |
 | `cdn_web_assets` | **Веб-CDN, шрифты и статика — jsDelivr, cdnjs, unpkg, Google Fonts, esm.sh**<br><sub>[Маршрут: В Прокси / VPN] Публичные CDN статических веб-ресурсов, JavaScript-библиотек и шрифтов для корректной загрузки интерфейса зарубежных сайтов.</sub> | `Proxy` | `20` | `0` | [`.trs`](release/tachyon/cdn_web_assets.trs) · [`.srs`](release/sing-box/cdn_web_assets.srs) · [`.json`](release/json/cdn_web_assets.json) · [`.lst`](release/domains/cdn_web_assets.lst) |
+| `cloud_phones_emulators` | **Облачные телефоны и Android-эмуляторы — GeeLark, VMOS Cloud, DuoPlus, Redfinger, LDCloud, BlueStacks и Nox**<br><sub>[Маршрут: В Прокси / VPN] Домены облачных Android-смартфонов и десктопных эмуляторов, их API, CDN-образов и клиентских порталов: GeeLark, VMOS и VMOS Cloud (ARMCloud, VSPhone, VMOSCast, VMOSDesk, VMOSEdge), DuoPlus, Redfinger (cloudemulator.net), UgPhone, LDCloud / LDPlayer, OSLink, CloudMoon, BlueStacks (now.gg), NoxPlayer, MEmu, MuMu Player, Genymotion, GameLoop, Waydroid, а также облачные телефоны MoreLogin и Multilogin.</sub> | `Proxy` | `41` | `0` | [`.trs`](release/tachyon/cloud_phones_emulators.trs) · [`.srs`](release/sing-box/cloud_phones_emulators.srs) · [`.json`](release/json/cloud_phones_emulators.json) · [`.lst`](release/domains/cloud_phones_emulators.lst) |
+| `antidetect_browsers` | **Антидетект-браузеры — Dolphin{anty}, Indigo, Multilogin, Octo, AdsPower, GoLogin, MoreLogin, Vision и Linken Sphere**<br><sub>[Маршрут: В Прокси / VPN] Домены панелей управления, облачной синхронизации профилей, CDN-ядер и API популярных антидетект-браузеров: Dolphin{anty}, Indigo Browser, Multilogin X (mlx.yt), Octo Browser, AdsPower, GoLogin, MoreLogin, GeeLark, Vision, Undetectable, Incogniton, Linken Sphere, Kameleo, Antik Browser, BitBrowser, Hidemyacc, GenLogin, ixBrowser, Nstbrowser, DICloak, RoxyBrowser, ClonBrowser, VMLogin, Hubstudio, Lalicat, AntBrowser, Ghost Browser, Maskfog, 1Browser, Wade, Che Browser и сервисов проверки отпечатка (BrowserScan, Pixelscan).</sub> | `Proxy` | `53` | `0` | [`.trs`](release/tachyon/antidetect_browsers.trs) · [`.srs`](release/sing-box/antidetect_browsers.srs) · [`.json`](release/json/antidetect_browsers.json) · [`.lst`](release/domains/antidetect_browsers.lst) |
 | `cloudflare` | **Cloudflare — IPv4/IPv6-подсети глобальной сети CDN и защиты от DDoS**<br><sub>[Маршрут: В Прокси / VPN или Desync] Официальные IPv4/IPv6-подсети CDN Cloudflare для маршрутизации ресурсов, использующих TLS ECH (Encrypted Client Hello) и проксирование Cloudflare.</sub> | `Proxy` | `0` | `22` | [`.trs`](release/tachyon/cloudflare.trs) · [`.srs`](release/sing-box/cloudflare.srs) · [`.json`](release/json/cloudflare.json) · [`subnets`](release/subnets/cloudflare.lst) |
 | `cloudfront` | **Amazon CloudFront — IP-подсети глобальной CDN-сети AWS**<br><sub>[Маршрут: В Прокси / VPN] Диапазоны IP-адресов CDN Amazon CloudFront, на которых работают тысячи зарубежных веб-приложений, игровых сервисов и API.</sub> | `Proxy` | `0` | `217` | [`.trs`](release/tachyon/cloudfront.trs) · [`.srs`](release/sing-box/cloudfront.srs) · [`.json`](release/json/cloudfront.json) · [`subnets`](release/subnets/cloudfront.lst) |
 | `fastly` | **Fastly CDN — домены и инфраструктура сети доставки контента Fastly**<br><sub>[Маршрут: В Прокси / VPN] Домены и BGP-подсети CDN-провайдера Fastly (fastly.net, fastlylb.net, AS54113), используемого Reddit, GitHub, StackOverflow, PyPI и многими западными сервисами.</sub> | `Proxy` | `9` | `693` | [`.trs`](release/tachyon/fastly.trs) · [`.srs`](release/sing-box/fastly.srs) · [`.json`](release/json/fastly.json) · [`.lst`](release/domains/fastly.lst) · [`subnets`](release/subnets/fastly.lst) |

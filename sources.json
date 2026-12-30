@@ -3104,6 +3104,26 @@
       "sources": []
     },
     {
+      "id": "cloud_phones_emulators",
+      "group": "tech",
+      "kind": "domains",
+      "recommended_action": "proxy",
+      "title": "Облачные телефоны и Android-эмуляторы — GeeLark, VMOS Cloud, DuoPlus, Redfinger, LDCloud, BlueStacks и Nox",
+      "description": "[Маршрут: В Прокси / VPN] Домены облачных Android-смартфонов и десктопных эмуляторов, их API, CDN-образов и клиентских порталов: GeeLark, VMOS и VMOS Cloud (ARMCloud, VSPhone, VMOSCast, VMOSDesk, VMOSEdge), DuoPlus, Redfinger (cloudemulator.net), UgPhone, LDCloud / LDPlayer, OSLink, CloudMoon, BlueStacks (now.gg), NoxPlayer, MEmu, MuMu Player, Genymotion, GameLoop, Waydroid, а также облачные телефоны MoreLogin и Multilogin.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cloud_phones_emulators.srs",
+      "sources": []
+    },
+    {
+      "id": "antidetect_browsers",
+      "group": "tech",
+      "kind": "domains",
+      "recommended_action": "proxy",
+      "title": "Антидетект-браузеры — Dolphin{anty}, Indigo, Multilogin, Octo, AdsPower, GoLogin, MoreLogin, Vision и Linken Sphere",
+      "description": "[Маршрут: В Прокси / VPN] Домены панелей управления, облачной синхронизации профилей, CDN-ядер и API популярных антидетект-браузеров: Dolphin{anty}, Indigo Browser, Multilogin X (mlx.yt), Octo Browser, AdsPower, GoLogin, MoreLogin, GeeLark, Vision, Undetectable, Incogniton, Linken Sphere, Kameleo, Antik Browser, BitBrowser, Hidemyacc, GenLogin, ixBrowser, Nstbrowser, DICloak, RoxyBrowser, ClonBrowser, VMLogin, Hubstudio, Lalicat, AntBrowser, Ghost Browser, Maskfog, 1Browser, Wade, Che Browser и сервисов проверки отпечатка (BrowserScan, Pixelscan).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/antidetect_browsers.srs",
+      "sources": []
+    },
+    {
       "id": "cloudflare",
       "group": "infra",
       "kind": "subnets",

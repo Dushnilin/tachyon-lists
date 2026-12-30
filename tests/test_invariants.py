@@ -64,6 +64,8 @@ REQUIRED_NEW_CATEGORIES: tuple[str, ...] = (
     "ads_hagezi_light",
     "oisd_big",
     "cdn_web_assets",
+    "cloud_phones_emulators",
+    "antidetect_browsers",
     "kz_inside",
 )
 
@@ -458,6 +460,25 @@ def check_regression_invariants(
     forbid_domains("geoblock", ("googleapis.com", "play.googleapis.com", "google.com"))
     require_domains("geoblock", ("gemini.google.com",))
     require_domains("ai_all", ("statsigapi.net", "api.statsigcdn.com", "statsig.com"))
+    require_domains(
+        "cloud_phones_emulators",
+        ("geelark.com", "vmos.com", "vmoscloud.com", "armcloud.net", "bluestacks.com", "ldcloud.net"),
+    )
+    require_domains(
+        "antidetect_browsers",
+        (
+            "dolphin-anty.com",
+            "dolphin-anty-api.com",
+            "indigobrowser.com",
+            "octobrowser.net",
+            "adspower.com",
+            "multilogin.com",
+            "mlx.yt",
+            "gologin.com",
+            "browser.vision",
+            "ls.app",
+        ),
+    )
 
     for lid in ("geoblock", "russia_inside"):
         data = get_rule(lid)

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-27T18:44:35Z",
+  "generated_at": "2026-12-30T21:58:03Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
-  "total_lists": 168,
+  "total_lists": 170,
   "lists": [
     {
       "id": "russia_inside",
@@ -3929,6 +3929,64 @@
       "size_trs": 352,
       "sha256_srs": "0ceecba7ef4cb51ec91897b502c77f86aaa2b806316ac1cbf7f3b545ea6fd632",
       "size_srs": 283
+    },
+    {
+      "id": "cloud_phones_emulators",
+      "group": "tech",
+      "kind": "domains",
+      "recommended_action": "proxy",
+      "title": "Облачные телефоны и Android-эмуляторы — GeeLark, VMOS Cloud, DuoPlus, Redfinger, LDCloud, BlueStacks и Nox",
+      "description": "[Маршрут: В Прокси / VPN] Домены облачных Android-смартфонов и десктопных эмуляторов, их API, CDN-образов и клиентских порталов: GeeLark, VMOS и VMOS Cloud (ARMCloud, VSPhone, VMOSCast, VMOSDesk, VMOSEdge), DuoPlus, Redfinger (cloudemulator.net), UgPhone, LDCloud / LDPlayer, OSLink, CloudMoon, BlueStacks (now.gg), NoxPlayer, MEmu, MuMu Player, Genymotion, GameLoop, Waydroid, а также облачные телефоны MoreLogin и Multilogin.",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/cloud_phones_emulators.srs",
+      "counts": {
+        "domain": 0,
+        "domain_suffix": 41,
+        "domain_keyword": 0,
+        "domain_regex": 0,
+        "ipv4_cidr": 0,
+        "ipv6_cidr": 0
+      },
+      "files": {
+        "trs": "release/tachyon/cloud_phones_emulators.trs",
+        "trs_delta": null,
+        "srs": "release/sing-box/cloud_phones_emulators.srs",
+        "json": "release/json/cloud_phones_emulators.json",
+        "domains": "release/domains/cloud_phones_emulators.lst",
+        "subnets": null
+      },
+      "sha256_trs": "4da42a61c070d3217fed5acacc8d6b20bd8c7ee6281f3ebb204676179b394e6f",
+      "size_trs": 456,
+      "sha256_srs": "177111c35de4bd301106e5928ae10d04c1bddea1317c1c69c24aff1dd097a441",
+      "size_srs": 379
+    },
+    {
+      "id": "antidetect_browsers",
+      "group": "tech",
+      "kind": "domains",
+      "recommended_action": "proxy",
+      "title": "Антидетект-браузеры — Dolphin{anty}, Indigo, Multilogin, Octo, AdsPower, GoLogin, MoreLogin, Vision и Linken Sphere",
+      "description": "[Маршрут: В Прокси / VPN] Домены панелей управления, облачной синхронизации профилей, CDN-ядер и API популярных антидетект-браузеров: Dolphin{anty}, Indigo Browser, Multilogin X (mlx.yt), Octo Browser, AdsPower, GoLogin, MoreLogin, GeeLark, Vision, Undetectable, Incogniton, Linken Sphere, Kameleo, Antik Browser, BitBrowser, Hidemyacc, GenLogin, ixBrowser, Nstbrowser, DICloak, RoxyBrowser, ClonBrowser, VMLogin, Hubstudio, Lalicat, AntBrowser, Ghost Browser, Maskfog, 1Browser, Wade, Che Browser и сервисов проверки отпечатка (BrowserScan, Pixelscan).",
+      "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/antidetect_browsers.srs",
+      "counts": {
+        "domain": 0,
+        "domain_suffix": 53,
+        "domain_keyword": 0,
+        "domain_regex": 0,
+        "ipv4_cidr": 0,
+        "ipv6_cidr": 0
+      },
+      "files": {
+        "trs": "release/tachyon/antidetect_browsers.trs",
+        "trs_delta": null,
+        "srs": "release/sing-box/antidetect_browsers.srs",
+        "json": "release/json/antidetect_browsers.json",
+        "domains": "release/domains/antidetect_browsers.lst",
+        "subnets": null
+      },
+      "sha256_trs": "36357c47d06c910709b5a0ec55f34c13e0c3d9e3e6ab0432ac53f0265303b3f1",
+      "size_trs": 608,
+      "sha256_srs": "95b9159453ec19ee2fa6fcdfc8e784e894d6b6f7c107a5fed30686cfbb00f3a1",
+      "size_srs": 525
     },
     {
       "id": "cloudflare",
