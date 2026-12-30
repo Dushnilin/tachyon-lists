@@ -220,10 +220,12 @@ alogs.umeng.com
 alogus.umeng.com
 alt1-3ps.amazon-adsystem.com
 amplitude.com
+analytics-sg.tiktok.com
 analytics-stage.wildberries.ru
 analytics.163.com
 analytics.cloud.unity3d.com
 analytics.mobile.yandex.net
+analytics.tiktok.com
 analytics.vpc.duolingo.com
 analytics.wildberries.ru
 api-adservices.apple.com
@@ -255,6 +257,7 @@ appconf-ocs-us.heytapdl.com
 appconf-sgp.heytapdl.com
 appconf.heytapdownload.com
 applab-sdk.amazon.com
+applicationinsights.azure.com
 applicationinsights.io
 applicationinsights.net
 applogcdn.com
@@ -584,6 +587,7 @@ datacollection.apple.com
 datacollector-dra.dt.dbankcloud.cn
 datacollector-dre.dt.dbankcloud.cn
 datadoghq.com
+datayi.cn
 dc-conf-o.api.leiniao.com
 dc-conf-t.api.leiniao.com
 dc-dragate-cn.heytapmobi.com
@@ -594,7 +598,6 @@ dc-stat-in.heytapmobile.com
 dc-t.api.leiniao.com
 dc-uo.api.leiniao.com
 dc-ut.api.leiniao.com
-dc.applicationinsights.azure.com
 dc.heytapmobile.com
 dc.services.visualstudio.com
 dcc-awareness-cn.heytapmobi.com
@@ -735,17 +738,24 @@ fourier-videoclip-in.allawnos.com
 fourier-videoclip-sg.allawnos.com
 fourier-videoclip-us.allawnos.com
 freeform-events.apple.com
+freshmarketer.com
 fxltsbl.com
 fyber.com
 g-api-eu.ekatox.com
 g-api-in.ekatox.com
 g-api-ru.ekatox.com
+getsentry.com
+gio.ren
+giocdn.com
 global.prod.telemetry.taskei.amazon.dev
 globalcolor-service-eu.allawnos.com
 globalcolor-service-in.allawnos.com
 globalcolor-service-sg.allawnos.com
 graffiti-tags.apple.com
 grayr.abx.ipd.hihonor.com
+growin.cn
+growingio.cn
+growingio.com
 grs-dbankcloud-asia-dra.appacc-region.dbankedge.cn
 grs-dbankcloud-asia-dra.appacc.dbankedge.cn
 grs-dbankcloud-com-dra.appacc-region.dbankedge.cn
@@ -797,6 +807,7 @@ hizonetech.com
 honorsearch-dra.hiboard.hihonorcloud.com
 honorsearch-drcn.hiboard.hihonorcloud.com
 honorsearch-dre.hiboard.hihonorcloud.com
+hotjar.com
 htms.heytapmobile.com
 htrace.wetvinfo.com
 httpdns-euex-push.heytapmobile.com
@@ -896,7 +907,6 @@ in-vcode-od.vivoglobal.com
 in-vcode-or.vivoglobal.com
 in-vpushonrt-stsdk.vivoglobal.com
 in-vpushort-stsdk.vivoglobal.com
-in.applicationinsights.azure.com
 incoming-telemetry.thunderbird.net
 incoming.telemetry.mozilla.org
 inmobi.com
@@ -949,7 +959,6 @@ kz-vcode-od.vivoglobal.com
 kz-vcode-or.vivoglobal.com
 launch.apple.com
 live-events.ono.axp.amazon-adsystem.com
-live.applicationinsights.azure.com
 lockcard-service-in.allawnos.com
 log-dra.platform.hihonorcloud.com
 log-drcn.platform.hihonorcloud.com
@@ -986,6 +995,7 @@ logservice1.dbankcloud.com
 logservice1.hicloud.com
 logupdate.avlyun.sec.miui.com
 lstat.youku.com
+luckyorange.com
 m-adash.m.taobao.com
 mads-eu.amazon.com
 mads-fe.amazon.com
@@ -1152,6 +1162,7 @@ moatads.com
 mobileanalytics.us-east-1.amazonaws.com
 monitor.music.qq.com
 monitor.uu.qq.com
+mouseflow.com
 msc-dct-prod.msc.apple.com
 mtrace.qq.com
 mx-album-api.vivoglobal.com
@@ -1406,9 +1417,13 @@ securemvt.apple.com
 securemvt.v.aaplimg.com
 segment.com
 segment.io
+segmenthub.com
+segmentify.com
+sentry-cdn.com
 sentry-ng.g.smailru.net
 sentry.d.mi.com
 sentry.d.xiaomi.net
+sentry.dev
 sentry.dev-my.com
 sentry.dev-my.games
 sentry.hetzner.company
@@ -1493,6 +1508,8 @@ stats.music.xiaomi.com
 stats.rustore.ru
 stats.telega.info
 stats.vk-portal.net
+stats.wordpress.com
+stats.wp.com
 stgdata-ads-fr.heytapmobile.com
 sticker-service-in.allawnos.com
 stocks-analytics-events.apple.com
