@@ -91,10 +91,26 @@ jobs:
             release/catalog.json
             release/sha256sums.txt
           )
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${ASSETS[@]}" --clobber
-          else
-            gh release create "$TAG" "${ASSETS[@]}" \
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
               --title "Tachyon Lists (Latest)" \
               --notes "Unified rule-sets (.trs v2 / .trs.delta / .srs), checksums and catalog index for Tachyon."
           fi
+          BATCH_SIZE=25
+          TOTAL=${#ASSETS[@]}
+          for ((i = 0; i < TOTAL; i += BATCH_SIZE)); do
+            BATCH=("${ASSETS[@]:i:BATCH_SIZE}")
+            ok=0
+            for attempt in 1 2 3 4; do
+              if gh release upload "$TAG" "${BATCH[@]}" --clobber; then
+                ok=1
+                break
+              fi
+              echo "Upload batch $((i / BATCH_SIZE + 1)) failed (attempt ${attempt}/4), retrying..."
+              sleep $((attempt * 3))
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "Failed to upload asset batch starting at index ${i}" >&2
+              exit 1
+            fi
+          done
