@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T06:12:14Z",
+  "generated_at": "2026-12-31T06:54:49Z",
   "repository": "https://github.com/Dushnilin/tachyon-lists",
   "total_lists": 170,
   "lists": [
@@ -4870,7 +4870,7 @@
       "fallback_srs": "https://github.com/Dushnilin/tachyon-lists/releases/latest/download/android_ads_block.srs",
       "counts": {
         "domain": 55,
-        "domain_suffix": 251488,
+        "domain_suffix": 251523,
         "domain_keyword": 0,
         "domain_regex": 0,
         "ipv4_cidr": 0,
@@ -4884,13 +4884,13 @@
         "domains": "release/domains/android_ads_block.lst",
         "subnets": null
       },
-      "sha256_trs": "2baec4d0ce8f34d615314799b47192b46dd70a9f8b3389a5808d30c5e54c63fd",
-      "size_trs": 2297288,
-      "base_sha256_trs_delta": "acd8c0af63c2f8d3812a145b50200fce4a72eb35a8ca675ea39782efc66ee855",
-      "sha256_trs_delta": "3d26ce38143d023f9aeb5695415ed0bce96579472070ff4b284f58e96b030f95",
-      "size_trs_delta": 2505,
-      "sha256_srs": "7521e767625146b71ce3ca7c90446ee24c8eff8c3db1a28cebbf57a1935f5471",
-      "size_srs": 2324807
+      "sha256_trs": "5fb86bd0f2a0150e109844571b158c321f500b58b66e7f2ca975113f35a4c4af",
+      "size_trs": 2286312,
+      "base_sha256_trs_delta": "2baec4d0ce8f34d615314799b47192b46dd70a9f8b3389a5808d30c5e54c63fd",
+      "sha256_trs_delta": "0426a6a3503366366f60fbf0195691e62aa8fa6261dcf803a7205e78f2899ccd",
+      "size_trs_delta": 822,
+      "sha256_srs": "ea856f4066bffdc4ce9a325f7cbf0e18a810e4181e55c0801798afda68645ee7",
+      "size_srs": 2325036
     },
     {
       "id": "win_spy",
@@ -5129,21 +5129,24 @@
         "domain_suffix": 0,
         "domain_keyword": 0,
         "domain_regex": 0,
-        "ipv4_cidr": 26340,
+        "ipv4_cidr": 27780,
         "ipv6_cidr": 0
       },
       "files": {
         "trs": "release/tachyon/botnet_attackers_ip_block.trs",
-        "trs_delta": null,
+        "trs_delta": "release/tachyon/botnet_attackers_ip_block.trs.delta",
         "srs": "release/sing-box/botnet_attackers_ip_block.srs",
         "json": "release/json/botnet_attackers_ip_block.json",
         "domains": null,
         "subnets": "release/subnets/botnet_attackers_ip_block.lst"
       },
-      "sha256_trs": "d07f81bd3dc66d9df437b59c6573c68b4b63cc57e21e0f01c84a904223f5b114",
-      "size_trs": 195112,
-      "sha256_srs": "ed3d7ae4889f6a03ff69c77e023646a62634c3b901702bc96069d6e2a5436090",
-      "size_srs": 72191
+      "sha256_trs": "a93fff7ea308dbc9cd3a218a5e27d01f40f54089dd7acae10574975fee2c2de7",
+      "size_trs": 206496,
+      "base_sha256_trs_delta": "d07f81bd3dc66d9df437b59c6573c68b4b63cc57e21e0f01c84a904223f5b114",
+      "sha256_trs_delta": "2271ff7a844f3c047d1df6626a9bd023a5cfb971ce7c90e8184fcfc4efac732c",
+      "size_trs_delta": 28033,
+      "sha256_srs": "bb5802f45281ace55187ef13c1e5d04dce4d8cbaca075f815885d94f783e470f",
+      "size_srs": 76404
     },
     {
       "id": "ads_hagezi_light",
